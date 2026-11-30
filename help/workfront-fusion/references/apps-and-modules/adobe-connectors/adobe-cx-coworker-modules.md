@@ -9,10 +9,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: dbe4560cea79834a0d967cbaf6b98772d8ee09ce
+source-git-commit: 8b2069549b54c6d5fe4f985688df4574da80cb1e
 workflow-type: tm+mt
-source-wordcount: '2153'
-ht-degree: 6%
+source-wordcount: '2447'
+ht-degree: 5%
 ---
 # Adobe CX Enterprise Coworker-Module
 
@@ -138,6 +138,10 @@ Dieses Modul überprüft die Aufgabe einmal. Sie startet keine neue Aufgabe und 
    <td>[!UICONTROL Aufgaben-ID]</td> 
    <td> <p>Ordnen Sie die von <b>[!UICONTROL Run a Prompt] zurückgegebene Aufgaben-ID </b>. Behalten Sie den Text genau so bei, wie er zurückgegeben wurde.</p> </td> 
   </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront-Instanz] <i>(optional, erweitert)</i></td> 
+   <td> <p>Wählen Sie dieselbe Workfront-Instanz aus, die Sie im ursprünglichen <b>[!UICONTROL Run a Prompt]</b>-Ausführung verwendet haben, oder ordnen Sie die <b>[!UICONTROL Workfront-Instanz-URL]</b> Ausgabe dieser Ausführung zu.</p><p>Weitere Informationen finden Sie unter <a href="#workfront-instance">Workfront-Instanz</a> in diesem Artikel.</p> </td> 
+  </tr> 
  </tbody> 
 </table>
 
@@ -158,6 +162,10 @@ Bei jedem Durchgang wird die Eingabeaufforderung einmal gesendet und eine neue K
   <tr> 
    <td>[!UICONTROL Benutzeraufforderung]</td> 
    <td> <p>Geben Sie Ihre Anweisung ein. Sie können mehrere Zeilen verwenden und Informationen aus früheren Modulen zuordnen.</p> </td> 
+  </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront-Instanz] <i>(optional, erweitert)</i></td> 
+   <td> <p>Wählen Sie die Workfront-Instanz aus, die Coworker verwenden soll. Lassen Sie dieses Feld leer, um den Standardkontext für Kollegen zu verwenden.</p><p>Weitere Informationen finden Sie unter <a href="#workfront-instance">Workfront-Instanz</a> in diesem Artikel.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Auf Abschluss warten] <i>(Optional, erweitert)</i></td> 
@@ -204,6 +212,18 @@ Es gelten folgende Bedingungen:
 * Einschränkungen, wiederholte Anfragen, Anmeldung, Fragen und andere Genehmigungen müssen manuell überprüft werden.
 
 
+#### Workfront-Instanz
+
+Im Feld **[!UICONTROL Workfront-Instanz]** können Sie auswählen, welche Workfront-Umgebung Coworker verwendet, einschließlich der Produktions- oder Vorschauinstanzen, die für Ihre Verbindung verfügbar sind. Das Feld ist eine optionale erweiterte Einstellung sowohl in **[!UICONTROL Eingabeaufforderung ausführen]** als auch **[!UICONTROL Ausführungsstatus abrufen]**.
+
+* **Verfügbare Instanzen** Die Liste wird aus dem Adobe-Profil der ausgewählten Verbindung geladen. Jede Kennzeichnung zeigt den Instanznamen und, wenn sie bereitgestellt wird, die Umgebung (Vorschau, Produktion oder Hub) an.
+* **Leeres Feld** Wenn Sie das Feld leer lassen, verwendet der -Mitarbeiter den Standardkontext.
+* **Zugeordnete Werte:** Wenn Sie einen Wert zuordnen, verwenden Sie den genauen HTTPS-Ursprung der Instanz ohne Pfad, Abfrageparameter oder abschließenden Schrägstrich.
+* **Nicht verfügbare Instanzen** Eine ungültige Instanz oder eine Instanz, die nicht mehr für die Verbindung verfügbar ist, führt dazu, dass das Modul fehlschlägt. Das Modul wechselt nicht leise zu einer anderen Instanz.
+
+Wenn Sie den Status einer Aufgabe überprüfen, verwenden Sie dieselbe Verbindung und dieselbe Workfront-Instanz wie die ursprüngliche Ausführung **[!UICONTROL Eingabeaufforderung ausführen]**. Ordnen Sie die **[!UICONTROL Workfront-Instanz]** URL-Ausgabe von **[!UICONTROL Ausführen einer]**) **[!UICONTROL Ausführungsstatus abrufen]** zusammen mit der **[!UICONTROL Aufgaben-ID“]**.
+
+
 ## Modulausgabe
 
 Beide Module geben die folgenden Informationen zurück, wenn sie ohne Fehler abgeschlossen werden.
@@ -219,6 +239,10 @@ Beide Module geben die folgenden Informationen zurück, wenn sie ohne Fehler abg
   <tr> 
    <td role="rowheader">[!UICONTROL Kontext-ID]</td> 
    <td> <p>Identifiziert das Gespräch. Es ist kein Input für die Fortsetzung des Gesprächs.</p><p>Weitere Informationen finden Sie unter <a href="#use-previous-answers">Verwenden früherer Antworten</a> in diesem Artikel.</p> </td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Workfront-Instanz-URL]</td> 
+   <td> <p>Die URL der vom Modul verwendeten Workfront-Instanz. Ordnen Sie sie <b>[!UICONTROL Get Execution Status]</b> zu, um die Aufgabe mit derselben Instanz zu überprüfen.</p><p>Weitere Informationen finden Sie unter <a href="#workfront-instance">Workfront-Instanz</a> in diesem Artikel.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Status]</td> 
@@ -373,5 +397,3 @@ Führen Sie die ursprüngliche Eingabeaufforderung nicht erneut aus, nur um den 
   </tr> 
  </tbody> 
 </table>
-
-<!-- BECKY CHECK ME: Confirm the exact module and field labels in the UI (Run a Prompt, Get Execution Status, User prompt, Wait for completion, Include raw result, Task ID, and the output item names). Also confirm that the module is listed under "Adobe CX Enterprise Coworker" in the app picker. -->
