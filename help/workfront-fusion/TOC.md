@@ -3,9 +3,9 @@ user-guide-title: Adobe Workfront Fusion-Dokumentation
 breadcrumb-title: Adobe Workfront Fusion
 user-guide-description: Nutzen Sie die Dokumente, Tutorials und zusätzlichen Ressourcen, um zu erfahren, wie Sie Adobe Workfront Fusion in Ihrer Organisation implementieren und effektiv nutzen können.
 nudge: true
-source-git-commit: 759bfd6f1cf59e597053db18c69f4aa724f60049
+source-git-commit: 68aa16c3b829de52b427aae747e44f3adb1fd6ae
 workflow-type: tm+mt
-source-wordcount: '2859'
+source-wordcount: '2868'
 ht-degree: 46%
 ---
 
@@ -15,6 +15,7 @@ ht-degree: 46%
 * Fusion-Veröffentlichungen {#fusion-release-activity}
   * [Adobe Workfront Fusion-Veröffentlichungen](/help/workfront-fusion/fusion-product-releases/fusion-release-activity.md)
   * Fusion-Versionen - 2026 {#fusion-releases-2026}
+    * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 30. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-30.md)
     * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 23. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-23.md)
     * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 16. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-16.md)
     * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 9. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-9.md)
@@ -49,8 +50,8 @@ ht-degree: 46%
     * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 23. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-23.md)
   * Fusion-Versionen 2025 {#fusion-releases-2025}
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 16. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-16.md)
-    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 9. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-9.md)
-    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 2. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-2.md)
+    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: 9. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-9.md)
+    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: 2. Februar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-2-2.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 26. Januar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-1-26.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 19. Januar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-1-19.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 12. Januar 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-1-12.md)
@@ -111,7 +112,7 @@ ht-degree: 46%
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 8. April 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-4-8.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 11. März 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-3-14.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 26. Februar 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-2-26.md)
-    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 5. Februar 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-2-5.md)
+    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: 5. Februar 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-2-5.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 1. Januar 2024](/help/workfront-fusion/fusion-product-releases/fusion-releases-2024/fusion-2024-1-4.md)
   * Fusion-Versionen 2023 {#fusion-releases-2023}
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 27. November 2023](/help/workfront-fusion/fusion-product-releases/fusion-releases-2023/fusion-2023-11-30.md)
@@ -147,7 +148,7 @@ ht-degree: 46%
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 28. Februar 2022](/help/workfront-fusion/fusion-product-releases/fusion-releases-2022/fusion-feb-28-22.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 21. Februar 2022](/help/workfront-fusion/fusion-product-releases/fusion-releases-2022/fusion-feb-21-22.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 14. Februar 2022](/help/workfront-fusion/fusion-product-releases/fusion-releases-2022/fusion-feb-14-22.md)
-    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 3. Januar 2022](/help/workfront-fusion/fusion-product-releases/fusion-releases-2022/fusion-jan-3-22.md)
+    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: 3. Januar 2022](/help/workfront-fusion/fusion-product-releases/fusion-releases-2022/fusion-jan-3-22.md)
   * Fusion-Versionen 2021 {#fusion-releases-2021}
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 29. November 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-nov-29-21.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 15. November 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-nov-15-21.md)
@@ -172,7 +173,7 @@ ht-degree: 46%
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 25. Januar 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-jan-25.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 18. Januar 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-jan-18.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 11. Januar 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-jan-11.md)
-    * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 4. Januar 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-jan-4.md)
+    * {hide-from-toc}[Versionsaktivität von Workfront Fusion: 4. Januar 2021](/help/workfront-fusion/fusion-product-releases/fusion-releases-2021/fusion-jan-4.md)
   * Fusion-Versionen 2020 {#fusion-releases-2020}
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungsaktivität: Woche vom 7. Dezember 2020](/help/workfront-fusion/fusion-product-releases/fusion-releases-2020/fusion-dec-7.md)
     * {hide-from-toc}[Workfront Fusion-Veröffentlichungen: Woche vom 30. November 2020](/help/workfront-fusion/fusion-product-releases/fusion-releases-2020/fusion-nov-30.md)
@@ -272,7 +273,7 @@ ht-degree: 46%
     * [Hinzufügen eines Moduls zu einem Szenario](/help/workfront-fusion/create-scenarios/add-modules/add-a-module-basic.md)
     * [Konfigurieren eines Moduls](/help/workfront-fusion/create-scenarios/add-modules/configure-a-modules-settings.md)
     * [Hinzufügen einer KI-Eingabeaufforderung zu Ihrem Szenario](/help/workfront-fusion/create-scenarios/add-modules/add-an-ai-prompt-to-your-scenario.md)
-    * {hide-from-toc}[Generieren eines Szenario-Segments mithilfe von KI](/help/workfront-fusion/create-scenarios/add-modules/add-a-module-with-ai.md)
+    * {hide-from-toc}[Erstellen eines Szenario-Segments mithilfe von KI](/help/workfront-fusion/create-scenarios/add-modules/add-a-module-with-ai.md)
     * [Kopieren von Modulen oder Szenarios](/help/workfront-fusion/create-scenarios/add-modules/copy-modules-or-scenarios.md)
     * [Speichern und Wiederverwenden von Szenarioabschnitten mit Snippets](/help/workfront-fusion/create-scenarios/add-modules/use-snippets.md)
     * [Erstellen von Szenarios mit Adobe Workfront Fusion-Vorlagen](/help/workfront-fusion/create-scenarios/add-modules/create-scenarios-with-fusion-templates.md)

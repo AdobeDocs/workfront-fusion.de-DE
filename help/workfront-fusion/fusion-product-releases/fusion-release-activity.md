@@ -23,9 +23,9 @@ feature_v2:
 subfeature_v2:
   - id: a29813d3-f0cc-4b60-9396-13b558370803
     internal-label: Product announcements
-source-git-commit: 9df7ab4710dd5b0edc55dc2f640861bda4a173bc
+source-git-commit: 68aa16c3b829de52b427aae747e44f3adb1fd6ae
 workflow-type: tm+mt
-source-wordcount: '1692'
+source-wordcount: '1701'
 ht-degree: 80%
 ---
 # Überblick über Adobe Workfront Fusion-Veröffentlichungen
@@ -36,6 +36,7 @@ Adobe Workfront Fusion verbindet Ihre Anwendungen und Webservices nahtlos, sodas
 
 ### November 2026
 
+* [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 30. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-30.md)
 * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 23. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-23.md)
 * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 16. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-16.md)
 * [Workfront Fusion-Veröffentlichungsaktivität: Woche vom 9. November 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-9.md)
