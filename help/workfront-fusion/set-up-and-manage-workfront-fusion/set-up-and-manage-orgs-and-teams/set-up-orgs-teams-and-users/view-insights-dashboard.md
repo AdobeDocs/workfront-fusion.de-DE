@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 628fb65a2bd3aa7ed434cde26a55077d176f67f6
+source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
 workflow-type: tm+mt
-source-wordcount: '1334'
+source-wordcount: '1397'
 ht-degree: 3%
 ---
 # Anzeigen des Insights-Dashboards für eine Organisation
@@ -71,6 +71,10 @@ In dieser Tabelle werden alle fehlgeschlagenen oder warnenden Szenarien in Ihrer
 In diesem Diagramm können Sie die Anzahl der in Ihrer Organisation verwendeten Vorgänge anzeigen. Sie können bestimmte Teams oder Szenarien auswählen und Vorgänge in der letzten Woche, im letzten Monat oder im letzten Jahr anzeigen.
 * **Top-Szenarien nach Vorgängen**
 In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge verwenden. Sie können bestimmte Teams auswählen oder Daten des letzten Tages, der letzten Woche oder des letzten Monats anzeigen.
+* **Vorgänge nach Connector**
+Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Unternehmens im ausgewählten Zeitraum ausführen. Die acht wichtigsten Connectoren werden einzeln aufgeführt, der Rest wird als **Sonstige** gruppiert.
+
+  Um Details zu einem Connector anzuzeigen, bewegen Sie den Mauszeiger über den entsprechenden Abschnitt des Diagramms. In einem Fenster werden der Name des Connectors, die Anzahl der Vorgänge und sein Anteil an den gesamten Vorgängen angezeigt.
 
 <!--
 
@@ -95,7 +99,7 @@ In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge ver
 
 ## Anzeigen des Fusion Insights-Dashboards
 
-1. Klicken Sie in Fusion **linken** auf „Insights“.
+1. Klicken Sie in Fusion im linken Navigationsbereich auf **Insights**.
 
    Das Dashboard wird geöffnet.
 
@@ -104,7 +108,7 @@ In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge ver
    In allen Diagrammen wird zu diesem Zeitpunkt eine Linie angezeigt, und in jedem Diagramm wird ein Fenster mit den Daten für diese Zeit angezeigt.
 1. Um Daten für ein bestimmtes Szenario im Diagramm Ausführungen pro Szenario oder im Diagramm Dauer der Ausführungen anzuzeigen, klicken Sie auf einen Balken mit der Farbe für das Szenario, für das Sie Daten anzeigen möchten. Um zur Ansicht mit allen Szenarien zurückzukehren, klicken Sie erneut auf das Diagramm.
 1. Um zu einem bestimmten Szenario zu wechseln, das im Diagramm Ausführungen pro Szenario oder im Diagramm Dauer der Ausführungen angezeigt wird, klicken Sie mit der rechten Maustaste auf einen Balken in der Farbe für das Szenario und wählen Sie **Szenario in neuer Registerkarte öffnen**.
-1. Um ein Diagramm zu erweitern, klicken Sie auf **Erweitern** Symbol ![Erweitern](assets/expand-icon.png) in der rechten oberen Ecke des Diagramms.
+1. Um ein Diagramm zu erweitern, klicken Sie auf das Symbol **Erweitern** ![Symbol für Erweitern](assets/expand-icon.png) in der oberen rechten Ecke des Diagramms.
 1. Um den Zeitbereich des Dashboards zu ändern, klicken Sie in das Feld Zeitbereich in der oberen rechten Ecke des Dashboards und wählen Sie dann einen neuen Zeitrahmen aus. Der längste verfügbare Zeitraum beträgt 24 Stunden, der kürzeste 15 Minuten.
 1. Um die Diagramme zu aktualisieren, klicken Sie auf das Aktualisierungssymbol oben rechts im Dashboard.
 1. Um einen anderen Pool anzuzeigen, klicken Sie auf das Feld Pool in der oberen linken Ecke des Dashboards und wählen Sie dann den Pool aus, den Sie anzeigen möchten.
@@ -115,8 +119,8 @@ Sie können auswählen, welche Widgets in welcher Reihenfolge im Insights-Dashbo
 
 ### Widgets hinzufügen, entfernen oder neu anordnen
 
-1. Klicken Sie in der linken Navigation auf **Insights** ![Insights-Symbol](assets/insights-icon.png).
-1. Klicken Sie **[!UICONTROL der Insights]** Kopfzeile auf „Anpassen“.
+1. Klicken Sie in der linken Navigation auf das Symbol **Insights** ![Insights](assets/insights-icon.png).
+1. Klicken Sie in der Insights-Kopfzeile auf **[!UICONTROL Anpassen]**.
 
    Ein Seitenbereich wird geöffnet. Sie listet jedes Widget als Karte auf, die eine Vorschau, den Widget-Namen und eine Beschreibung anzeigt.
 
@@ -144,15 +148,15 @@ Um die Daten jedes Widgets neu zu laden, klicken Sie auf **[!UICONTROL Aktualisi
 
 Beim ersten Öffnen des Insights-Dashboards erhalten Sie über ein Begrüßungsdialogfeld die Möglichkeit, eine Tour zu starten oder zu überspringen.
 
-Die Tour zeigt die einzelnen Widgets in Ihrer gespeicherten Reihenfolge sowie die Schaltfläche **[!UICONTROL Anpassen]** und das Bedienfeld, die Schaltfläche **[!UICONTROL Aktualisieren]** und die Schaltfläche **[!UICONTROL Wiederholen]** in der Titelleiste.
+Die Tour zeigt die einzelnen Widgets in Ihrer gespeicherten Reihenfolge sowie die Schaltfläche und das Bedienfeld **[!UICONTROL Anpassen]**, die Schaltfläche **[!UICONTROL Aktualisieren]** und die Schaltfläche **[!UICONTROL Tour wiederholen]** in der Titelleiste.
 
-Um die Tour jederzeit neu zu starten, klicken Sie auf das Informationssymbol ![Informationssymbol](assets/insights-tour-information.png) in der Titelleiste.
+Um die Tour jederzeit neu zu starten, klicken Sie auf das Informationssymbol ![Tour-Informationen](assets/insights-tour-information.png) in der Titelleiste.
 
-Die Tour beginnt nicht, wenn Sie das Insights-Dashboard über einen Link in einem Szenario öffnen. Weitere Informationen finden Sie unter [Öffnen des Insights-Dashboards aus einem Szenario](#open-the-insights-dashboard-from-a-scenario) in diesem Artikel.
+Die Tour beginnt nicht, wenn Sie das Insights-Dashboard über einen Link in einem Szenario öffnen. Weitere Informationen finden Sie unter [Öffnen des Insights-Dashboards von einem Szenario aus](#open-the-insights-dashboard-from-a-scenario) in diesem Artikel.
 
 ## Nach Szenarien und Teams anhand der ID suchen
 
-In den Widgets **[!UICONTROL Organisationsvorgänge]** und **[!UICONTROL Top-Szenarien nach]**) entsprechen die Felder **[!UICONTROL Szenario]** und **[!UICONTROL Team]** in Bezug auf die ID sowie den Namen. Jede Option zeigt ihre ID unter dem Namen an, z. B. „ID 123“.
+In den Widgets **[!UICONTROL Organisationsvorgänge]** und **[!UICONTROL Top-Szenarien nach Vorgängen]** stimmen die Felder **[!UICONTROL Szenario]** und **[!UICONTROL Team]** in Bezug auf die ID und den Namen überein. Jede Option zeigt ihre ID unter dem Namen an, z. B. „ID 123“.
 
 * In den Listen werden die ersten 500 Szenarien und die ersten 200 Teams geladen. Wenn Sie eine ID eingeben, die sich nicht in der geladenen Liste befindet, sucht Fusion diese nach kurzer Verzögerung automatisch.
 * Wenn Sie ein Szenario löschen, wird auch das Team gelöscht, das automatisch für dieses Szenario ausgefüllt wurde.
@@ -169,14 +173,14 @@ So gehen Sie von einem Szenario aus zur Insights-Seite:
 
 1. Öffnen Sie die Seite mit den Szenario-Details:
 
-   1. Klicken Sie **[!UICONTROL linken Panel auf]** Registerkarte „Szenario“ und dann auf ein Szenario, zu dem Sie Details anzeigen möchten.
+   1. Klicken Sie im linken Bereich auf die Registerkarte **[!UICONTROL Szenario]** und dann auf ein Szenario, zu dem Sie Details wünschen.
 
       ODER
 
-      Wenn Sie an dem Szenario im Szenario-Editor arbeiten, klicken Sie auf den Pfeil nach links ![Beenden der Bearbeitung](assets/exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
-      1. Klicken Sie auf **Registerkarte** Berichte“ oben auf der Seite.
+      Wenn Sie an dem Szenario im Szenario-Editor arbeiten, klicken Sie auf den Pfeil nach links ![Bearbeiten-Pfeil beenden](assets/exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
+      1. Klicken Sie oben auf der Seite auf die Registerkarte **Berichte**.
 
-* Das Widget **[!UICONTROL Organisationsvorgänge]** wird gefiltert für dieses Szenario und Team geöffnet und die Seite scrollt zum Widget.
+* Das Widget **[!UICONTROL Organisationsvorgänge]** wird nach diesem Szenario und Team gefiltert geöffnet und die Seite scrollt zum Widget.
 * Wenn Sie das Widget von der Seite entfernt haben, wird stattdessen eine Warnung mit der Schaltfläche **[!UICONTROL Widget hinzufügen]** angezeigt.
 
 ## Verwenden des dunklen Modus
@@ -185,12 +189,12 @@ Das Insights-Dashboard und seine Widgets folgen automatisch Ihrer Einstellung f�
 
 ## Zugriff auf Leistungs-Widgets
 
-Das **[!UICONTROL Performance]**-Widget wird nur Benutzern angezeigt, die über eine der folgenden Berechtigungen verfügen:
+Das Widget **[!UICONTROL Leistung]** wird nur Benutzern angezeigt, die über eine der folgenden Berechtigungen verfügen:
 
 * Organisation in der aktiven Organisation bearbeiten
 * Organisationsansicht auf der Admin-Seite
 
-Das Widget wird auf der Seite und im Bedienfeld **[!UICONTROL Anpassen]** für andere Benutzer ausgeblendet. Wenn Benutzenden später Zugriff gewährt wird, kehrt das Widget an seiner gespeicherten Position zurück. Das direkte Öffnen der Insights-URL umgeht diese Prüfung nicht.
+Das Widget ist auf der Seite und im Bedienfeld **[!UICONTROL Anpassen]** für andere Benutzer ausgeblendet. Wenn Benutzenden später Zugriff gewährt wird, kehrt das Widget an seiner gespeicherten Position zurück. Das direkte Öffnen der Insights-URL umgeht diese Prüfung nicht.
 
 ## Filtern und Speichern von Ausführungen im Ausführungsprotokoll
 
@@ -208,7 +212,7 @@ Verwenden Sie das Ausführungsprotokoll, um Szenario-Ausführungen zu finden, be
    Bei den meisten Filtern können Sie festlegen, dass nur die ausgewählten Werte oder alles außer ihnen übereinstimmen sollen.
 
 1. Klicken Sie auf eine Ausführung, um weitere Details zu ihrem Fehler anzuzeigen.
-1. Um eine Klartext-Erklärung eines Fehlers zu erhalten, bewegen Sie den Mauszeiger über die fehlgeschlagene Ausführung und klicken Sie auf **[!UICONTROL Erläutern]**. Weitere Informationen finden Sie unter [Szenariofehler mit KI erläutern](/help/workfront-fusion/manage-scenarios/explain-errors-with-ai.md).
+1. Um eine Klartext-Erklärung eines Fehlers zu erhalten, bewegen Sie den Mauszeiger über die fehlgeschlagene Ausführung und klicken Sie auf **[!UICONTROL Erläutern]**. Weitere Informationen finden Sie unter [Szenariofehler mit KI erklären](/help/workfront-fusion/manage-scenarios/explain-errors-with-ai.md).
 1. Um ein oder mehrere Szenarien, die nach wiederholten Fehlern automatisch deaktiviert wurden, erneut zu aktivieren, wählen Sie die Ausführungen aus und klicken Sie dann auf **Aktivieren**.
 
    >[!NOTE]
