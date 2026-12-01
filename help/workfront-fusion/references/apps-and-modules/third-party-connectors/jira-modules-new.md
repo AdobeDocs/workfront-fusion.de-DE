@@ -14,9 +14,9 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 818b14eb26bab6d81f95daf1c8c7ee831402c879
+source-git-commit: d0ff8957e8fa6f1871debc7da17255f206918251
 workflow-type: tm+mt
-source-wordcount: '2675'
+source-wordcount: '2703'
 ht-degree: 22%
 ---
 # Jira-Module
@@ -100,14 +100,14 @@ Um eine OAuth2-Verbindung zu Jira herzustellen, müssen Sie eine Anwendung in Ji
 >
 >Sie müssen Zugriff auf die Jira-Developer Console haben, um ein OAuth2-Programm für Ihre Jira-Verbindung zu erstellen und zu konfigurieren.
 
-1. Gehen Sie zur [Jira Developer Console](https://developer.atlassian.com/console.myapps/).
-1. Klicken Sie im Bereich Meine Apps auf **Erstellen** und wählen Sie dann **OAuth 2.0-Integration**.
-1. Geben Sie einen Namen für die Integration ein, stimmen Sie den Bedingungen für den Entwickler zu und klicken Sie auf **Erstellen**.
+1. Navigieren Sie zur [Jira-Developer Console](https://developer.atlassian.com/console.myapps/).
+1. Klicken Sie im Bereich „Meine Apps“ auf **Erstellen** und wählen Sie dann **OAuth 2.0-Integration**.
+1. Geben Sie einen Namen für die Integration ein, akzeptieren Sie die Bedingungen für den Entwickler und klicken Sie auf **Erstellen**.
 
    Die Anwendung wird erstellt und Sie gelangen in den Bereich für die Anwendungskonfiguration.
-1. Klicken Sie **linken** auf „Berechtigungen“.
-1. Suchen Sie im Bereich Berechtigungen die Zeile **Jira API** .
-1. Klicken Sie **der Jira** API-Zeile auf „Hinzufügen“ und klicken Sie dann **derselben Zeile auf** Weiter“.
+1. Klicken Sie im linken Navigationsbereich auf **Berechtigungen**.
+1. Suchen Sie im Bereich „Berechtigungen“ die Zeile **Jira-API**.
+1. Klicken Sie in der Jira-API-Zeile auf **Hinzufügen** und anschließend auf **Weiter** in derselben Zeile.
 1. Aktivieren Sie die folgenden Bereiche:
 
    * Jira-Problemdaten anzeigen (`read:jira-work`)
@@ -115,8 +115,8 @@ Um eine OAuth2-Verbindung zu Jira herzustellen, müssen Sie eine Anwendung in Ji
    * Probleme erstellen und verwalten (`write:jira-work`)
 
 1. Klicken Sie in der linken Navigation auf **Autorisierung**.
-1. Klicken Sie **Hinzufügen** in der Zeile für die OAuth 2.0-Autorisierung.
-1. Geben Sie im Feld **Callback** URL eine der folgenden URLs ein, die auf Ihrem Workfront Fusion-Rechenzentrum basieren:
+1. Klicken Sie in der Zeile für die OAuth 2.0-Autorisierung auf **Hinzufügen**.
+1. Geben Sie im Feld **Callback-URL** eine der folgenden URLs ein, die auf Ihrem Workfront Fusion-Rechenzentrum basieren:
 
    | Fusion-Rechenzentrum | Callback-URL |
    |---|---|
@@ -124,14 +124,14 @@ Um eine OAuth2-Verbindung zu Jira herzustellen, müssen Sie eine Anwendung in Ji
    | EU | `https://app-eu.workfrontfusion.com/oauth/cb/workfront-jira2` |
    | Azure | `https://app-az.workfrontfusion.com/oauth/cb/workfront-jira2` |
 
-1. Klicken Sie in der linken Navigation auf **Einstellungen**.
-1. (Optional) Geben Sie eine Beschreibung in das Feld Beschreibung ein und klicken Sie **diesem Feld auf**&#x200B;Änderungen speichern“.
+1. Klicken Sie im linken Navigationsbereich auf **Einstellungen**.
+1. (Optional) Geben Sie eine Beschreibung in das Feld Beschreibung ein und klicken Sie unter diesem Feld auf **Änderungen speichern**.
 1. Kopieren Sie die Client-ID und den geheimen Client-Schlüssel aus dem Bereich Einstellungen an einen sicheren Speicherort oder lassen Sie diese Seite offen, während Sie die Verbindung in Fusion konfigurieren.
-1. Fahren Sie fort [Konfigurieren der OAutt2-Verbindung in Fusion](#configure-the-oauth2-connection-in-fusion)
+1. Weiter zu [Konfigurieren der OAutt2-Verbindung in Fusion](#configure-the-oauth2-connection-in-fusion)
 
 #### Konfigurieren der OAuth2-Verbindung in Fusion
 
-1. Klicken Sie in einem beliebigen Jira-Modul **Hinzufügen** neben dem Feld Verbindung .
+1. Klicken Sie in einem beliebigen Jira-Modul neben dem Feld Verbindung auf **Hinzufügen**.
 1. Konfigurieren Sie die folgenden Felder:
 
    <table style="table-layout:auto"> 
@@ -140,7 +140,7 @@ Um eine OAuth2-Verbindung zu Jira herzustellen, müssen Sie eine Anwendung in Ji
     <tbody> 
      <tr> 
       <td role="rowheader"> <p>Verbindungstyp</p> </td> 
-      <td> <p>Wählen Sie <b>OAuth 2</b> aus.</p> </td> 
+      <td> <p><b>OAuth 2</b> auswählen.</p> </td> 
      </tr> 
      <tr> 
       <td role="rowheader"> <p>Verbindungsname</p> </td> 
@@ -156,11 +156,11 @@ Um eine OAuth2-Verbindung zu Jira herzustellen, müssen Sie eine Anwendung in Ji
      </tr>
      <tr> 
       <td role="rowheader">Client-ID</td> 
-      <td> <p>Geben Sie die Client-ID der Jira-Anwendung ein, die Sie in "<a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override=""> einer OAuth2-Anwendung in Jira“ erstellt </a>.</p> </td> 
+      <td> <p>Geben Sie die Client-ID der Jira-Anwendung ein, die Sie in <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Erstellen einer OAuth2-Anwendung in Jira</a> erstellt haben.</p> </td> 
      </tr> 
      <tr> 
       <td role="rowheader">Client-Geheimnis</td> 
-      <td> <p>Geben Sie den geheimen Client-Schlüssel der Jira-Anwendung ein, die Sie in <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Erstellen einer OAuth2-Anwendung in Jira</a> erstellt haben.</p> </td> 
+      <td> <p>Geben Sie das Client-Geheimnis der Jira-Anwendung ein, die Sie in <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Erstellen einer OAuth2-Anwendung in Jira</a> erstellt haben.</p> </td> 
      </tr> 
      <tr> 
       <td role="rowheader">Zusätzliche Bereiche</td> 
@@ -187,10 +187,11 @@ Das Erstellen einer Basisverbindung zu Jira unterscheidet sich, je nachdem, ob S
 >[!IMPORTANT]
 >
 > Um eine einfache Verbindung zu Jira Cloud herzustellen, benötigen Sie ein Jira-API-Token.
->Anweisungen zum Erwerb eines Jira-API-Tokens finden Sie unter [Verwalten von API-Token für Ihr Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) in der Atlassian-Dokumentation.
+>Das Jira-Token **muss** mindestens über den `read:jira-user`-Bereich verfügen, um eine Verbindung zu erstellen.
+>Anweisungen zum Erfassen eines Jira-API-Tokens finden Sie unter [Verwalten von API-Token für Ihr Atlassian-Konto](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) in der Atlassian-Dokumentation.
 
 
-1. Klicken Sie in einem beliebigen Jira-Modul **Hinzufügen** neben dem Feld Verbindung .
+1. Klicken Sie in einem beliebigen Jira-Modul neben dem Feld Verbindung auf **Hinzufügen**.
 1. Konfigurieren Sie die folgenden Felder:
 
    <table style="table-layout:auto"> 
@@ -199,7 +200,7 @@ Das Erstellen einer Basisverbindung zu Jira unterscheidet sich, je nachdem, ob S
     <tbody> 
      <tr> 
       <td role="rowheader"> <p>Verbindungstyp</p> </td> 
-      <td> <p>Wählen Sie <b>Standard</b> für diese Verbindung aus.</p></td>
+      <td> <p><b>Standard</b> für diese Verbindung auswählen.</p></td>
      </tr> 
      <tr> 
       <td role="rowheader"> <p>Verbindungsname</p> </td> 
@@ -235,10 +236,10 @@ Das Erstellen einer Basisverbindung zu Jira unterscheidet sich, je nachdem, ob S
 >[!IMPORTANT]
 >
 > Um eine einfache Verbindung zum Jira-Rechenzentrum herzustellen, benötigen Sie ein Jira Personal Access Token (PAT).
->Anweisungen zum Erwerb eines Jira Personal Access Token finden Sie unter [Verwalten von API Token für Ihr Atlassian-Konto](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) in der Atlassian-Dokumentation.
+>Anweisungen zum Erwerb eines Jira Personal Access Token finden Sie unter [Verwalten von API-Token für Ihr Atlassian-Konto](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) in der Atlassian-Dokumentation.
 >Überlegungen zum Erstellen des PATS finden Sie unter [Konfigurieren des PATS](#configure-your-pat) in diesem Artikel.
 
-1. Klicken Sie in einem beliebigen Jira-Modul **Hinzufügen** neben dem Feld Verbindung .
+1. Klicken Sie in einem beliebigen Jira-Modul neben dem Feld Verbindung auf **Hinzufügen**.
 1. Konfigurieren Sie die folgenden Felder:
 
    <table style="table-layout:auto"> 
@@ -247,7 +248,7 @@ Das Erstellen einer Basisverbindung zu Jira unterscheidet sich, je nachdem, ob S
     <tbody> 
      <tr> 
       <td role="rowheader"> <p>Verbindungstyp</p> </td> 
-      <td> <p>Wählen Sie <b>Standard</b> für diese Verbindung aus.</p></td>
+      <td> <p><b>Standard</b> für diese Verbindung auswählen.</p></td>
      </tr> 
      <tr> 
       <td role="rowheader"> <p>Verbindungsname</p> </td> 
@@ -278,7 +279,7 @@ Das Erstellen einer Basisverbindung zu Jira unterscheidet sich, je nachdem, ob S
 
 Um eine einfache Verbindung zum Jira-Rechenzentrum herzustellen, benötigen Sie ein Jira Personal Access Token (PAT).
 
-Anweisungen zum Erwerb eines Jira Personal Access Token finden Sie unter [Verwalten von API Token für Ihr Atlassian-Konto](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) in der Atlassian-Dokumentation.
+Anweisungen zum Erwerb eines Jira Personal Access Token finden Sie unter [Verwalten von API-Token für Ihr Atlassian-Konto](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) in der Atlassian-Dokumentation.
 
 Möglicherweise benötigen Sie bei der Konfiguration Ihres PAT die folgenden Informationen
 
@@ -292,7 +293,7 @@ Möglicherweise benötigen Sie bei der Konfiguration Ihres PAT die folgenden Inf
 
 * Dateikonfigurationen
 
-Um einen Pfad zu verwenden, müssen Sie Folgendes in der `jira/bin/WEB-INF/classes` Dateien im `jira-config.properties` aktivieren:
+Um einen PAT zu verwenden, müssen Sie Folgendes in den Dateien `jira/bin/WEB-INF/classes` in der Datei `jira-config.properties` aktivieren:
 
 * `jira.rest.auth.allow.basic = true`
 * `jira.rest.csrf.disabled = true`
@@ -301,30 +302,35 @@ Wenn diese Datei nicht vorhanden ist, müssen Sie sie erstellen.
 
 ### Erstellen einer Service-Konto-API-Token-Verbindung zu Jira
 
-Verwenden Sie diese Option für ein Jira-Service-Konto, das sich mit einem API-Token authentifiziert. Wählen Sie im Feld **Verbindungstyp** die Option **Service-Konto-API-Token**.
+Verwenden Sie diese Option für ein Jira-Service-Konto, das sich mit einem API-Token authentifiziert. Wählen Sie im Feld **Verbindungstyp** das **API-Token für das Service-Konto** aus.
 
-1. Klicken Sie in einem beliebigen Jira-Modul **Hinzufügen** neben dem Feld **Verbindung**.
-1. Wählen Sie im Feld **Verbindungstyp** die Option **Service-Konto-API-Token**.
-1. Geben Sie einen **Verbindungsnamen“**.
+>[!IMPORTANT]
+>
+>Das Jira-Token **muss** mindestens über den `read:jira-user`-Bereich verfügen, um eine Verbindung zu erstellen.
+
+
+1. Klicken Sie in einem beliebigen Jira-Modul auf **Hinzufügen** neben dem Feld **Verbindung**.
+1. Wählen Sie im Feld **Verbindungstyp** das **API-Token für das Service-Konto** aus.
+1. Geben Sie einen **Verbindungsnamen ein**.
 1. Geben Sie die **Service-URL** für Ihre Jira-Instanz ein.
-1. Wählen Sie den entsprechenden **Jira-Kontotyp** aus.
+1. Wählen Sie den entsprechenden **Jira-Kontotyp**.
 1. Geben Sie das API-Token für das Jira-Service-Konto ein.
 1. Wählen Sie die **API-Version** aus, die diese Verbindung verwenden soll.
-1. Klicken Sie **Fortfahren**, um die Verbindung herzustellen und zum Modul zurückzukehren.
+1. Klicken Sie auf **Fortfahren**, um die Verbindung zu erstellen, und kehren Sie zum Modul zurück.
 
 ### Erstellen einer OAuth2-Verbindung für ein Service-Konto mit Jira
 
-Verwenden Sie diese Option für ein Jira-Service-Konto, das sich bei OAuth 2 authentifiziert. Wählen Sie im Feld **Verbindungstyp** die Option **Service-Konto OAuth 2** aus.
+Verwenden Sie diese Option für ein Jira-Service-Konto, das sich bei OAuth 2 authentifiziert. Wählen Sie im Feld **Verbindungstyp** **Dienstkonto-OAuth 2** aus.
 
-1. Klicken Sie in einem beliebigen Jira-Modul **Hinzufügen** neben dem Feld **Verbindung**.
-1. Wählen Sie im Feld **Verbindungstyp** die Option **Service-Konto OAuth 2** aus.
-1. Geben Sie einen **Verbindungsnamen“**.
+1. Klicken Sie in einem beliebigen Jira-Modul auf **Hinzufügen** neben dem Feld **Verbindung**.
+1. Wählen Sie im Feld **Verbindungstyp** **Dienstkonto-OAuth 2** aus.
+1. Geben Sie einen **Verbindungsnamen ein**.
 1. Geben Sie die **Service-URL** für Ihre Jira-Instanz ein.
-1. Wählen Sie den entsprechenden **Jira-Kontotyp** aus.
-1. Geben Sie die **Client-ID** und **Client-Geheimnis** für die Jira OAuth 2-Anwendung ein, die mit dem Service-Konto verknüpft ist.
-1. Geben Sie optional (**Bereiche) ein** die für die Verbindung erforderlich sind.
+1. Wählen Sie den entsprechenden **Jira-Kontotyp**.
+1. Geben Sie die **Client-ID** und das **Client-Geheimnis** für die Jira OAuth 2-Anwendung ein, die mit dem Service-Konto verknüpft ist.
+1. Geben Sie optional **zusätzliche Bereiche** ein, die für die Verbindung erforderlich sind.
 1. Wählen Sie die **API-Version** aus, die diese Verbindung verwenden soll.
-1. Klicken Sie **Fortfahren**, um die Verbindung herzustellen und zum Modul zurückzukehren.
+1. Klicken Sie auf **Fortfahren**, um die Verbindung zu erstellen, und kehren Sie zum Modul zurück.
 
 ## Jira-Module und ihre Felder
 
@@ -366,7 +372,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz hinzugefügt, aktu
       </ul> </li> 
      <li>Wählen Sie einen oder mehrere Ereignistypen aus, die dieses Szenario zum Trigger bringen sollen.</li> 
      <li>Geben Sie einen Jira Query Language-Filter für dieses Modul ein.<p>Weitere Informationen zu JQL finden Sie unter <a href="https://www.atlassian.com/blog/jira-software/jql-the-most-flexible-way-to-search-jira-14#:~:text=JQLstandsforJiraQuery,projectmanagers%2Candbusinessusers.">JQL</a> auf der Atlassian-Hilfeseite. </p></li>
-     <li>Klicken Sie <b>Speichern</b>, um den Webhook zu speichern. 
+     <li>Klicken Sie auf <b>Speichern</b>, um den Webhook zu speichern. 
     </ol> </td> 
   </tr> 
  </tbody> 
@@ -400,7 +406,7 @@ Dieses Aktionsmodul fügt einem Sprint ein oder mehrere Probleme hinzu.
   </tr> 
   <tr> 
    <td role="rowheader">Anfrage-ID oder Schlüssel</td> 
-   <td>Klicken Sie für jedes Problem oder jeden Schlüssel, das bzw. den Sie dem Sprint hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie die Problem-ID oder den Schlüssel ein. Sie können bis zu 50 in einem Modul eingeben.</td> 
+   <td>Klicken Sie für jedes Problem oder jeden Schlüssel, das/den Sie dem Sprint hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie die Problem-ID oder den Schlüssel ein. Sie können bis zu 50 in einem Modul eingeben.</td> 
   </tr> 
  </tbody> 
 </table>
