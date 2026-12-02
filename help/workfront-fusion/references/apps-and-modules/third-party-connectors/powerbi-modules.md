@@ -164,7 +164,7 @@ Um diese Verbindung zu erstellen, benötigen Sie Folgendes:
     </tbody>
    </table>
 
-1. Fahren Sie fort, um dem Service-Prinzipal Zugriff auf Power BI zu gewähren](#give-the-service-principal-access-to-power-bi).[
+1. Fahren Sie fort, um dem Service-Prinzipal Zugriff auf Power BI zu gewähren[&#128279;](#give-the-service-principal-access-to-power-bi).
 
 #### Dem Service-Prinzipal Zugriff auf Power BI erteilen
 
@@ -573,7 +573,7 @@ Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu o
         <p>Fügen Sie die Zeilenfelder hinzu.</p>
         <ul>
           <li>
-            <p><b>[!UICONTROL-Schlüssel]</b>
+            <p><b>[!UICONTROL -Schlüssel]</b>
             </p>
             <p>Geben Sie den Schlüsselnamen ein oder ordnen Sie ihn zu.</p>
           </li>
@@ -741,7 +741,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
   <col/>
   <tbody>
     <tr>
-      <td role="rowheader">[!UICONTROL-Datenbank]  </td>
+      <td role="rowheader">[!UICONTROL -Datenbank]  </td>
       <td>
         <p>Geben Sie die Datenbank ein, die Sie verwenden möchten, oder ordnen Sie sie zu.</p>
       </td>
