@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
+source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
 workflow-type: tm+mt
-source-wordcount: '1397'
-ht-degree: 3%
+source-wordcount: '1505'
+ht-degree: 2%
 ---
 # Anzeigen des Insights-Dashboards für eine Organisation
 
@@ -69,12 +69,18 @@ Im Dashboard „Fusion Insights“ werden die folgenden Metriken angezeigt.
 In dieser Tabelle werden alle fehlgeschlagenen oder warnenden Szenarien in Ihrer Organisation aufgelistet, sodass Sie Problemausführungen finden und beheben können, ohne das Dashboard verlassen zu müssen.
 * **Organisationsvorgänge**
 In diesem Diagramm können Sie die Anzahl der in Ihrer Organisation verwendeten Vorgänge anzeigen. Sie können bestimmte Teams oder Szenarien auswählen und Vorgänge in der letzten Woche, im letzten Monat oder im letzten Jahr anzeigen.
-* **Top-Szenarien nach Vorgängen**
-In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge verwenden. Sie können bestimmte Teams auswählen oder Daten des letzten Tages, der letzten Woche oder des letzten Monats anzeigen.
 * **Vorgänge nach Connector**
-Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Unternehmens im ausgewählten Zeitraum ausführen. Die acht wichtigsten Connectoren werden einzeln aufgeführt, der Rest wird als **Sonstige** gruppiert.
+Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Unternehmens in der letzten Woche, im letzten Monat oder im letzten Jahr ausgeführt haben. Die acht wichtigsten Connectoren werden einzeln aufgeführt, der Rest wird als **Sonstige** gruppiert.
 
   Um Details zu einem Connector anzuzeigen, bewegen Sie den Mauszeiger über den entsprechenden Abschnitt des Diagramms. In einem Fenster werden der Name des Connectors, die Anzahl der Vorgänge und sein Anteil an den gesamten Vorgängen angezeigt.
+* **Vorgänge nach Team**
+Diese Rangliste zeigt die Teams, die in der letzten Woche, im letzten Monat oder im letzten Jahr die meisten Vorgänge ausgeführt haben, zusammen mit dem Anteil der einzelnen Teams an der Gesamtzahl. Um die anderen Widgets nach einem Team zu filtern, klicken Sie auf das Team.
+* **Top-Szenarien nach Vorgängen**
+In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge verwenden. Sie können bestimmte Teams auswählen oder Daten des letzten Tages, der letzten Woche oder des letzten Monats anzeigen.
+
+>[!NOTE]
+>
+>Der oben in den Abschnitten Vorgänge ausgewählte Zeitrahmen gilt für alle Metriken in diesem Abschnitt.
 
 <!--
 
@@ -99,6 +105,10 @@ Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Untern
 
 ## Anzeigen des Fusion Insights-Dashboards
 
+Sie können das Fusion Insights-Dashboard über die linke Navigation öffnen, um Ausführungsmetriken für Ihre gesamte Organisation anzuzeigen, oder es über ein Szenario öffnen, um das Widget **[!UICONTROL Organisationsvorgänge]** anzuzeigen, das bereits nach diesem Szenario und seinem Team gefiltert wurde.
+
+### Anzeigen des Fusion Insights-Dashboards für die gesamte Organisation
+
 1. Klicken Sie in Fusion im linken Navigationsbereich auf **Insights**.
 
    Das Dashboard wird geöffnet.
@@ -112,6 +122,24 @@ Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Untern
 1. Um den Zeitbereich des Dashboards zu ändern, klicken Sie in das Feld Zeitbereich in der oberen rechten Ecke des Dashboards und wählen Sie dann einen neuen Zeitrahmen aus. Der längste verfügbare Zeitraum beträgt 24 Stunden, der kürzeste 15 Minuten.
 1. Um die Diagramme zu aktualisieren, klicken Sie auf das Aktualisierungssymbol oben rechts im Dashboard.
 1. Um einen anderen Pool anzuzeigen, klicken Sie auf das Feld Pool in der oberen linken Ecke des Dashboards und wählen Sie dann den Pool aus, den Sie anzeigen möchten.
+
+### Öffnen des Insights-Dashboards aus einem Szenario heraus
+
+Sie können das Insights-Dashboard mit dem Widget **[!UICONTROL Organisationsvorgänge]** öffnen, das nach einem bestimmten Szenario und Team gefiltert wurde.
+
+So gehen Sie von einem Szenario aus zur Insights-Seite:
+
+1. Öffnen Sie die Seite mit den Szenario-Details:
+
+   1. Klicken Sie im linken Bereich auf die Registerkarte **[!UICONTROL Szenario]** und dann auf ein Szenario, zu dem Sie Details wünschen.
+
+      ODER
+
+      Wenn Sie an dem Szenario im Szenario-Editor arbeiten, klicken Sie auf den Pfeil nach links ![Bearbeiten-Pfeil beenden](assets/exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
+1. Klicken Sie oben auf der Seite auf die Registerkarte **Berichte**.
+
+   Das Widget **[!UICONTROL Organisationsvorgänge]** wird nach diesem Szenario und Team gefiltert geöffnet und die Seite scrollt zum Widget.
+   Wenn Sie das Widget von der Seite entfernt haben, wird stattdessen eine Warnung mit der Schaltfläche **[!UICONTROL Widget hinzufügen]** angezeigt.
 
 ## Anpassen des Insights-Dashboards
 
@@ -164,24 +192,6 @@ In den Widgets **[!UICONTROL Organisationsvorgänge]** und **[!UICONTROL Top-Sze
 >[!NOTE]
 >
 >Der Szenariofilter im Ausführungsprotokoll stimmt nicht mit der ID überein.
-
-## Öffnen des Insights-Dashboards aus einem Szenario heraus
-
-Sie können das Insights-Dashboard mit dem Widget **[!UICONTROL Organisationsvorgänge]** öffnen, das nach einem bestimmten Szenario und Team gefiltert wurde.
-
-So gehen Sie von einem Szenario aus zur Insights-Seite:
-
-1. Öffnen Sie die Seite mit den Szenario-Details:
-
-   1. Klicken Sie im linken Bereich auf die Registerkarte **[!UICONTROL Szenario]** und dann auf ein Szenario, zu dem Sie Details wünschen.
-
-      ODER
-
-      Wenn Sie an dem Szenario im Szenario-Editor arbeiten, klicken Sie auf den Pfeil nach links ![Bearbeiten-Pfeil beenden](assets/exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
-      1. Klicken Sie oben auf der Seite auf die Registerkarte **Berichte**.
-
-* Das Widget **[!UICONTROL Organisationsvorgänge]** wird nach diesem Szenario und Team gefiltert geöffnet und die Seite scrollt zum Widget.
-* Wenn Sie das Widget von der Seite entfernt haben, wird stattdessen eine Warnung mit der Schaltfläche **[!UICONTROL Widget hinzufügen]** angezeigt.
 
 ## Verwenden des dunklen Modus
 
