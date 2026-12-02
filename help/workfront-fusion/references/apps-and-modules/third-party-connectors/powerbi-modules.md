@@ -16,14 +16,14 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
 workflow-type: tm+mt
-source-wordcount: '2614'
-ht-degree: 19%
+source-wordcount: '3277'
+ht-degree: 16%
 ---
 # [!DNL Power BI] Module
 
-[!DNL Power BI] ist ein Programm, mit dem Sie Daten visualisieren und für Ihre Stakeholder darstellen können. Es kann Daten aus einer Vielzahl von Quellen aufnehmen.
+[!DNL Power BI] ist ein Programm, mit dem Sie Daten visualisieren und Ihren Stakeholdern präsentieren können. Es kann Daten aus einer Vielzahl von Quellen aufnehmen.
 
 >[!NOTE]
 >
@@ -91,11 +91,127 @@ Der Microsoft Power BI-Connector verwendet Folgendes:
  </tbody> 
  </table>
 
+## Verbinden von [!DNL Power BI] mit Workfront Fusion {#connect-power-bi-to-workfront-fusion}
+
+* [Verbinden von Power BI mit Workfront Fusion über ein persönliches Konto](#connect-power-bi-to-workfront-fusion-using-a-personal-account)
+* [Verbinden von Power BI mit Workfront Fusion mithilfe eines Service-Prinzipals](#connect-power-bi-to-workfront-fusion-using-a-service-principal)
+
+### Verbinden von Power BI mit Workfront Fusion über ein persönliches Konto
+
+Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion mit einem persönlichen Konto finden Sie unter [Verbindung mit Adobe Workfront Fusion herstellen - Grundlegende Anweisungen](/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md).
+
+### Verbinden von Power BI mit Workfront Fusion mithilfe eines Service-Prinzipals
+
+Sie können eine Verbindung erstellen, die einen Service-Prinzipal (eine Anwendungs-API-Verbindung) anstelle eines persönlichen Kontos verwendet. Dies ist nützlich, wenn die Verbindung als Anwendung oder Service-Identität und nicht als eine bestimmte Person ausgeführt werden soll. Dies kann nützlich sein, damit die Integration nicht unterbrochen wird, wenn diese Person beispielsweise das Unternehmen verlässt oder ihr Passwort ändert.
+
++++ Erweitern Sie , um Anweisungen zum Verbinden von Power BI mit Adobe Workfront Fusion mithilfe eines Service-Prinzipals anzuzeigen.
+
+>[!IMPORTANT]
+>
+>Dieser Verbindungstyp ist für alle [!DNL Power BI] Module verfügbar, mit Ausnahme der Module in der Kategorie [Apps](#apps). Die Apps-Module unterstützen keine Authentifizierung von Service-Prinzipalen. Um sie zu verwenden, erstellen Sie eine Verbindung mit einem persönlichen Konto.
+
+* [Voraussetzungen für das Verbinden von Power BI mit Workfront Fusion mithilfe eines Service-Prinzipals](#prerequisites-to-connecting-power-bi-to-workfront-fusion-using-a-service-principal)
+* [Erstellen der App-Registrierung in der Microsoft Entra ID](#create-the-app-registration-in-microsoft-entra-id-service-principal)
+* [Erstellen von Client-Geheimnissen](#create-a-client-secret-service-principal)
+* [Erfassen von Verbindungsdetails](#collect-your-connection-details-service-principal)
+* [Dem Service-Prinzipal Zugriff auf Power BI erteilen](#give-the-service-principal-access-to-power-bi)
+* [Erstellen der Verbindung](#create-the-connection-service-principal)
+
+#### Voraussetzungen für das Verbinden von Power BI mit Workfront Fusion mithilfe eines Service-Prinzipals
+
+Um diese Verbindung zu erstellen, benötigen Sie Folgendes:
+
+* **Globaler Administrator** oder **Anwendungsadministrator**-Zugriff in der Microsoft Entra ID, um die App zu registrieren. Wenn Sie nicht über diesen Zugriff verfügen, bitten Sie jemanden in Ihrem IT- oder Identitäts-Team, diesen Schritt für Sie auszuführen.
+* Administratorzugriff auf Power BI, um dem Dienstprinzipal Zugriff auf Ihre Power BI-Inhalte zu gewähren. Häufig handelt es sich dabei um eine andere Person als die Person, die die Microsoft Entra ID verwaltet.
+
+#### Erstellen der App-Registrierung in der Microsoft Entra ID (Service-Prinzipal) {#create-the-app-registration-in-microsoft-entra-id-service-principal}
+
+1. Beim [!DNL Microsoft Entra] Admin Center anmelden.
+1. Zu **[!UICONTROL App-Registrierungen]** > **[!UICONTROL Neue Registrierung]** wechseln.
+1. Geben Sie der App einen klaren, erkennbaren Namen. Beispiel: `Workfront Fusion Power BI Integration`.
+1. **[!UICONTROL Umleitungs-URI]** leer lassen. Für diese Verbindung muss sich niemand über einen Browser anmelden.
+1. Select **[!UICONTROL Registrieren]**.
+1. Fahren Sie mit dem [Erstellen eines Client-Geheimnisses](#create-a-client-secret-service-principal) fort.
+
+#### Erstellen von Client-Geheimnissen {#create-a-client-secret-service-principal}
+
+1. Navigieren Sie in Ihrer neuen App-Registrierung zu **[!UICONTROL Zertifikate und Geheimnisse]**.
+1. Select **[!UICONTROL Neuer geheimer Client-Schlüssel]**, Beschreibung hinzufügen und Ablaufzeitraum auswählen.
+1. Bestätigen Sie die Angaben mithilfe der Schaltfläche **[!UICONTROL Hinzufügen]**.
+1. Kopieren Sie sofort den **[!UICONTROL Wert]** der geheimen Daten. Er wird nur einmal angezeigt. Wenn Sie die Seite verlassen möchten, bevor Sie sie kopieren, müssen Sie eine neue erstellen.
+1. Fahren Sie fort, [Verbindungsdetails zu erfassen](#collect-your-connection-details-service-principal).
+
+#### Erfassen der Verbindungsdetails (Service-Prinzipal) {#collect-your-connection-details-service-principal}
+
+1. Beachten Sie auf der Seite **[!UICONTROL Übersicht]** zur App-Registrierung die folgenden Werte. Diese werden beim Erstellen der Verbindung im Modul eingegeben.
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Mandanten-ID]</td>
+      <td>Auf der Seite „Übersicht“ mit der Beschriftung <b>Verzeichnis (Mandant)-ID</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client-ID]</td>
+      <td>Auf der Seite „Überblick“ mit der Bezeichnung <b>Anwendungs-(Client-)ID</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client-Geheimnis]</td>
+      <td>Der Wert, den Sie in <a href="#create-a-client-secret-service-principal" class="MCXref xref">Client-Geheimnis erstellen</a> kopiert haben.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Fahren Sie fort, um dem Service-Prinzipal Zugriff auf Power BI zu gewähren](#give-the-service-principal-access-to-power-bi).[
+
+#### Dem Service-Prinzipal Zugriff auf Power BI erteilen
+
+Durch die Registrierung der App in der Microsoft Entra ID wird nur deren Identität erstellt. Sie gewährt der App noch keinen Zugriff auf Ihre [!DNL Power BI]-Daten. Sie gewähren diesen Zugriff in [!DNL Power BI].
+
+Anweisungen hierzu finden Sie in der Dokumentation zu Power BI.
+
+#### Erstellen der Verbindung {#create-the-connection-service-principal}
+
+1. Klicken Sie in einem [!DNL Power BI]-Modul neben dem Feld [!UICONTROL Verbindung] auf **[!UICONTROL Hinzufügen]**, um das Feld **[!UICONTROL Verbindung erstellen]** zu öffnen.
+1. Wählen Sie im Feld [!UICONTROL Verbindungstyp] **[!UICONTROL Microsoft Power BI (Anwendungs-API)]**.
+1. Füllen Sie die folgenden Felder aus:
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Verbindungsname]</td>
+      <td>Geben Sie einen Namen für die Verbindung ein, die Sie erstellen.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Mandanten-ID]</td>
+      <td>Geben Sie die <b>Verzeichnis-(Mandanten-)ID</b> auf der Übersichtsseite der App-Registrierung ein.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client-ID]</td>
+      <td>Geben Sie die <b>Anwendungs-(Client-)ID</b> auf der Seite Übersicht der App-Registrierung ein.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client-Geheimnis]</td>
+      <td>Geben Sie den Wert des Client-Geheimnisses ein, den Sie in <a href="#create-a-client-secret-service-principal" class="MCXref xref">Erstellen eines Client-Geheimnisses</a> kopiert haben.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Klicken Sie auf **[!UICONTROL Continue]**, um die Verbindung zu speichern und zum Modul zurückzukehren.
+
+   Wenn alles korrekt eingerichtet ist, wird die Verbindung erfolgreich validiert.
+
++++
+
 ## [!DNL Power BI]-Module und ihre Felder
 
 Beim Konfigurieren der [!DNL Power BI] werden in Workfront Fusion die unten aufgeführten Felder angezeigt. Darüber hinaus können abhängig von Faktoren wie Ihrer Zugriffsebene in der Anwendung oder im Service weitere Felder angezeigt werden. Ein fett formatierter Titel in einem Modul kennzeichnet ein Pflichtfeld.
 
-Wenn die Schaltfläche „Zuordnung“ über einem Feld oder einer Funktion angezeigt wird, können Sie damit Variablen und Funktionen für dieses Feld festlegen. Weitere Informationen finden Sie unter [Zuordnen von Informationen von einem Modul zu einem anderen in Adobe Workfront Fusion](/help/workfront-fusion/create-scenarios/map-data/map-data-from-one-to-another.md).
+Wenn die Schaltfläche „Zuordnung“ über einem Feld oder einer Funktion angezeigt wird, können Sie damit Variablen und Funktionen für dieses Feld festlegen. Weitere Informationen finden Sie unter [Informationen von einem Modul einem anderen in Adobe Workfront Fusion zuordnen](/help/workfront-fusion/create-scenarios/map-data/map-data-from-one-to-another.md).
 
 ![Umschalter „Zuordnung“](/help/workfront-fusion/references/apps-and-modules/assets/map-toggle-350x74.png)
 
@@ -113,7 +229,7 @@ Wenn die Schaltfläche „Zuordnung“ über einem Feld oder einer Funktion ange
 * [Dashboard-Kacheln auflisten](#list-dashboard-tiles)
 * [Auflisten von Dashboards](#list-dashboards)
 
-#### [!UICONTROL Erstellen eines Dashboards]
+#### [!UICONTROL Dashboard erstellen]
 
 Dieses Aktionsmodul erstellt ein neues Dashboard.
 
@@ -123,7 +239,7 @@ Dieses Aktionsmodul erstellt ein neues Dashboard.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Name]</td>
@@ -131,7 +247,7 @@ Dieses Aktionsmodul erstellt ein neues Dashboard.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der das neue Dashboard gehören soll, oder ordnen Sie sie zu.</td>
+      <td>Select erstellen oder die ID der Gruppe zuordnen, der das neue Dashboard gehören wird.</td>
     </tr>
   </tbody>
 </table>
@@ -146,12 +262,12 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Dashboards ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Dashboard-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des Dashboards, für das Sie Metadaten abrufen möchten, aus oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Die Option zur Auswahl des Dashboards, für das Sie Metadaten abrufen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -162,7 +278,7 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Dashboards ab.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der die Dashboards gehören, für die Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der Gruppe zu, der die Dashboards gehören, für die Sie Metadaten abrufen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -177,12 +293,12 @@ Dieses Aktionsmodul ruft Metadaten einer angegebenen Dashboard-Kachel ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Dashboard-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen der abzurufenden Dashboard-Details aus oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Die Option zur Auswahl der Dashboard-Details, die Sie abrufen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -197,7 +313,7 @@ Dieses Aktionsmodul ruft Metadaten einer angegebenen Dashboard-Kachel ab.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der die Kachel gehört, die Sie abrufen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der Gruppe zu, der die Kachel gehört, die Sie abrufen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -212,12 +328,12 @@ Dieses Suchmodul ruft eine Liste von Dashboard-Kacheln ab.
 <tbody>
   <tr>
     <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
   </tr>
   <tr>
     <td role="rowheader">[!UICONTROL - Dashboard-ID eingeben]</td>
     <td>
-      <p>Wählen Sie die Option zum Auswählen des Dashboards aus, dessen Kacheln Sie auflisten möchten, oder ordnen Sie sie zu.</p>
+      <p>Select oder Zuordnen : Wählen Sie die Option aus, um das Dashboard auszuwählen, dessen Kacheln Sie auflisten möchten.</p>
     </td>
   </tr>
   <tr>
@@ -228,7 +344,7 @@ Dieses Suchmodul ruft eine Liste von Dashboard-Kacheln ab.
   </tr>
   <tr>
     <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-    <td>Wählen Sie die ID der Gruppe aus oder ordnen Sie sie zu, der die Dashboards gehören, die die Kacheln enthalten, die Sie auflisten möchten.</td>
+    <td>Select oder ordnen Sie die ID der Gruppe zu, der die Dashboards gehören, die die Kacheln enthalten, die Sie auflisten möchten.</td>
   </tr>
   <tr>
     <td role="rowheader">[!UICONTROL Beschränkung]  </td>
@@ -249,12 +365,12 @@ Dieses Suchmodul ruft eine Liste von Dashboards ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
       <td>
-        <p>Wählen Sie die ID der Gruppe aus, der die Dashboards gehören, die Sie auflisten möchten, oder ordnen Sie sie zu.</p>
+        <p>Select erstellen oder die ID der Gruppe zuordnen, der die Dashboards gehören, die Sie auflisten möchten.</p>
       </td>
     </tr>
     <tr>
@@ -273,7 +389,7 @@ Dieses Suchmodul ruft eine Liste von Dashboards ab.
 * [Bericht abrufen](#get-a-report)
 * [Berichte auflisten](#list-reports)
 
-#### [!UICONTROL Kopieren eines Berichts]
+#### [!UICONTROL Bericht kopieren]
 
 Dieses Aktionsmodul kopiert einen vorhandenen Bericht.
 
@@ -283,12 +399,12 @@ Dieses Aktionsmodul kopiert einen vorhandenen Bericht.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Berichts-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des zu kopierenden Berichts aus oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Wählen Sie diese Option aus, um den Bericht auszuwählen, den Sie kopieren möchten.</p>
       </td>
     </tr>
     <tr>
@@ -299,7 +415,7 @@ Dieses Aktionsmodul kopiert einen vorhandenen Bericht.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Bericht gehört, den Sie kopieren möchten, oder ordnen Sie sie zu.</td>
+      <td>Select erstellen oder die ID der Gruppe zuordnen, der der Bericht gehört, den Sie kopieren möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Neuer kopierter Berichtsname]</td>
@@ -308,7 +424,7 @@ Dieses Aktionsmodul kopiert einen vorhandenen Bericht.
   </tbody>
 </table>
 
-#### [!UICONTROL Löschen eines Berichts]
+#### [!UICONTROL Bericht löschen]
 
 Dieses Aktionsmodul löscht einen Bericht.
 
@@ -318,12 +434,12 @@ Dieses Aktionsmodul löscht einen Bericht.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Berichts-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des zu löschenden Berichts aus oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Wählen Sie diese Option aus, um den Bericht auszuwählen, den Sie löschen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -334,7 +450,7 @@ Dieses Aktionsmodul löscht einen Bericht.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Bericht gehört, den Sie löschen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select erstellen oder die ID der Gruppe zuordnen, der der Bericht gehört, den Sie löschen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -349,12 +465,12 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Berichts ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Berichts-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des Berichts aus, für den Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Die Option zur Auswahl des Berichts, für den Sie Metadaten abrufen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -365,7 +481,7 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Berichts ab.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Bericht gehört, für den Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der Gruppe zu, der der Bericht gehört, für den Sie Metadaten abrufen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -380,12 +496,12 @@ Dieses Suchmodul ruft eine Liste von Berichten ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
       <td>
-        <p>Wählen Sie die ID der Gruppe aus, der die Berichte gehören, die Sie auflisten möchten, oder ordnen Sie sie zu.</p>
+        <p>Select erstellen oder die ID der Gruppe zuordnen, der die Berichte gehören, die Sie auflisten möchten.</p>
       </td>
     </tr>
     <tr>
@@ -407,7 +523,7 @@ Dieses Suchmodul ruft eine Liste von Berichten ab.
 * [Auflisten von Datensätzen](#list-datasets)
 * [Aktualisieren eines Datensatzes](#refresh-a-dataset)
 
-#### [!UICONTROL Hinzufügen oder Löschen von Zeilen in einer Datensatztabelle]
+#### [!UICONTROL Zeilen in einer Datensatztabelle hinzufügen oder löschen]
 
 Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu oder löscht sie.
 
@@ -417,11 +533,11 @@ Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu o
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Tabelle eingeben]</td>
-      <td>Wählen Sie die Option aus oder ordnen Sie sie zu, um den Datensatz auszuwählen, der die Tabelle enthält, die Sie anpassen möchten.</td>
+      <td>Select oder Zuordnen : Wählen Sie die Option aus, um den Datensatz auszuwählen, der die Tabelle enthält, die Sie anpassen möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Datensatz-ID]</td>
@@ -438,9 +554,9 @@ Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu o
       <td>Geben Sie die ID der Gruppe ein, der der Datensatz gehört, oder ordnen Sie sie zu.</td>
     </tr>
     <tr>
-      <td role="rowheader">[!UICONTROL Aktion auswählen]</td>
+      <td role="rowheader">[!UICONTROL Select the Action]</td>
       <td>
-        <p>Wählen Sie die Aktion aus, die Sie durchführen möchten, oder ordnen Sie sie zu.</p>
+        <p>Select erstellen oder die Aktion zuordnen, die Sie ausführen möchten.</p>
         <ul>
           <li>
             <p>[!UICONTROL Zeilen hinzufügen]</p>
@@ -457,14 +573,14 @@ Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu o
         <p>Fügen Sie die Zeilenfelder hinzu.</p>
         <ul>
           <li>
-            <p><b>[!UICONTROL key]</b>
+            <p><b>[!UICONTROL-Schlüssel]</b>
             </p>
             <p>Geben Sie den Schlüsselnamen ein oder ordnen Sie ihn zu.</p>
           </li>
           <li>
             <p><b>[!UICONTROL Feldtyp]</b>
             </p>
-            <p>Wählen Sie den Feldtyp aus oder ordnen Sie ihn zu:</p>
+            <p>Select erstellen oder den Feldtyp zuordnen:</p>
             <ul>
               <li>
                 <p>Boolesch</p>
@@ -490,7 +606,7 @@ Dieses Aktionsmodul fügt Zeilen einer angegebenen Push-Datensatztabelle hinzu o
   </tbody>
 </table>
 
-#### [!UICONTROL Erstellen eines Datensatzes]
+#### [!UICONTROL Datensatz erstellen]
 
 Dieses Aktionsmodul erstellt einen neuen Datensatz.
 
@@ -500,7 +616,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Name]</td>
@@ -508,18 +624,18 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der neue Datensatz gehören soll, oder ordnen Sie sie zu.</td>
+      <td>Select erstellen oder die ID der Gruppe zuordnen, der der neue Datensatz gehören soll.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Standardmodus]</td>
       <td>
-        <p>Wählen Sie den Standardmodus für den Datensatz aus oder ordnen Sie ihn zu:</p>
+        <p>Select erstellen oder den Standardmodus für den Datensatz zuordnen:</p>
         <ul>
           <li>
-            <p><b>[!UICONTROL as Azure]</b>: Ein Datensatz mit einer Live-Verbindung zu [!DNL Azure Analysis Service]</p>
+            <p><b>[!UICONTROL As Azure]</b>: Ein Datensatz mit einer Live-Verbindung zu [!DNL Azure Analysis Service]</p>
           </li>
           <li>
-            <p><b>[!UICONTROL As on Prem]</b>: Ein Datensatz mit einer Live-Verbindung zu [!DNL On-premise Analysis] Service</p>
+            <p><b>[!UICONTROL As On Prem]</b>: Ein Datensatz mit einer Live-Verbindung zum [!DNL On-premise Analysis]-Service</p>
           </li>
           <li>
             <p><b>[!DNL Push]</b>: Ein Datensatz, der den programmgesteuerten Zugriff für das Pushen von Daten in ermöglicht [!DNL Power BI]</p>
@@ -544,7 +660,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
     <tr>
       <td role="rowheader">[!DNL Default Retention Policy]  </td>
       <td>
-        <p>Wählen Sie die beabsichtigte Richtlinie für den Datensatz aus oder ordnen Sie sie zu:</p>
+        <p>Select oder ordnen Sie die beabsichtigte Richtlinie für den Datensatz zu:</p>
         <ul>
           <li>
             <p>[!UICONTROL none]</p>
@@ -576,14 +692,14 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
         <p>Fügen Sie die Spalten hinzu:</p>
         <ul>
           <li>
-            <p><b>[!UICONTROL name]</b>
+            <p><b>[!UICONTROL Name]</b>
             </p>
             <p>Geben Sie einen Spaltennamen ein (zuordnen).</p>
           </li>
           <li>
             <p><b>[!UICONTROL Datentyp]</b>
             </p>
-            <p>Auswählen oder Zuordnen des Datentyps:</p>
+            <p>Select erstellen oder den Datentyp zuordnen:</p>
             <ul>
               <li>
                 <p>[!UICONTROL String]</p>
@@ -600,7 +716,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
             </ul>
           </li>
           <li>
-            <p><b>[!UICONTROL Format-String]</b>
+            <p><b>[!UICONTROL Formatzeichenfolge]</b>
             </p>
             <p>Geben Sie die Formatzeichenfolge ein (zuordnen).</p>
           </li>
@@ -625,7 +741,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
   <col/>
   <tbody>
     <tr>
-      <td role="rowheader">[!UICONTROL -Datenbank]  </td>
+      <td role="rowheader">[!UICONTROL-Datenbank]  </td>
       <td>
         <p>Geben Sie die Datenbank ein, die Sie verwenden möchten, oder ordnen Sie sie zu.</p>
       </td>
@@ -651,7 +767,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
     <tr>
       <td role="rowheader">[!UICONTROL Datenquellentyp]  </td>
       <td>
-        <p>Wählen Sie den Datenquellentyp aus oder ordnen Sie ihn zu. Beispiel: SQL.</p>
+        <p>Select erstellen oder den Datenquellentyp zuordnen. Beispiel: SQL.</p>
       </td>
     </tr>
     <tr>
@@ -661,7 +777,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatz.
   </tbody>
 </table>
 
-#### [!UICONTROL Löschen eines Datensatzes]
+#### [!UICONTROL Datensatz löschen]
 
 Dieses Aktionsmodul löscht einen Datensatz.
 
@@ -671,12 +787,12 @@ Dieses Aktionsmodul löscht einen Datensatz.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Berichts-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des Datensatzes aus, den Sie löschen möchten, oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Die Option zum Auswählen des Datensatzes, den Sie löschen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -687,7 +803,7 @@ Dieses Aktionsmodul löscht einen Datensatz.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Datensatz gehört, den Sie löschen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select erstellen oder die ID der Gruppe zuordnen, der der Datensatz gehört, den Sie löschen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -702,12 +818,12 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Datensatzes ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL - Berichts-ID eingeben]</td>
       <td>
-        <p>Wählen Sie die Option zum Auswählen des Berichts aus, für den Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</p>
+        <p>Select oder Zuordnen : Die Option zur Auswahl des Berichts, für den Sie Metadaten abrufen möchten.</p>
       </td>
     </tr>
     <tr>
@@ -718,7 +834,7 @@ Dieses Aktionsmodul ruft Metadaten eines angegebenen Datensatzes ab.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Datensatz gehört, für den Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der Gruppe zu, der der Datensatz gehört, für den Sie Metadaten abrufen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -733,11 +849,11 @@ Dieses Suchmodul ruft eine Liste von Datensätzen ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Gruppen-ID]  </td>
-      <td>Wählen Sie die ID der Gruppe aus, der der Bericht gehört, für den Sie Metadaten abrufen möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der Gruppe zu, der der Bericht gehört, für den Sie Metadaten abrufen möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Beschränkung]</td>
@@ -748,7 +864,7 @@ Dieses Suchmodul ruft eine Liste von Datensätzen ab.
   </tbody>
 </table>
 
-#### [!UICONTROL Aktualisieren eines Datensatzes]
+#### [!UICONTROL Datensatz aktualisieren]
 
 Dieses Aktionsmodul aktualisiert einen angegebenen Datensatz.
 
@@ -758,11 +874,11 @@ Dieses Aktionsmodul aktualisiert einen angegebenen Datensatz.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Datensatz eingeben]</td>
-      <td>Wählen Sie die Option zum Auswählen des Datensatzes, den Sie aktualisieren möchten, aus oder ordnen Sie sie zu.</td>
+      <td>Select oder Zuordnen : Wählen Sie die Option aus, um den Datensatz auszuwählen, den Sie aktualisieren möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Datensatz-ID]</td>
@@ -781,7 +897,7 @@ Dieses Aktionsmodul aktualisiert einen angegebenen Datensatz.
     <tr>
       <td role="rowheader">[!UICONTROL Option Benachrichtigen]  </td>
       <td>
-        <p>Wählen oder mappen Sie die zu benachrichtigende Option:</p>
+        <p>Select oder Zuordnen der Benachrichtigungsoption:</p>
         <ul>
           <li>
             <p>[!UICONTROL E-Mail nach Abschluss]</p>
@@ -799,6 +915,10 @@ Dieses Aktionsmodul aktualisiert einen angegebenen Datensatz.
 </table>
 
 ### Apps
+
+>[!NOTE]
+>
+>Die Apps-Module unterstützen nicht den Verbindungstyp des Service-Prinzipals. Weitere Informationen finden Sie unter [Verbinden von Power BI mit Workfront Fusion mithilfe eines Service-Prinzipals](#connect-power-bi-to-workfront-fusion-using-a-service-principal).
 
 * [Abrufen einer App](#get-an-app)
 * [Abrufen des Dashboards einer App](#get-an-apps-dashboard)
@@ -818,18 +938,18 @@ Dieses Aktionsmodul ruft Metadaten einer angegebenen App ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL App-ID]  </td>
       <td>
-        <p>Wählen Sie die ID der App aus, die Sie abrufen möchten, oder ordnen Sie sie zu.</p>
+        <p>Select oder ordnen Sie die ID der App zu, die Sie abrufen möchten.</p>
       </td>
     </tr>
   </tbody>
 </table>
 
-#### [!UICONTROL Abrufen des Dashboards einer App]
+#### [!UICONTROL Das Dashboard einer App abrufen]
 
 Dieses Aktionsmodul ruft Metadaten des Dashboards einer angegebenen App ab.
 
@@ -839,24 +959,24 @@ Dieses Aktionsmodul ruft Metadaten des Dashboards einer angegebenen App ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL App-ID]  </td>
       <td>
-        <p>Wählen Sie die ID der App aus, die das abzurufende Dashboard enthält, oder ordnen Sie sie zu.</p>
+        <p>Select oder ordnen Sie die ID der App zu, die das abzurufende Dashboard enthält.</p>
       </td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Berichts-ID]</td>
       <td>
-        <p>  Wählen Sie die ID des Dashboards aus, das Sie abrufen möchten, oder ordnen Sie sie zu.</p>
+        <p>  Select oder ordnen Sie die ID des Dashboards zu, das Sie abrufen möchten.</p>
       </td>
     </tr>
   </tbody>
 </table>
 
-#### [!UICONTROL Abrufen eines App-Berichts]
+#### [!UICONTROL Bericht einer App abrufen]
 
 Dieses Aktionsmodul ruft Metadaten des Berichts einer bestimmten App ab.
 
@@ -866,18 +986,18 @@ Dieses Aktionsmodul ruft Metadaten des Berichts einer bestimmten App ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL App-ID]  </td>
       <td>
-        <p>Wählen Sie die ID der App aus, die den abzurufenden Bericht enthält, oder ordnen Sie sie zu.</p>
+        <p>Select oder ordnen Sie die ID der App zu, die den abzurufenden Bericht enthält.</p>
       </td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Berichts-ID]</td>
       <td>
-        <p>  Wählen Sie die ID des Berichts aus, den Sie abrufen möchten, oder ordnen Sie sie zu.</p>
+        <p>  Select oder mappen Sie die ID des Berichts, den Sie abrufen möchten.</p>
       </td>
     </tr>
   </tbody>
@@ -893,7 +1013,7 @@ Dieses Suchmodul ruft eine Liste aller installierten Apps ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Beschränkung]  </td>
@@ -904,7 +1024,7 @@ Dieses Suchmodul ruft eine Liste aller installierten Apps ab.
   </tbody>
 </table>
 
-#### [!UICONTROL Dashboards der App auflisten]
+#### [!UICONTROL Die Dashboards der App auflisten]
 
 Dieses Suchmodul ruft eine Liste von Dashboards aus einer angegebenen App ab.
 
@@ -914,11 +1034,11 @@ Dieses Suchmodul ruft eine Liste von Dashboards aus einer angegebenen App ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL App-ID]</td>
-      <td>Wählen Sie die ID der App aus, aus der Sie Dashboards auflisten möchten, oder ordnen Sie sie zu.</td>
+      <td>Select oder ordnen Sie die ID der App zu, aus der Sie Dashboards auflisten möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Beschränkung]  </td>
@@ -939,11 +1059,11 @@ Dieses Suchmodul ruft eine Liste aller Berichte aus der angegebenen App ab.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL App-ID]</td>
-      <td>Wählen Sie die ID der App aus oder ordnen Sie sie zu, aus der Sie Berichte auflisten möchten.</td>
+      <td>Select oder ordnen Sie die ID der App zu, aus der Sie Berichte auflisten möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Beschränkung]  </td>
@@ -964,7 +1084,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn eine App aktualisiert wird.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Beschränkung]  </td>
@@ -977,9 +1097,9 @@ Dieses Trigger-Modul startet ein Szenario, wenn eine App aktualisiert wird.
 
 ### Sonstiges
 
-#### [!UICONTROL Erstellen eines API-Aufrufs]
+#### [!UICONTROL API-Aufruf durchführen]
 
-Dieses Aktionsmodul führt einen API-Aufruf an die [!DNL Power BI]-API aus.
+Dieses Aktionsmodul führt einen API-Aufruf an die API [!DNL Power BI] aus.
 
 <table style="table-layout:auto"> 
   <col/>
@@ -987,7 +1107,7 @@ Dieses Aktionsmodul führt einen API-Aufruf an die [!DNL Power BI]-API aus.
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
-   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung zu Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
+   <td> <p>Anweisungen zum Verbinden Ihres [!DNL Power BI]-Kontos mit Workfront Fusion finden Sie unter <a href="/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md" class="MCXref xref" data-mc-variable-override="">Verbindung mit Adobe Workfront Fusion herstellen - Grundanweisungen</a></p> </td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1002,7 +1122,7 @@ Dieses Aktionsmodul führt einen API-Aufruf an die [!DNL Power BI]-API aus.
         <p>[!UICONTROL Methode]</p>
       </td>
       <td>
-        <p>Wählen Sie die [!UICONTROL HTTP]-Anfragemethode aus, die Sie zum Konfigurieren des API-Aufrufs benötigen. Weitere Informationen finden Sie unter [!UICONTROL HTTP]-Anfragemethoden.</p>
+        <p>Select verwendet die [!UICONTROL HTTP]-Anfragemethode, die Sie zum Konfigurieren des API-Aufrufs benötigen. Weitere Informationen finden Sie unter [!UICONTROL HTTP]-Anfragemethoden.</p>
       </td>
     </tr>
     <tr>
