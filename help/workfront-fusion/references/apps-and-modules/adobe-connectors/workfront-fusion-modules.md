@@ -9,10 +9,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 06b6c3b3a37d2b66eae61951ffc0aaf558d1b180
+source-git-commit: 402f620bfda24f5fbda4d53a4e00e9d3cc3d2d70
 workflow-type: tm+mt
-source-wordcount: '1806'
-ht-degree: 17%
+source-wordcount: '1843'
+ht-degree: 16%
 ---
 # Workfront Fusion-Module
 
@@ -53,7 +53,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ## Verbinden von Workfront Fusion mit Workfront Fusion
 
-1. Klicken Sie in einem beliebigen Workfront Fusion **[!UICONTROL Modul]** dem Feld Verbindung auf „Hinzufügen“.
+1. Klicken Sie in einem beliebigen Workfront Fusion-Modul auf **[!UICONTROL Hinzufügen]** neben dem Feld Verbindung .
 1. Füllen Sie die folgenden Felder aus:
 
    <table style="table-layout:auto"> 
@@ -62,7 +62,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
     <tbody> 
      <tr> 
       <td role="rowheader">[!UICONTROL Verbindungstyp]</td> 
-      <td>Wählen Sie den Verbindungstyp aus, den Sie erstellen möchten.</td> 
+      <td>Select : Der Verbindungstyp, den Sie erstellen möchten.</td> 
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Verbindungsname]</td> 
@@ -70,11 +70,11 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Client-ID]</td> 
-      <td>Geben Sie Ihre [!DNL Adobe]-[!UICONTROL Client-ID] ein. Dies finden Sie im Abschnitt mit den [!UICONTROL -Anmeldeinformationen] im [!DNL Adobe Developer Console].</td> 
+      <td>Geben Sie Ihre [!DNL Adobe]-[!UICONTROL Client-ID] ein. Dies finden Sie im Abschnitt mit den [!UICONTROL -Anmeldeinformationen] von [!DNL Adobe Developer Console].</td> 
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Client-Geheimnis]</td> 
-      <td>Geben Sie Ihr [!DNL Adobe]-[!UICONTROL Client-Geheimnis] ein. Dies finden Sie im Abschnitt mit den [!UICONTROL -Anmeldeinformationen] im [!DNL Adobe Developer Console].</td> 
+      <td>Geben Sie Ihr [!DNL Adobe]-[!UICONTROL Client-Geheimnis] ein. Dies finden Sie im Abschnitt mit den [!UICONTROL -Anmeldeinformationen] von [!DNL Adobe Developer Console].</td> 
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Organisations-ID]</td> 
@@ -82,7 +82,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Region]</td> 
-      <td>Wählen Sie den Fusion-Bereich für diese Verbindung.</td> 
+      <td>Select : Die Fusion-Region für diese Verbindung.</td> 
      </tr> 
     </tbody> 
    </table>
@@ -120,11 +120,11 @@ Dieses Trigger-Modul startet ein Szenario, in dem Workfront Fusion-Datensätze e
   </tr> 
   <tr> 
    <td role="rowheader">Beobachten</td> 
-   <td>Wählen Sie die Art der Änderung aus, auf die das Modul achten soll.</td> 
+   <td><p>Select : Die Art der Änderung, auf die das Modul achten soll:</p><ul><li>Nur <b>Neue Datensätze</b>: Startet das Szenario, wenn ein Datensatz erstellt wird.</li><li><b>Nur Datensätze aktualisiert</b>: Startet das Szenario, wenn ein vorhandener Datensatz aktualisiert wird.</li><li><b>Neue und aktualisierte Datensätze</b>: Startet das Szenario, wenn ein Datensatz erstellt oder aktualisiert wird.</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td>Wählen Sie den Typ des Datensatzes aus, den Sie überwachen möchten: <b>Szenario</b> oder <b>Ausführung</b>.</td> 
+   <td>Select der Datensatztyp, den Sie beobachten möchten: <b>Szenario</b> oder <b>Ausführung</b>.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Szenario-ID</td> 
@@ -136,7 +136,7 @@ Dieses Trigger-Modul startet ein Szenario, in dem Workfront Fusion-Datensätze e
   </tr> 
   <tr> 
    <td role="rowheader">Filterung</td> 
-   <td>Klicken Sie unter <b>Eigenschaft</b> für jeden Eigenschaftsfilter, den Sie verwenden möchten, auf <b>Element hinzufügen</b>, wählen Sie das Feld und den Operator aus und geben Sie dann den Wert ein, nach dem Sie filtern möchten, oder ordnen Sie ihn zu. Ein Wertefeld wird nur für Benutzer angezeigt, die eines benötigen. Für einen Operator wie "<b>" ist </b> Wert erforderlich. Die Eigenschaftsfilter sind für die Datensatztypen „Szenario“ und „Ausführung“ identisch.</td> 
+   <td>Klicken Sie unter <b>Eigenschaft</b> für jeden Eigenschaftsfilter, den Sie verwenden möchten, auf <b>Element hinzufügen</b>, wählen Sie das Feld und den Operator aus und geben Sie dann den Wert ein, nach dem Sie filtern möchten, oder ordnen Sie ihn zu. Ein Wertefeld wird nur für Benutzer angezeigt, die eines benötigen. Beispielsweise erfordert ein Operator wie <b>Vorhanden</b> keinen Wert. Die Eigenschaftsfilter sind für die Datensatztypen „Szenario“ und „Ausführung“ identisch.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Beschränkungen</td> 
@@ -168,7 +168,7 @@ Dieses Modul erstellt eine Kopie des angegebenen Datensatzes.
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td> Wählen Sie den Typ des Datensatzes aus, den Sie klonen möchten. </td> 
+   <td> Select : Der Typ des Datensatzes, den Sie klonen möchten. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Szenario-ID/Hook-ID/Datenstruktur-ID</td> 
@@ -222,7 +222,7 @@ Dieses Modul löscht einen angegebenen Datensatz.
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td> Wählen Sie den Typ des Datensatzes aus, den Sie löschen möchten. </td> 
+   <td> Select : Der Typ des Datensatzes, den Sie löschen möchten. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Andere Felder</td> 
@@ -245,11 +245,11 @@ Dieses Modul gibt mithilfe von Cursor-basierten Paging- und Eigenschaftsfiltern 
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td>Wählen Sie den Datensatztyp aus, für den Sie eine Liste zurückgeben möchten.</td> 
+   <td>Select : Der Datensatztyp, für den Sie eine Liste zurückgeben möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Felder</td> 
-   <td>Wählen Sie alle Felder aus, die Sie in die Ergebnisse aufnehmen möchten.</td> 
+   <td>Select : Alle Felder, die in die Ergebnisse aufgenommen werden sollen.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Eigenschaft</td> 
@@ -265,11 +265,11 @@ Dieses Modul gibt mithilfe von Cursor-basierten Paging- und Eigenschaftsfiltern 
   </tr> 
   <tr> 
    <td role="rowheader">Sortieren nach</td> 
-   <td>Wählen Sie das Feld aus, nach dem die Ergebnisse sortiert werden sollen.</td> 
+   <td>Select : Das Feld, nach dem Ergebnisse sortiert werden sollen.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Richtung</td> 
-   <td>Wählen Sie aus, ob die Ergebnisse auf- oder absteigend sortiert werden sollen.</td> 
+   <td>Select Gibt an, ob die Ergebnisse in auf- oder absteigender Reihenfolge angezeigt werden sollen.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -288,7 +288,7 @@ Dieses Modul ruft den angegebenen Datensatz ab
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td> Wählen Sie den Typ des Datensatzes aus, den Sie löschen möchten. </td> 
+   <td> Select : Der Typ des Datensatzes, den Sie löschen möchten. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Andere Felder</td> 
@@ -311,7 +311,7 @@ Aktualisiert einen angegebenen Datensatz.
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td> Wählen Sie den Typ des Datensatzes aus, den Sie aktualisieren möchten. </td> 
+   <td> Select : Der Typ des Datensatzes, den Sie aktualisieren möchten. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Name</td> 
@@ -343,7 +343,7 @@ Dieses Modul exportiert Aktivitätsprotokolle.
   </tr> 
   <tr> 
    <td role="rowheader">Dateityp</td> 
-   <td>Wählen Sie das Dateiformat aus, in das Sie Protokolle exportieren möchten.</td> 
+   <td>Select : Das Dateiformat, in das Sie Protokolle exportieren möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Eigenschaft</td> 
@@ -359,11 +359,11 @@ Dieses Modul exportiert Aktivitätsprotokolle.
   </tr> 
   <tr> 
    <td role="rowheader">Sortieren nach</td> 
-   <td>Wählen Sie das Feld aus, nach dem die Ergebnisse sortiert werden sollen.</td> 
+   <td>Select : Das Feld, nach dem Ergebnisse sortiert werden sollen.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Richtung</td> 
-   <td>Wählen Sie aus, ob die Ergebnisse auf- oder absteigend sortiert werden sollen.</td> 
+   <td>Select Gibt an, ob die Ergebnisse in auf- oder absteigender Reihenfolge angezeigt werden sollen.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -425,7 +425,7 @@ Dieses Modul ruft die Abhängigkeiten des Datensatzes ab.
    <td> <p>Anweisungen zum Verbinden von Workfront Fusion mit Workfront Fusion finden Sie unter <a href="#connect-workfront-fusion-to-workfront-fusion" class="MCXref xref">Verbinden von Workfront Fusion mit Workfront Fusion</a> in diesem Artikel.</p> </td> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td> Wählen Sie den Datensatztyp aus, für den Sie Abhängigkeiten abrufen möchten. </td> 
+   <td> Select : Der Datensatztyp, für den Sie Abhängigkeiten abrufen möchten. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Szenario-ID/Hook-ID</td> 
@@ -449,11 +449,11 @@ Dieses Modul identifiziert, was von einer bestimmten Ressource abhängt. Verwend
   </tr> 
   <tr> 
    <td role="rowheader">Eintragstyp</td> 
-   <td>Wählen Sie den Datensatztyp aus, den Sie auf abhängige Elemente überprüfen möchten.</td> 
+   <td>Select : Der Datensatztyp, den Sie auf abhängige Elemente überprüfen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Art</td> 
-   <td>Wählen Sie die Art der abhängigen Elemente aus, auf die Sie prüfen möchten.</td> 
+   <td>Select : Die Art von abhängigen Elementen, nach denen Sie suchen möchten..</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID</td> 
@@ -492,11 +492,11 @@ Dieses Modul gibt eine paginierte Liste von Szenarien zurück, die auf die angeg
   </tr> 
   <tr> 
    <td role="rowheader">Sortieren nach</td> 
-   <td>Wählen Sie das Feld aus, nach dem die Ergebnisse sortiert werden sollen.</td> 
+   <td>Select : Das Feld, nach dem Ergebnisse sortiert werden sollen.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Richtung</td> 
-   <td>Wählen Sie aus, ob die Ergebnisse auf- oder absteigend sortiert werden sollen.</td> 
+   <td>Select Gibt an, ob die Ergebnisse in auf- oder absteigender Reihenfolge angezeigt werden sollen.</td> 
   </tr> 
  </tbody> 
 </table>
