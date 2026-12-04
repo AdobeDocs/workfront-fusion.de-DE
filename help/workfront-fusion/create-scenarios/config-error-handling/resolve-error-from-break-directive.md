@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 850372a59529141a31a1a55035c55a3e506e69fb
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '516'
+source-wordcount: '517'
 ht-degree: 20%
 ---
 # Lösen von mit der Unterbrechungsanweisung behandelten Fehlern
@@ -57,15 +57,15 @@ Sie können den Fehler manuell beheben, indem Sie das Szenario (falls erforderli
 
 Sie können das Szenario auch so konfigurieren, dass eine unvollständige Ausführung automatisch verarbeitet wird, indem Sie das Szenario erneut ausführen. So konfigurieren Sie das Modul für die Verarbeitung unvollständiger Ausführungen:
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie die Problemumgehung hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie die Problemumgehung hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
-1. Klicken Sie auf das **Fluss**-Symbol ![Fluss](assets/flow-control-icon.png) und wählen Sie **Break** aus.
-1. Aktivieren Sie innerhalb des Moduls break die Option [!UICONTROL **Ausführung automatisch abschließen**].
-1. Geben **im Feld „Anzahl der**&quot; die maximale Anzahl der Versuche ein, für die das Modul die Ausführung wiederholen soll, oder mappen Sie sie
+1. Klicken Sie auf das Symbol **Fluss-Steuerung** ![Fluss-Steuerung](assets/flow-control-icon.png) und wählen Sie **Umbruch** aus.
+1. Aktivieren Sie innerhalb des Break-Moduls die Option [!UICONTROL **Ausführung automatisch abschließen**].
+1. Geben Sie im Feld **Anzahl der Versuche** die maximale Anzahl der Versuche ein, bei denen das Modul die Ausführung wiederholen soll, oder mappen Sie sie zu
 
    Diese Zahl muss zwischen 1 und 100 liegen.
-1. Geben **im Feld „Intervall zwischen**&quot; die Anzahl der Minuten zwischen den einzelnen Wiederholungsversuchen ein oder mappen Sie sie.
+1. Geben Sie im Feld **Intervall zwischen Versuchen** die Anzahl der Minuten zwischen den einzelnen Wiederholungsversuchen ein oder mappen Sie sie.
 
 Wenn diese Option aktiviert ist, wird bei einem Fehler die unvollständige Ausführung abgerufen (nach der im Feld [!UICONTROL Intervall zwischen Versuchen] angegebenen Zeit) und mit den ursprünglichen Eingabedaten ausgeführt. Dies wird wiederholt, bis die Ausführung des Moduls fehlerfrei abgeschlossen wird oder die angegebene Anzahl von Versuchen erreicht ist.
 
@@ -82,4 +82,4 @@ Es gibt einige Ausnahmen davon, dass Ausführungen unter Unvollständige Ausfüh
 
 ## Ressourcen
 
-Weitere Informationen finden Sie unter [Speichern unvollständiger Ausführungen zulassen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) im Artikel Konfigurieren von Szenario-Einstellungen.
+Weitere Informationen finden Sie unter [Speichern unvollständiger Ausführungen zulassen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) im Artikel Konfigurieren von Szenario-Einstellungen.

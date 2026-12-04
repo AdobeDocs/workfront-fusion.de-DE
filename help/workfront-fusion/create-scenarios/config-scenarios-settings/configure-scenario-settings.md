@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1757'
-ht-degree: 5%
+source-wordcount: '1950'
+ht-degree: 4%
 ---
 # Konfigurieren von Szenario-Einstellungen
 
@@ -61,27 +61,27 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ### Szenarioeinstellungen in der neuen -Version öffnen (empfohlen)
 
-1. Klicken Sie **linken** auf „Szenarien“.
+1. Klicken Sie im linken Bedienfeld auf **Szenarien**.
 1. Suchen Sie das gewünschte Szenario und klicken Sie dann auf den Namen.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
-1. Klicken Sie auf **Symbol** Szenarioeinstellungen![&#x200B; im Bereich Steuerelemente &#x200B;](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/assets/scenario-settings-icon-new.png) das Symbol Szenarioeinstellungen .
+1. Klicken Sie auf das Symbol **Szenarioeinstellungen** ![Symbol für Szenarioeinstellungen](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/assets/scenario-settings-icon-new.png) im Bereich Steuerelemente.
 
    Möglicherweise müssen Sie zunächst auf das Dreipunkt-Symbol im Bereich Steuerelemente klicken, um es anzuzeigen.
 
-   Im angezeigten Bedienfeld [!UICONTROL Szenarioeinstellungen] können Sie verschiedene erweiterte Einstellungen für das Szenario konfigurieren.
-1. Aktivieren oder deaktivieren Sie die Szenario-Einstellungen nach Bedarf. Siehe [Optionen für Szenarioeinstellungen](#scenario-settings-options) unten.
+   Im angezeigten Bedienfeld [!UICONTROL Szenario-Einstellungen] können Sie verschiedene erweiterte Einstellungen für das Szenario konfigurieren.
+1. Aktivieren oder deaktivieren Sie die Szenario-Einstellungen nach Bedarf. Siehe [Optionen für Szenario-Einstellungen](#scenario-settings-options) weiter unten.
 
 ### Öffnen Sie die Szenario-Einstellungen in der klassischen -Version
 
-1. Klicken Sie **linken** auf „Szenarien“.
+1. Klicken Sie im linken Bedienfeld auf **Szenarien**.
 1. Suchen Sie das gewünschte Szenario und klicken Sie dann auf den Namen.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie unten links auf der Seite auf das Zahnradsymbol.
 
    ![Szenario-Einstellungen](assets/scenario-settings-350x221.png)
 
-   Im angezeigten Bedienfeld [!UICONTROL Szenarioeinstellungen] können Sie verschiedene erweiterte Einstellungen für das Szenario konfigurieren.
-1. Aktivieren oder deaktivieren Sie die Szenario-Einstellungen nach Bedarf. Siehe [Optionen für Szenarioeinstellungen](#scenario-settings-options) unten.
+   Im angezeigten Bedienfeld [!UICONTROL Szenario-Einstellungen] können Sie verschiedene erweiterte Einstellungen für das Szenario konfigurieren.
+1. Aktivieren oder deaktivieren Sie die Szenario-Einstellungen nach Bedarf. Siehe [Optionen für Szenario-Einstellungen](#scenario-settings-options) weiter unten.
 
 ## Optionen für Szenarioeinstellungen
 
@@ -105,7 +105,7 @@ Wenn die sequenzielle Verarbeitung aktiviert ist, werden parallele Ausführungen
 
 **Unvollständige Ausführungen**: Wenn auch „Unvollständige Ausführungen“ aktiviert ist und bei der Ausführung eines Szenarios ein Fehler auftritt, wird das Szenario angehalten. Eine der folgenden Situationen tritt dann auf:
 
-* Wenn die Option Sequenzielle Verarbeitung **aktiviert**, stoppt Workfront Fusion die Verarbeitung der bereits vorhandenen Sequenz, bis alle unvollständigen Ausführungen aufgelöst sind.
+* Wenn die Option für die sequenzielle Verarbeitung **aktiviert** ist, stoppt Workfront Fusion die Verarbeitung der bereits vorhandenen Sequenz, bis alle unvollständigen Ausführungen aufgelöst sind.
 * Wenn die Option für die sequenzielle Verarbeitung **deaktiviert** ist, wird das Szenario weiterhin gemäß seinem Zeitplan ausgeführt, begleitet von wiederholten Versuchen, die unvollständigen Ausführungen erneut auszuführen.
 
   Weitere Informationen zu unvollständigen Ausführungen finden Sie unter [Anzeigen und Auflösen unvollständiger Ausführungen](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
@@ -116,7 +116,7 @@ Wenn die sequenzielle Verarbeitung aktiviert ist, werden parallele Ausführungen
   >
   >Wenn der Anwendungsfall für Ihre Szenarien keine sequenzielle Verarbeitung erfordert, empfehlen wir, die Option für die sequenzielle Verarbeitung zu deaktivieren.
 
-  Weitere Informationen zur Planung finden Sie unter [Planen eines Szenarios](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
+  Weitere Informationen zur Planung finden Sie unter [Szenario planen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
 
 ### Daten sind vertraulich
 
@@ -136,7 +136,7 @@ Weitere Informationen zu unvollständigen Ausführungen finden Sie unter [Anzeig
 
 Diese Option hat mit der Aktivierung von Datenverlust zu tun, wenn Workfront Fusion ein Bundle nicht in der Warteschlange der unvollständigen Ausführungen speichern kann (z. B. aufgrund von fehlendem Speicherplatz). Wenn diese Option aktiviert ist, gehen die Daten verloren, um Unterbrechungen bei der Ausführung des Gesamtszenarios zu verhindern. Dies ist nützlich für Szenarien, in denen die höchste Priorität die kontinuierliche Ausführung ist und die eingehenden fehlerhaften Daten nicht so wichtig sind.
 
-Darüber hinaus kann es beim Ausführen eines Szenarios vorkommen, dass ein Modul auf eine Datei trifft, die größer ist als die maximal zulässige Größe. In diesem Fall wird Workfront Fusion gemäß der Einstellung der Option [!UICONTROL Datenverlust aktivieren] ausgeführt und eine Warnmeldung wird angezeigt.
+Darüber hinaus kann es beim Ausführen eines Szenarios vorkommen, dass ein Modul auf eine Datei trifft, die größer ist als die maximal zulässige Größe. In diesem Fall wird Workfront Fusion gemäß der Einstellung der Option [!UICONTROL Datenverlust aktivieren] fortgesetzt und eine Warnmeldung wird angezeigt.
 
 Weitere Informationen zu unvollständigen Ausführungen finden Sie unter [Anzeigen und Auflösen unvollständiger Ausführungen](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
@@ -144,9 +144,27 @@ Weitere Informationen zur maximalen Dateigröße finden Sie unter [Leitplanken f
 
 Weitere Informationen zu Warnungen finden Sie unter [Fehlertypen](/help/workfront-fusion/references/errors/error-processing.md).
 
-### [!UICONTROL Automatische Bestätigung]
+### [!UICONTROL Automatischer Commit]
 
-Die Einstellungen [!UICONTROL Automatische &#x200B;]) gelten für Transaktionen und definieren die Verarbeitung eines Szenarios. Wenn die Option „Auto Commit“ aktiviert ist, beginnt die Commit-Phase für jedes Modul sofort nach Abschluss der Vorgangsphase. Bei deaktivierter Option „Automatisches Commit“ erfolgt kein Commit, bis Vorgänge für alle Module ausgeführt werden (dies ist der Standardmodus).
+Die Einstellung [!UICONTROL Automatischer Commit] gilt für Transaktionen und definiert, wie ein Szenario verarbeitet wird. Diese Einstellung ist für neue Szenarien standardmäßig aktiviert.
+
+* **Ein:** Die Commit-Phase für jedes Modul beginnt unmittelbar nach Abschluss der Betriebsphase dieses Moduls. Die Daten werden sofort übergeben und können nicht wiederhergestellt werden, wenn ein Fehler auftritt.
+* **Aus:** Es erfolgt kein Commit, bis die Vorgangsphase für alle Module im Szenario abgeschlossen ist.
+
+Nicht jedes Modul unterstützt Transaktionen. Transaktionen werden nur von Modulen unterstützt, die mit dem Tag „ACID“ gekennzeichnet sind.
+
+Deaktivieren Sie [!UICONTROL Automatisches Commit], wenn alle Module erfolgreich sein müssen, bevor Änderungen übernommen werden. Deaktivieren Sie sie beispielsweise, wenn bei einem Fehler in einem späteren Modul die von früheren Modulen vorgenommenen Änderungen rückgängig gemacht werden sollen.
+
+Weitere Informationen darüber, wie sich die Commit-Einstellungen auf fehlgeschlagene Ausführungen auswirken, finden Sie unter [[!UICONTROL Letzten Commit-Trigger zulassen]](#commit-trigger-last) und [[!UICONTROL Speichern unvollständiger Ausführungen zulassen]](#allow-storing-of-incomplete-executions).
+
+### [!UICONTROL Trigger zuletzt übertragen]
+
+Die Einstellung [!UICONTROL Trigger für letzten Commit] steuert, wann das Trigger-Modul einen Commit durchführt. Diese Einstellung ist für neue Szenarien standardmäßig aktiviert.
+
+* **Ein:** Der Trigger wird erst übertragen, nachdem der restliche Szenario-Durchgang erfolgreich war. Wenn ein Modul fehlschlägt, wird der Trigger nicht übertragen, sodass das fehlgeschlagene Element beim nächsten Durchlauf erneut aufgenommen wird.
+* **Aus:** Der Trigger führt einen Commit zu einem früheren Zeitpunkt des Durchgangs aus. Ein Element, das später in der Ausführung fehlschlägt, kann ohne Vorankündigung übersprungen werden.
+
+[!UICONTROL Trigger zuletzt übertragen], es sei denn, Sie haben einen bestimmten Grund, ihn zu deaktivieren. Deaktivieren Sie sie beispielsweise, wenn die erneute Verarbeitung eines fehlgeschlagenen Elements doppelte Nebenwirkungen verursachen würde.
 
 ### Maximale Zyklenanzahl
 
@@ -155,29 +173,29 @@ Die Einstellungen [!UICONTROL Automatische &#x200B;]) gelten für Transaktionen 
 >Sie müssen das Kontrollkästchen **Erweiterte Einstellungen anzeigen** aktivieren, um diese Option anzuzeigen.
 
 
-Das Festlegen weiterer Zyklen kann nützlich sein, wenn Sie eine Verbindungsunterbrechung zu einem Drittanbieterdienst verhindern und sicherstellen möchten, dass alle Datensätze innerhalb eines einzigen Szenarios verarbeitet werden.
+Das Festlegen weiterer Zyklen kann nützlich sein, wenn Sie eine Verbindungsunterbrechung zu einem Drittanbieterdienst verhindern und sicherstellen möchten, dass alle Datensätze innerhalb einer Szenario-Ausführung verarbeitet werden.
 
 * Wenn das Szenario mit einem Abrufintervall beginnt, definiert die Einstellung die maximale Anzahl von Triggern, die während der Ausführung des Szenarios zulässig ist.
 
-  Weitere Informationen zum Abrufen von Triggern finden Sie [Abrufen von Triggern &#x200B;](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#polling-triggers) im Artikel Modulübersicht .
+  Weitere Informationen zum Abrufen von Triggern finden Sie unter [Abrufen von Triggern](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#polling-triggers) in der Übersicht über das Artikelmodul.
 
 * Wenn das Szenario mit einem sofortigen Trigger beginnt, wird die Einstellung ignoriert und alle ausstehenden Ereignisse werden während einer einzigen Szenario-Ausführung verarbeitet, ein Ereignis pro Zyklus.
 
-  Weitere Informationen zu Instant Trigger finden Sie unter [Instant Trigger](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) im Artikel Module - Übersicht.
+  Weitere Informationen zu Instant-Triggern finden Sie unter [Instant-Trigger](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) in der Übersicht über das Artikelmodul.
 
 * Wenn das Szenario nicht mit einem Trigger beginnt (Sofort-/Abrufintervall), wird immer die angegebene maximale Anzahl von Zyklen ausgeführt.
 
 >[!BEGINSHADEBOX]
 
-**Beispiele:** Workfront > [!UICONTROL Eintrag beobachten] überwacht neue Probleme, die auftreten, und Workfront > [!UICONTROL Objekt konvertieren] konvertiert die neue Anfrage in ein Projekt und weist ihr die entsprechende Vorlage zu.
+**Beispiele:** Workfront > [!UICONTROL Datensatz beobachten] überwacht neue Probleme, die auftreten, und Workfront >[!UICONTROL Objekt konvertieren] konvertiert die neue Anfrage in ein Projekt und weist ihr die entsprechende Vorlage zu.
 
 ![Szenario-Einstellungen](assets/new-scenario-settings-ex-1.png)
 
-Eine Einstellung [!UICONTROL Weitere Zyklen] wird nur angewendet, wenn Sie die Ausführung des Szenarios planen. Wenn Sie die Schaltfläche [!UICONTROL Einmal ausführen] verwenden, werden die Zykluseinstellungen berücksichtigt.
+Eine Einstellung von [!UICONTROL weiteren Zyklen] wird nur angewendet, wenn Sie die Ausführung des Szenarios planen. Bei Verwendung der Schaltfläche [!UICONTROL Einmal ausführen] werden die Zykluseinstellungen berücksichtigt.
 
 #### Die maximale Anzahl von Zyklen ist auf 1 festgelegt (Standard)
 
-![Maximale Zyklenanzahl](assets/new-max-number-cycles.png)
+![Maximale Anzahl an Zyklen](assets/new-max-number-cycles.png)
 
 Die maximale Anzahl von Zyklen im Modul Workfront > Datensätze überwachen ist auf `10` festgelegt.
 Wenn 100 Anfragen an Workfront gesendet werden und das Feld Maximale Anzahl von Zyklen auf 10 festgelegt ist, werden 90 Dateien nach einer Szenario-Ausführung nicht verarbeitet. Die nächsten 10 Dateien werden im nächsten geplanten Szenario verarbeitet.
@@ -192,13 +210,13 @@ Alle Dateien werden innerhalb eines Szenario-Durchgangs verarbeitet.
 
 Die bereits ausgeführten Zyklen werden im Bereich Verlauf auf der Seite „Szenario-Details“ angezeigt.
 
-Weitere Informationen zu dieser Seite finden Sie unter [Szenariodetails](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
+Weitere Informationen zu dieser Seite finden Sie unter [Szenario-Details](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
 
 >[!ENDSHADEBOX]
 
 ### Anzahl aufeinander folgender Fehler
 
-Definiert die maximale Anzahl aufeinander folgender Ausführungsversuche, bevor die Ausführung eines Szenarios deaktiviert wird (ohne `DataError`, `DuplicateDataError`, `ModuleTimeoutError` und `ConnectionError`).
+Definiert die maximale Anzahl aufeinander folgender Ausführungsversuche, bevor die Ausführung eines Szenarios deaktiviert wird (außer `DataError`, `DuplicateDataError`, `ModuleTimeoutError` und `ConnectionError`).
 
 Weitere Informationen zu Fehlern finden Sie unter [Fehlertypen](/help/workfront-fusion/references/errors/error-processing.md).
 
@@ -210,7 +228,7 @@ Weitere Informationen zu Fehlern finden Sie unter [Fehlertypen](/help/workfront-
 
 Um eine Überschreibung auf Szenario-Ebene für einen Benachrichtigungstyp festzulegen, aktivieren oder deaktivieren Sie das Kontrollkästchen neben dem Benachrichtigungstyp.
 
-Weitere Informationen zu Benachrichtigungseinstellungen, einschließlich Überschreibungen auf Szenario-Ebene, finden Sie [Festlegen von Benachrichtigungsoptionen](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/set-up-orgs-teams-and-users/set-team-notification-options.md).
+Informationen zu Benachrichtigungseinstellungen, einschließlich Überschreibungen auf Szenario-Ebene, finden Sie unter [Benachrichtigungsoptionen festlegen](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/set-up-orgs-teams-and-users/set-team-notification-options.md).
 
 ### Temporäre Debug-Protokolle
 
@@ -230,7 +248,7 @@ Um Anfrage- und Antwortdetails für die regulären Ausführungen des Szenarios z
 
 Die Änderung gilt sofort. Sie müssen das Szenario nicht speichern.
 
-Während temporäre Debug-Protokolle aktiviert sind, zeigt die Einstellung an, wann sie bis zum aktiviert bleiben, oder wie viele Durchläufe noch übrig sind. Um die Erfassung von Anfrage- und Antwortdetails zu stoppen, klicken Sie auf **Deaktivieren**.
+Während temporäre Debug-Protokolle aktiviert sind, zeigt die Einstellung an, wann sie bis zum aktiviert bleiben, oder wie viele Durchläufe noch übrig sind. Um die Erfassung von Anfrage- und Antwortdetails zu beenden, klicken Sie auf **Deaktivieren**.
 
 Debug-Protokolle werden automatisch deaktiviert, wenn die Zeit oder die Anzahl der Ausführungen verbraucht ist. Jeder Durchgang zählt, einschließlich geplanter Durchgänge, bei denen keine neuen Daten gefunden werden.
 

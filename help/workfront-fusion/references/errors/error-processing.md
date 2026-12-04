@@ -17,9 +17,9 @@ feature_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1227'
+source-wordcount: '1228'
 ht-degree: 8%
 ---
 # Fehlertypen
@@ -66,12 +66,12 @@ Verbindungsfehler sind einer der häufigsten Fehler. Sie werden in der Regel dur
 * Tritt der Fehler im ersten Modul auf, wird die Ausführung des Szenarios mit einer Warnmeldung beendet. Workfront Fusion versucht dann wiederholt, das Szenario in zunehmenden Zeitintervallen erneut auszuführen. Wenn alle Versuche fehlschlagen, deaktiviert Workfront Fusion das Szenario.
 * Wenn der Verbindungsfehler auf einem anderen Modul als dem ersten auftritt, hängen die nachfolgenden Schritte von der Option Speichern unvollständiger Ausführungen zulassen in den erweiterten Einstellungen des Szenarios ab:
 
-  * Wenn diese Option aktiviert ist, wird die Ausführung des Szenarios in den Ordner &quot;[!UICONTROL &#x200B; Ausführungen“ verschoben] in dem Workfront Fusion wiederholt versucht, das Szenario in zunehmenden Zeitintervallen erneut auszuführen. Wenn alle Versuche fehlschlagen, verbleibt die Ausführung im Ordner Unvollständige Ausführungen, bis sie vom Benutzer manuell behoben wird.
+  * Wenn diese Option aktiviert ist, wird die Ausführung des Szenarios in den Ordner [!UICONTROL Unvollständige Ausführungen] verschoben, wo Workfront Fusion wiederholt versucht, das Szenario in zunehmenden Zeitintervallen erneut auszuführen. Wenn alle Versuche fehlschlagen, verbleibt die Ausführung im Ordner Unvollständige Ausführungen, bis sie vom Benutzer manuell behoben wird.
 
     Weitere Informationen zu unvollständigen Ausführungen finden Sie unter [Anzeigen und Auflösen unvollständiger Ausführungen](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
   * Wenn diese Option deaktiviert ist, endet die Ausführung des Szenarios mit einem Fehler und einer darauf folgenden Rollback-Phase. Workfront Fusion versucht dann wiederholt, das Szenario in zunehmenden Zeitintervallen erneut auszuführen. Wenn alle Versuche fehlschlagen, deaktiviert Workfront Fusion das Szenario.
 
-  Weitere Informationen zur Einstellung Speichern unvollständiger Ausführungen zulassen finden Sie unter [Speichern unvollständiger Ausführungen zulassen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) im Artikel Konfigurieren von Szenario-Einstellungen.
+  Weitere Informationen zur Einstellung Speichern unvollständiger Ausführungen zulassen finden Sie unter [Speichern unvollständiger Ausführungen zulassen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) im Artikel Konfigurieren von Szenario-Einstellungen.
 
 ### Zunehmende Zeitintervalle
 
@@ -89,7 +89,7 @@ Die zunehmenden Zeitintervalle verhindern, dass häufig ausgeführte Szenarien V
 
 **Beispiel:**
 
-Ein Szenario enthält den [!DNL Google Sheets] Trigger [!UICONTROL Zeilen &#x200B;]. [!DNL Google Sheets] ist aufgrund von Wartungsarbeiten beim Starten von Workfront Fusion für 30 Minuten nicht verfügbar und kann daher keine neuen Zeilen abrufen. Das Szenario stoppt und versucht es in 10 Minuten erneut. Da [!DNL Google Sheets] immer noch nicht verfügbar ist, kann Workfront Fusion weiterhin keine Informationen zu neuen Zeilen abrufen. Die nächste Ausführung des Szenarios ist in 1 Stunde geplant. [!DNL Google Sheets] ist derzeit wieder verfügbar und das Szenario wird erfolgreich ausgeführt.
+Ein Szenario enthält den [!DNL Google Sheets] Trigger [!UICONTROL Zeilen beobachten]. [!DNL Google Sheets] ist 30 Minuten lang aufgrund von Wartungsarbeiten nicht verfügbar, wenn Workfront Fusion das Szenario startet, sodass keine neuen Zeilen abgerufen werden können. Das Szenario stoppt und versucht es in 10 Minuten erneut. Da [!DNL Google Sheets] weiterhin nicht verfügbar ist, kann Workfront Fusion weiterhin keine Informationen zu neuen Zeilen abrufen. Die nächste Ausführung des Szenarios ist in 1 Stunde geplant. [!DNL Google Sheets] ist derzeit wieder verfügbar und das Szenario wird erfolgreich ausgeführt.
 
 >[!ENDSHADEBOX]
 
@@ -134,15 +134,15 @@ Weitere Informationen finden Sie unter [Verbindungsfehler](#connection-error) in
 
 Ein unvollständiger Datenfehler tritt nur bei Triggern auf. Dieser Fehler wird generiert, wenn ein Trigger die erforderlichen Daten nicht von einem bestimmten Service herunterladen kann.
 
-Wenn ein Szenario mit dem `IncompleteDataError` beendet wird, hängt sein weiteres Verhalten von der Einstellung [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ab.
+Wenn ein Szenario mit dem `IncompleteDataError` endet, hängt sein weiteres Verhalten von der Einstellung von [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ab.
 
-Weitere Informationen finden Sie unter [Anzahl aufeinander folgender Fehler](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#number-of-consecutive-errors) im Artikel Konfigurieren von Szenarioeinstellungen.
+Weitere Informationen finden Sie unter [Anzahl aufeinander folgender Fehler](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#number-of-consecutive-errors) im Artikel Konfigurieren der Szenario-Einstellungen.
 
 >[!BEGINSHADEBOX]
 
 **Beispiel:**
 
-In einem Szenario ist der Workfront-Trigger [!UICONTROL Datensatz &#x200B;]) so eingestellt, dass auf Dokumente geachtet wird. Das Szenario wird ausgeführt, während Sie ein großes Dokument hochladen, z. B. ein langes Video. Da [!UICONTROL Workfront Fusion] versucht, das Video herunterzuladen, während es noch auf Workfront hochgeladen wird, endet das Szenario mit der `IncompleteDataError`.
+In einem Szenario ist der Workfront-Trigger [!UICONTROL Datensatz beobachten] auf Dokumente eingestellt. Das Szenario wird ausgeführt, während Sie ein großes Dokument hochladen, z. B. ein langes Video. Da [!UICONTROL Workfront Fusion] versucht, das Video herunterzuladen, während es noch auf Workfront hochgeladen wird, endet das Szenario mit `IncompleteDataError`.
 
 >[!ENDSHADEBOX]
 
@@ -152,15 +152,15 @@ In einem Szenario ist der Workfront-Trigger [!UICONTROL Datensatz &#x200B;]) so 
 
 Fehler, die während der Ausführung des Szenarios auftreten und nicht zu diesen Fehlertypen gehören, werden als `RunTimeError` gemeldet.
 
-Wenn ein Szenario mit dem `RuntimeError` beendet wird, hängt sein weiteres Verhalten von der Einstellung [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ab.
+Wenn ein Szenario mit dem `RuntimeError` endet, hängt sein weiteres Verhalten von der Einstellung [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ab.
 
-Weitere Informationen finden Sie unter [Anzahl aufeinander folgender Fehler](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#number-of-consecutive-errors) im Artikel Konfigurieren von Szenarioeinstellungen.
+Weitere Informationen finden Sie unter [Anzahl aufeinander folgender Fehler](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#number-of-consecutive-errors) im Artikel Konfigurieren der Szenario-Einstellungen.
 
 
 >[!NOTE]
 >
->Wenn ein Szenario mit einem sofortigen Trigger beginnt und auf diesen Fehler stößt, wird die Einstellung [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ignoriert und das Szenario wird sofort deaktiviert.
->Weitere Informationen finden Sie unter [Instant Trigger](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) im Artikel Module - Übersicht.
+>Wenn ein Szenario mit einem sofortigen Trigger beginnt und auf diesen Fehler stößt, wird die Einstellung von [!UICONTROL Maximale Anzahl aufeinander folgender Fehler] ignoriert und das Szenario wird sofort deaktiviert.
+>Weitere Informationen finden Sie unter [Sofortige Trigger](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) im Artikel Module - Übersicht.
 
 ## Inkonsistenzfehler
 
@@ -178,14 +178,14 @@ Beispielsweise kann eine Warnung angezeigt werden, wenn die maximal zulässige D
 
 ## Ressourcen
 
-Weitere Informationen zur Zuordnung finden Sie unter [Zuordnungsübersicht](/help/workfront-fusion/get-started-with-fusion/understand-fusion/mapping-overview.md).
+Weitere Informationen zur Zuordnung finden Sie unter [Übersicht über die Zuordnung](/help/workfront-fusion/get-started-with-fusion/understand-fusion/mapping-overview.md).
 
 Informationen zu unvollständigen Ausführungen finden Sie unter [Anzeigen und Auflösen unvollständiger Ausführungen](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
-Weitere Informationen zum Bedienfeld „Szenarioeinstellungen“ finden Sie unter [Konfigurieren von Szenarioeinstellungen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md).
+Informationen zum Bedienfeld „Szenario-Einstellungen“ finden Sie unter [Szenario-Einstellungen konfigurieren](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md).
 
-Weitere Informationen zu Zeitplänen finden Sie unter [Planen eines Szenarios](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
+Weitere Informationen zu Zeitplänen finden Sie unter [Szenario planen](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
 
-Informationen zu Szenario-Phasen finden Sie [Szenario-Ausführung, -Zyklen und -Phasen](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Informationen zu Szenario-Phasen finden Sie unter [Ausführung des Szenarios, Zyklen und Phasen](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
 
-Informationen zur Option Datenverlust aktivieren finden Sie unter [Datenverlust aktivieren](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#enable-data-loss) im Artikel Konfigurieren von Szenario-Einstellungen.
+Informationen zur Option „Datenverlust aktivieren“ finden Sie unter [Datenverlust aktivieren](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#enable-data-loss) im Artikel Konfigurieren von Szenario-Einstellungen.
