@@ -70,7 +70,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
     <col> 
     <tbody> 
      <tr> 
-      <td role="rowheader">[!UICONTROL-Ausführungsszenario]</td> 
+      <td role="rowheader">[!UICONTROL -Ausführungsszenario]</td> 
       <td> <p>Select : Die Häufigkeit, mit der Sie das Szenario ausführen möchten, und dann das Intervall auswählen.</p> 
        <ul> 
         <li> <p><strong>[!UICONTROL in regelmäßigen Abständen]</strong> </p> <p>Geben Sie die Anzahl der Minuten zwischen den Ausführungen ein. Der Standardwert ist 15 Minuten.</p> </li> 
@@ -90,7 +90,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
       <td>Geben Sie Datum und Uhrzeit ein, nach denen das Szenario ausgeführt werden soll. Verwenden Sie das Format <code>MM/DD/YYYY h:mm A</code>. Beispiel: <code>06/25/2019 11:00 PM</code>.</td> 
      </tr> 
      <tr> 
-      <td role="rowheader">[!UICONTROL-Ende]</td> 
+      <td role="rowheader">[!UICONTROL -Ende]</td> 
       <td>Geben Sie Datum und Uhrzeit ein, vor der das Szenario ausgeführt werden soll. Verwenden Sie das Format <code>MM/DD/YYYY h:mm A</code>. Beispiel: <code>06/25/2019 11:00 PM</code>.</td> 
      </tr> 
     </tbody> 

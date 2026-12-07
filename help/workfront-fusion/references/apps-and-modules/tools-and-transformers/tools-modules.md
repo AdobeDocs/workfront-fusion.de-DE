@@ -73,7 +73,7 @@ Dieses Modul kann beispielsweise für Kontakte oder andere Listen verwendet werd
  <col> 
  <tbody> 
   <tr> 
-   <td role="rowheader">[!UICONTROL-Bundle]</td> 
+   <td role="rowheader">[!UICONTROL -Bundle]</td> 
    <td> <p>Erstellen benutzerdefinierter Bundles durch Hinzufügen von Array-Elementen. Klicken Sie für jedes Element, das Sie dem Bundle hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen und Wert des Elements ein.</p> </td> 
   </tr> 
  </tbody> 
@@ -96,7 +96,7 @@ Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario fe
 
 <table style="table-layout:auto">
     <tr>
-        <td>[!UICONTROL-Variablen]</td>
+        <td>[!UICONTROL -Variablen]</td>
         <td>Klicken Sie für jede Variable, die das Modul erhalten soll, auf <b>Element hinzufügen</b> und geben Sie den Namen der Variablen ein.</td>
     </tr>
 </table>
@@ -165,7 +165,7 @@ So erstellen Sie dieses Szenario:
 
    ![Ungerade Zahlen](/help/workfront-fusion/references/apps-and-modules/assets/odd.png)
 
-**Hinweis**: Vergessen Sie nicht, den Operator [!UICONTROL Gleich ] vom Standardoperator [!UICONTROL Text] zum Operator [!UICONTROL Numerisch] zu ändern.
+**Hinweis**: Vergessen Sie nicht, den Operator [!UICONTROL Gleich &#x200B;] vom Standardoperator [!UICONTROL Text] zum Operator [!UICONTROL Numerisch] zu ändern.
 
 1. Route für gerade Werte mit der mathematischen Modulfunktion festlegen, die gleich `0` ist:
 
@@ -182,7 +182,7 @@ Dieses Modul erstellt Variablen, die von anderen Modulen in der Route zugeordnet
  <col> 
  <tbody> 
   <tr> 
-   <td>[!UICONTROL-Variablen]</td> 
+   <td>[!UICONTROL -Variablen]</td> 
    <td>Klicken Sie für jede Variable, die Sie hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen und den Wert der Variablen ein.</td> 
   </tr> 
   <tr> 
@@ -236,7 +236,7 @@ Ein Szenario im Ruhezustand enthält einen Worker, der für andere Szenarien im 
  <col> 
  <tbody> 
   <tr> 
-   <td> <p>[!UICONTROL-Verzögerung]</p> </td> 
+   <td> <p>[!UICONTROL -Verzögerung]</p> </td> 
    <td> <p>Geben Sie die Anzahl der Sekunden ein, für die das Szenario angehalten wird.</p> </td> 
   </tr> 
  </tbody> 
@@ -309,11 +309,11 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles mith
    <td> <p> Select : Die Felder aus dem oben ausgewählten Modul, die Werte enthalten, die Sie zu einem Bundle aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
-   <td> <p>[!UICONTROL-Spaltentrennzeichen]</p> </td> 
+   <td> <p>[!UICONTROL -Spaltentrennzeichen]</p> </td> 
    <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, durch das die Feldwertspalten im resultierenden Bundle getrennt werden. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 
-   <td> <p>[!UICONTROL-Zeilentrennzeichen]</p> </td> 
+   <td> <p>[!UICONTROL -Zeilentrennzeichen]</p> </td> 
    <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 
@@ -340,7 +340,7 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles in e
    <td> <p>Select : Das Modul, aus dem Sie Felder aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
-   <td> <p>[!UICONTROL-Zeilentrennzeichen]</p> </td> 
+   <td> <p>[!UICONTROL -Zeilentrennzeichen]</p> </td> 
    <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 

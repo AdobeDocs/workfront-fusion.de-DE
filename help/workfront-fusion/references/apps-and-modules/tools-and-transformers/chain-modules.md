@@ -136,7 +136,7 @@ Dies ist das untergeordnete Szenario und sendet Daten in der ausgewählten Struk
 
 >[!IMPORTANT]
 >
-> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen Sie **** sicherstellen, dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
+> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen Sie **&#x200B;**&#x200B;sicherstellen, dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
 >
 > Fügen Sie die Antwort zum Zurückkehren zum übergeordneten Modul nach dem Router auf einer Route hinzu, die unabhängig vom Ergebnis des Routers immer ausgeführt wird, oder fügen Sie Fehlerbehandlung hinzu, um sicherzustellen, dass eine Antwort immer zurückgegeben wird, auch wenn ein Fehler auftritt.
 
