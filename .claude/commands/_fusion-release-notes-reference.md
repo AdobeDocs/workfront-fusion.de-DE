@@ -1,13 +1,12 @@
 ---
 source-git-commit: 67301a4e3c16eaed28f92a1be7556c5574308429
 workflow-type: tm+mt
-source-wordcount: '360'
-ht-degree: 0%
-
+source-wordcount: '369'
+ht-degree: 2%
 ---
 # Referenzbeispiele für Fusion-Versionshinweise
 
-Arbeitbeispiele für die `fusion-release-notes`-Kenntnisse, basierend auf den tatsächlichen letzten Seiten in
+Arbeitbeispiele für die `fusion-release-notes`-Qualifikation, basierend auf den tatsächlichen letzten Seiten in
 `help/workfront-fusion/fusion-product-releases/fusion-releases-2026/`.
 
 &#x200B;---
@@ -120,7 +119,7 @@ Fragen Sie bei einem Connector-Launch wie diesem immer (gemäß Schritt 1 der Ke
 
 &#x200B;---
 
-## Aktualisierungsmuster für Übersichtsseite (`fusion-release-activity.md`)
+## Aktualisierungsmuster der Übersichtsseite (`fusion-release-activity.md`)
 
 Hinzufügen der Woche vom 20. Juli 2026 zu einem vorhandenen Abschnitt mit dem Monat Juli 2026:
 
@@ -170,22 +169,22 @@ Hinzufügen der Woche vom 20. Juli 2026 als neuester Eintrag:
 
 ## Redirects repo reference (für Schritt 7)
 
-Das gleichrangige `redirects`-Repository (`Adobe-Enterprise-Docs/redirects`) enthält 1:1-Weiterleitungen in CSV-Dateien unter `redirects/`, eine pro Umgebung: `redirects-dev.csv`, `redirects-stage.csv`, `redirects-prod.csv`.
+Das gleichrangige `redirects`-Repo (`Adobe-Enterprise-Docs/redirects`) enthält 1:1-Weiterleitungen in CSV-Dateien unter `redirects/`, eine pro Umgebung: `redirects-dev.csv`, `redirects-stage.csv`, `redirects-prod.csv`.
 
 Zeilenregeln (aus der README dieses Repositorys):
 
-- `source` müssen mit `/en` beginnen (Sprachvarianten werden automatisch erstellt) und dürfen keine Leerzeichen enthalten.
+- `source` muss mit `/en` beginnen (Sprachvarianten werden automatisch erstellt) und darf keine Leerzeichen enthalten.
 - `destination` kann ein relativer Pfad sein, der mit `/en` beginnt, oder eine vollständige URL, die mit `https` beginnt, und darf keine Leerzeichen enthalten.
-- Keine doppelten `source` und kein doppeltes `source`/`destination`.
+- Kein Duplikat `source` und kein Duplikat von `source`/`destination` Paar.
 - Eine Umleitung darf keine Umleitungsschleife verursachen.
 
-Nach dem Hinzufügen einer Zeile muss ein PR im `redirects`-Repository noch ausgelöst und zusammengeführt werden, bevor es live geschaltet wird (ca. 5 Minuten nach der Zusammenführung für 1:1-Umleitungen). Diese Fähigkeit fügt die Zeile nur hinzu, nachdem der Benutzer sie bestätigt hat - sie erhöht die PR nicht.
+Nach dem Hinzufügen einer Zeile muss ein PR im Repository `redirects` noch ausgelöst und zusammengeführt werden, bevor es live geschaltet wird (ca. 5 Minuten nach der Zusammenführung für 1:1-Umleitungen). Diese Fähigkeit fügt die Zeile nur hinzu, nachdem der Benutzer sie bestätigt hat - sie erhöht die PR nicht.
 
 &#x200B;---
 
 ## Bekannte Inkonsistenzen in vorhandenen Seiten (nur zur Referenz - kopieren Sie diese nicht in neue Seiten)
 
-1. **Fehlerhafte Jahresüberschrift in TOC.md** — Die Einträge vom Januar bis Februar 2026 befinden sich derzeit unter der `Fusion releases - 2025` Überschrift anstelle von `Fusion releases - 2026`. Dies ist ein bereits vorhandener Fehler, nicht die beabsichtigte Struktur.
-2. **Fehlendes Komma vor Jahr** - Seiten wie `fusion-2026-7-13.md` verwenden „13. Juli 2026“ anstelle von „13. Juli 2026“ im Titel/in der Beschreibung/H1. Setzen Sie auf neuen Seiten immer ein Komma.
-3. **`hidefromtoc`vs. `exl-id`/`TQID`** - Seiten nach oben bis `fusion-2026-4-27.md` tragen eine `exl-id` (und manchmal `TQID`); Seiten ab `fusion-2026-5-4.md` verwenden stattdessen `hidefromtoc: true`. Neue Seiten sollten dem neueren Muster folgen (`hidefromtoc: true`, keine `exl-id`/`TQID`), da diese Kennungen später von der Publishing-Pipeline zugewiesen werden.
-4. **`{hide-from-toc}`Präfix in TOC.md** - Wird verwendet, um die Hervorhebung älterer Einträge in der gerenderten Navigation zu verringern, sobald sie aus der aktuellen Ansicht entfernt wurden. Fügen Sie dies nicht einem brandneuen Eintrag hinzu.
+1. **Fehlerhafte Jahresüberschrift in TOC.md** - Die Einträge vom Januar bis Februar 2026 befinden sich derzeit unter der Überschrift `Fusion releases - 2025` anstelle von `Fusion releases - 2026`. Dies ist ein bereits vorhandener Fehler, nicht die beabsichtigte Struktur.
+2. **Fehlendes Komma vor dem Jahr** - Seiten wie `fusion-2026-7-13.md` verwenden im Titel/in der Beschreibung/H1 „13. Juli 2026“ anstelle von „13. Juli 2026“. Setzen Sie auf neuen Seiten immer ein Komma.
+3. **`hidefromtoc`vs. `exl-id`/`TQID`** - Seiten nach oben bis `fusion-2026-4-27.md` enthalten eine `exl-id` (und manchmal `TQID`); Seiten ab `fusion-2026-5-4.md` verwenden stattdessen `hidefromtoc: true`. Neue Seiten sollten dem neueren Muster (`hidefromtoc: true`, keine `exl-id`/`TQID`) folgen, da diese Kennungen später von der Publishing-Pipeline zugewiesen werden.
+4. **`{hide-from-toc}`-Präfix in TOC.md** - Wird verwendet, um die Hervorhebung älterer Einträge im gerenderten Navi zu verringern, sobald sie aus der aktuellen Ansicht entfernt wurden. Fügen Sie dies nicht einem brandneuen Eintrag hinzu.
