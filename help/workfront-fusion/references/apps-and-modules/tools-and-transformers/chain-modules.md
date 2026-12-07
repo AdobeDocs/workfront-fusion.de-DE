@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '913'
+source-wordcount: '930'
 ht-degree: 10%
 ---
 # Kettenmodule
@@ -24,7 +24,7 @@ ht-degree: 10%
 >
 >Für stabile Integrationen sollten Sie erwägen, ein zweites Szenario über einen Webhook mit einem HTTP-Anfrage-Modul auszulösen. Dieses Muster verwendet vollständig unterstützte Primitive und bietet jedem Szenario eine unabhängige Ausführungskontrolle.
 >
->Wenn Sie verkettete Szenarien verwenden möchten, lesen Sie [Verketten mehrerer Szenarien miteinander](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) um Entwurfsanleitungen zu erhalten.
+>Wenn Sie verkettete Szenarien verwenden möchten, finden Sie in [Verketten mehrerer Szenarien](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) Anleitungen zum Design.
 
 Mithilfe der Kettenmodule können Sie ein Szenario mit einem anderen verbinden.
 
@@ -86,7 +86,7 @@ So konfigurieren Sie den Empfang von Daten aus dem übergeordneten Modul:
 
    Anweisungen zum Erstellen einer Datenstruktur finden Sie unter [Datenstrukturen](/help/workfront-fusion/references/mapping-panel/data-types/data-structures.md).
 
-1. Klicken Sie **OK**, um das Modul zu speichern.
+1. Klicken Sie auf **OK**, um das Modul zu speichern.
 
 ### Aktionen
 
@@ -98,9 +98,9 @@ Dieses Modul befindet sich im übergeordneten Szenario. Die Felder spiegeln die 
 >
 > Überprüfen Sie Folgendes, bevor Sie dieses Modul in einem Produktionsszenario konfigurieren:
 >
-> * **Aktivieren Sie in diesem Szenario nicht &quot;Trigger zuletzt übertragen (CTL**, wenn „Auslösen und vergessen“ deaktiviert ist. Die CTL versucht es erneut, wenn sie auf eine untergeordnete Antwort wartet, wodurch eine unbegrenzte Wiederholungsschleife entsteht.
-> * **Verwenden Sie beim Platzieren dieses Moduls in einem Iterator Vorsicht.** Wenn Sie in einem großen Iterator für jedes Element ein untergeordnetes Szenario bereitstellen, wird die Plattform erheblich ausgelastet. Erwägen Sie, die Logik des untergeordneten Szenarios einzubinden oder freigegebene Suchen außerhalb des Iterators vorab zu berechnen.
-> * **Feuer und Vergessen** bedeutet, dass das Elternteil keine Sicht darauf hat, ob das Kind gelaufen ist oder erfolgreich war. Verwenden Sie diese Option nur, wenn Kinderfehler unabhängig überwacht werden.
+> * **Den Commit-Trigger zuletzt nicht aktivieren** in diesem Szenario, wenn „Auslösen und vergessen“ deaktiviert ist. Der letzte Commit-Trigger versucht das Szenario erneut, wenn er auf eine untergeordnete Antwort wartet, wodurch eine unbegrenzte Wiederholungsschleife entsteht.
+> * **Gehen Sie beim Platzieren dieses Moduls in einem Iterator mit Vorsicht vor.** Wenn Sie in einem großen Iterator für jedes Element ein untergeordnetes Szenario bereitstellen, wird die Plattform erheblich ausgelastet. Erwägen Sie, die Logik des untergeordneten Szenarios einzubinden oder freigegebene Suchen außerhalb des Iterators vorab zu berechnen.
+> * **Feuer und Vergessen** bedeutet, dass das übergeordnete Element keine Einsicht darauf hat, ob das untergeordnete Element ausgeführt wurde oder ob es erfolgreich war. Verwenden Sie diese Option nur, wenn Kinderfehler unabhängig überwacht werden.
 >
 > Eine vollständige Entwurfsanleitung finden Sie unter [Verketten mehrerer Szenarien](https://experienceleague.adobe.com/de/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 
@@ -121,8 +121,10 @@ So konfigurieren Sie das Modul „Untergeordnetes Szenario aufrufen“
    Die im Trigger -Modul des untergeordneten Szenarios konfigurierten Felder werden im Modul „Untergeordnetes Szenario aufrufen“ angezeigt.
 
 1. Geben Sie die Informationen, die an das untergeordnete Szenario übergeben werden sollen, in das Modul „Untergeordnetes Szenario aufrufen“ ein oder mappen Sie es.
-1. (Bedingt) Wenn Sie möchten, dass das übergeordnete Szenario seine Ausführung fortsetzt, ohne auf eine Antwort des untergeordneten Szenarios zu warten, aktivieren Sie die Option **Auslösen und vergessen** .
-1. Klicken Sie **OK**, um das Modul zu speichern.
+1. (Bedingt) Wenn Sie möchten, dass das übergeordnete Szenario seine Ausführung fortsetzt, ohne auf eine Antwort des untergeordneten Szenarios zu warten, aktivieren Sie die Option **Auslösen und vergessen**.
+
+   Weitere Informationen finden Sie unter [Kette: Warten oder Feuern und vergessen](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) im Artikel Beschleunigungsszenarien.
+1. Klicken Sie auf **OK**, um das Modul zu speichern.
 
 >[!NOTE]
 >
@@ -134,7 +136,7 @@ Dies ist das untergeordnete Szenario und sendet Daten in der ausgewählten Struk
 
 >[!IMPORTANT]
 >
-> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen **sicherstellen** dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
+> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen Sie **&#x200B;**&#x200B;sicherstellen, dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
 >
 > Fügen Sie die Antwort zum Zurückkehren zum übergeordneten Modul nach dem Router auf einer Route hinzu, die unabhängig vom Ergebnis des Routers immer ausgeführt wird, oder fügen Sie Fehlerbehandlung hinzu, um sicherzustellen, dass eine Antwort immer zurückgegeben wird, auch wenn ein Fehler auftritt.
 
@@ -144,8 +146,8 @@ So konfigurieren Sie das Modul Responder hinzufügen:
 
    ODER
 
-   Um eine neue Datenstruktur für die Daten zu erstellen, klicken Sie **Hinzufügen** neben dem Feld Datenstruktur und erstellen Sie die Datenstruktur.
+   Um eine neue Datenstruktur für die Daten zu erstellen, klicken Sie auf **Hinzufügen** neben dem Feld „Datenstruktur“ und erstellen Sie die Datenstruktur.
 
    Anweisungen zum Erstellen einer Datenstruktur finden Sie unter [Datenstrukturen](/help/workfront-fusion/references/mapping-panel/data-types/data-structures.md).
 
-1. Klicken Sie **OK**, um das Modul zu speichern.
+1. Klicken Sie auf **OK**, um das Modul zu speichern.

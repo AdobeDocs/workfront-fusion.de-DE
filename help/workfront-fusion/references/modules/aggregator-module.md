@@ -14,10 +14,10 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '810'
-ht-degree: 11%
+source-wordcount: '834'
+ht-degree: 10%
 ---
 # [!UICONTROL Aggregator]-Modul
 
@@ -52,14 +52,14 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 +++
 
-## [!UICONTROL Aggregator] Modulübersicht
+## Übersicht über das [!UICONTROL Aggregator]-Modul
 
-Wenn ein [!UICONTROL Aggregator]-Modul ausgeführt wird, geschieht Folgendes:
+Wenn ein [!UICONTROL Aggregator]-Modul ausgeführt wird, bewirkt es Folgendes:
 
 * Sammelt alle Bundles aus dem Vorgang eines einzelnen Quellmoduls.
 * Gibt ein einzelnes Bundle mit einem Array aus, das ein Element pro akkumuliertem Bundle enthält. Der Inhalt der Array-Elemente hängt vom jeweiligen [!UICONTROL Aggregator]-Modul und seiner Einrichtung ab.
 
-Die folgende Abbildung zeigt eine typische Einrichtung des Moduls [!UICONTROL Aggregator] :
+Die folgende Abbildung zeigt eine typische Einrichtung des [!UICONTROL Aggregator]-Moduls :
 
 ![Array-Aggregator](assets/array-aggregator.png)
 
@@ -75,7 +75,7 @@ Die folgende Abbildung zeigt eine typische Einrichtung des Moduls [!UICONTROL Ag
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Zielstrukturtyp]</p><p>(Gilt nur für das Modul [!UICONTROL Array Aggregator].)</p> </td> 
-   <td> <p> Die Zielstruktur, in der die Daten aggregiert werden. Mit der Standardoption [!UICONTROL Custom] können Sie Elemente auswählen, die im Ausgabebundle des [!UICONTROL Array Aggregators] zusammengefasst werden sollen<code>Array </code>Element:</p> <p> <img src="assets/output-bundle-array-item.png"> </p> <p>Nachdem Sie nach dem Modul [!UICONTROL Array Aggregator] weitere Module verbunden und zum Setup des Aggregator-Moduls zurückgekehrt sind, enthält das Dropdown-Menü [!UICONTROL Target]-Strukturtyp alle folgenden Module und deren Felder, die vom Typ „Array von Sammlungen“ sind. <p>In diesem Beispiel wird das Feld [!UICONTROL Attachments] des Moduls [!DNL Slack] &gt;[!UICONTROL Nachricht erstellen] im Feld Array-Aggregator &gt; Target-Strukturtyp angezeigt. </p> <p> <img src="assets/array-aggregator-slack.png"> </p> </td> 
+   <td> <p> Die Zielstruktur, in der die Daten aggregiert werden. Mit der Standardoption [!UICONTROL Custom] können Sie Elemente auswählen, die in das <code>Array </code>-Element des Ausgabepakets des [!UICONTROL Array Aggregators] aggregiert werden sollen:</p> <p> <img src="assets/output-bundle-array-item.png"> </p> <p>Nachdem Sie nach dem Modul [!UICONTROL Array Aggregator] weitere Module verbunden und zum Setup des Aggregator-Moduls zurückgekehrt sind, enthält das Dropdown-Menü [!UICONTROL Target]-Strukturtyp alle folgenden Module und deren Felder, die vom Typ „Array von Sammlungen“ sind. <p>In diesem Beispiel wird das Feld [!UICONTROL Attachments] des Moduls [!DNL Slack] &gt;[!UICONTROL Nachricht erstellen] im Feld Array-Aggregator &gt; Target-Strukturtyp angezeigt. </p> <p> <img src="assets/array-aggregator-slack.png"> </p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Aggregierte Felder]</td> 
@@ -87,7 +87,7 @@ Die folgende Abbildung zeigt eine typische Einrichtung des Moduls [!UICONTROL Ag
    <p>Jedes Bundle enthält zwei Elemente:</p> 
     <ul> 
      <li><code>Key</code>: Der Wert, nach dem Sie gruppieren.</li> 
-     <li><code>Array</code>: Die aggregierten Daten aus den Bundles, für die die Formel auf den <code>Key</code> Wert ausgewertet wurde.</li> 
+     <li><code>Array</code>: Die aggregierten Daten aus den Bundles, für die die Formel in den Wert <code>Key</code> ausgewertet wurde.</li> 
     </ul> </td> 
   </tr> 
   <tr> 
@@ -99,27 +99,29 @@ Die folgende Abbildung zeigt eine typische Einrichtung des Moduls [!UICONTROL Ag
 
 >[!NOTE]
 >
->Pakete, die von Modulen zwischen dem Quellmodul und dem [!UICONTROL Aggregator]-Modul generiert werden, werden nicht vom [!UICONTROL Aggregator]-Modul ausgegeben. Auf diese Bundles können die Module im Fluss nach dem [!UICONTROL Aggregator“ nicht &#x200B;]. Wenn Sie Daten aus einem Bundle benötigen, das von einem Modul zwischen dem Quellmodul und dem [!UICONTROL Aggregator]-Modul ausgegeben wird, stellen Sie sicher, dass Sie das angegebene Element in die Einrichtung des [!UICONTROL Aggregator]-Moduls einbeziehen (z. B. im Feld [!UICONTROL Aggregierte Felder] bei der Einrichtung des [!UICONTROL Array-Aggregator]-Moduls).
+>Pakete, die von Modulen zwischen dem Quellmodul und dem [!UICONTROL Aggregator]-Modul generiert werden, werden nicht vom [!UICONTROL Aggregator]-Modul ausgegeben. Auf diese Bundles können die Module im Fluss nach dem [!UICONTROL Aggregator] nicht zugreifen. Wenn Sie Daten aus einem Bundle benötigen, das von einem Modul zwischen dem Quellmodul und dem [!UICONTROL Aggregator]-Modul ausgegeben wird, stellen Sie sicher, dass Sie das angegebene Element bei der Einrichtung des [!UICONTROL Aggregator]-Moduls einbeziehen (z. B. im Feld [!UICONTROL Aggregierte Felder] bei der Einrichtung des [!UICONTROL Array-Aggregator]-Moduls).
 
+
+Informationen dazu, wie Aggregatoren die Anzahl der Aufrufe reduzieren können, die ein Szenario ausführt, finden Sie unter [Iterator und Aggregator](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) im Artikel Beschleunigen von Szenarien.
 
 ## Beispielszenario der Funktionsweise von Aggregatoren
 
 Dieses Beispielszenario zeigt, wie Sie alle E-Mail-Anhänge komprimieren und die ZIP-Datei in [!DNL Dropbox] hochladen.
 
-Beispiel für ein ![Dropbox-Archiv](assets/dropbox-archive.png)
+![Dropbox-Archivbeispiel](assets/dropbox-archive.png)
 
 Das folgende Szenario zeigt, wie man:
 
-* Das erste Modul überwacht ein Postfach auf eingehende E-Mails. Der Trigger [!UICONTROL E] >[!UICONTROL E-Mails ansehen] gibt ein Bundle mit dem `Attachments[]` aus, bei dem es sich um ein Array handelt, das alle E-Mail-Anhänge enthält.
+* Das erste Modul überwacht ein Postfach auf eingehende E-Mails. Der Trigger [!UICONTROL E-Mail] >[!UICONTROL E-Mails ansehen] gibt ein Bundle mit Element `Attachments[]` aus, wobei es sich um ein Array handelt, das alle Anhänge der E-Mail enthält.
 
-* Das zweite Modell durchläuft die Anhänge der E-Mail: [!UICONTROL E-] > [!UICONTROL Anhänge &#x200B;]) Der Iterator nimmt die Elemente aus dem `Attachments[]`-Array einzeln und sendet sie als separate Bundles weiter.
+* Das zweite Modell iteriert die Anhänge der E-Mail: [!UICONTROL E-Mail] >[!UICONTROL Anhänge iterieren] Der Iterator nimmt die Elemente aus dem `Attachments[]`-Array einzeln und sendet sie als separate Bundles weiter.
 
-* Das dritte Modul ist der Aggregator. Es aggregiert die vom Modul [!UICONTROL E-Mail] > [!UICONTROL Anhänge &#x200B;] Pakete. [!UICONTROL Archivieren] > [!UICONTROL Erstellen eines Archiv-Aggregators] speichert alle Pakete, die es empfängt, und gibt ein einzelnes Bundle aus, das die ZIP-Datei enthält.
+* Das dritte Modul ist der Aggregator. Es aggregiert die vom Modul [!UICONTROL E-Mail] >[!UICONTROL Anhänge iterieren] ausgegebenen Bundles. [!UICONTROL Archiv] >[!UICONTROL Erstellen eines Archiv-Aggregators] sammelt alle Pakete, die er empfängt, und gibt ein einzelnes Bundle aus, das die ZIP-Datei enthält.
 
-* Das letzte Modul lädt die resultierende ZIP-Datei in [!DNL Dropbox] hoch. [!DNL Dropbox] > [!UICONTROL Datei hochladen] bezieht die ZIP-Datei aus dem Modul [!UICONTROL Archiv] > [!UICONTROL Archiv erstellen] und lädt sie in [!DNL Dropbox] hoch.
+* Das letzte Modul lädt die resultierende ZIP-Datei in [!DNL Dropbox] hoch. [!DNL Dropbox] > [!UICONTROL Datei hochladen] bezieht die ZIP-Datei aus dem [!UICONTROL Archiv] > [!UICONTROL Modul zum Erstellen eines Archivs] und lädt sie in [!DNL Dropbox] hoch.
 
 
 
-Im Folgenden finden Sie ein Beispiel für die Einrichtung des Aggregators [!UICONTROL Archiv] > [!UICONTROL Archiv erstellen]:
+Im Folgenden finden Sie eine Beispieleinrichtung des Aggregators [!UICONTROL Archiv] > [!UICONTROL Archiv erstellen]:
 
-![Erstellen eines Archivs](assets/archive-create-an-archive.png)
+![Archiv erstellen](assets/archive-create-an-archive.png)

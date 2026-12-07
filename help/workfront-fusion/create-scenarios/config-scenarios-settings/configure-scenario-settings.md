@@ -12,9 +12,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1950'
+source-wordcount: '2005'
 ht-degree: 4%
 ---
 # Konfigurieren von Szenario-Einstellungen
@@ -102,6 +102,8 @@ Wenn die sequenzielle Verarbeitung aktiviert ist, werden parallele Ausführungen
 >[!NOTE]
 >
 >Es kommt zu automatischen Verarbeitungsverzögerungen, da jede Payload verarbeitet wird, bevor die nächste gestartet wird.
+
+Die sequenzielle Verarbeitung beschränkt ein Szenario auf jeweils einen Worker, was es verlangsamen kann. Weitere Informationen finden Sie unter [Sequenzielle Verarbeitung](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-processing) im Artikel Beschleunigen von Szenarien.
 
 **Unvollständige Ausführungen**: Wenn auch „Unvollständige Ausführungen“ aktiviert ist und bei der Ausführung eines Szenarios ein Fehler auftritt, wird das Szenario angehalten. Eine der folgenden Situationen tritt dann auf:
 
@@ -213,6 +215,8 @@ Die bereits ausgeführten Zyklen werden im Bereich Verlauf auf der Seite „Szen
 Weitere Informationen zu dieser Seite finden Sie unter [Szenario-Details](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
 
 >[!ENDSHADEBOX]
+
+Informationen zur Verwendung der maximalen Anzahl von Zyklen mit sequenzieller Verarbeitung zur Steuerung der Ausführungsgeschwindigkeit eines Szenarios finden Sie unter [Sequenzieller Batch](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-batching) im Artikel Beschleunigungsszenarien.
 
 ### Anzahl aufeinander folgender Fehler
 

@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: Der [!DNL Adobe Workfront Fusion Tools] Abschnitt enthält mehrere nützliche Module, die Ihr Szenario verbessern können.
+description: Der Abschnitt [!DNL Adobe Workfront Fusion Tools] enthält mehrere nützliche Module, die Ihr Szenario verbessern können.
 author: Becky
 feature: Workfront Fusion
 exl-id: d9425f5b-4f4a-42da-9aca-1c1783be5fa7
@@ -11,14 +11,14 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '2290'
+source-wordcount: '2317'
 ht-degree: 4%
 ---
 # [!UICONTROL Tools]
 
-Der [!DNL Adobe Workfront Fusion Tools] Abschnitt enthält mehrere nützliche Module, die Ihr Szenario verbessern können.
+Der Abschnitt [!DNL Adobe Workfront Fusion Tools] enthält mehrere nützliche Module, die Ihr Szenario verbessern können.
 
 [!UICONTROL Tools]-Module sind in der Liste der Apps oder über das [!UICONTROL Tools]-Symbol ![Tools-Symbol](/help/workfront-fusion/references/apps-and-modules/assets/tools-icon-small.png) am unteren Bildschirmrand verfügbar.
 
@@ -53,7 +53,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 
 
-## [!UICONTROL Tools] und ihre Felder
+## [!UICONTROL Werkzeuge] und ihre Felder
 
 * [Auslöser](#triggers)
 * [Aktionen](#actions)
@@ -62,11 +62,11 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ### Auslöser
 
-#### [!UICONTROL Grundlegender Trigger &#x200B;]
+#### [!UICONTROL Grundlegender Trigger]
 
 In diesem Modul können Sie einen benutzerdefinierten Trigger erstellen und dessen Eingabepakete definieren.
 
-Dieses Modul kann beispielsweise für Kontakte oder andere Listen verwendet werden, die an eine bestimmte E-Mail-Adresse gesendet werden sollen (z. B. [!UICONTROL E-Mail] > [!UICONTROL E-Mail senden] oder [!DNL Gmail] > [!UICONTROL E-Mail senden]-Module) oder als einfache Erinnerung, die jederzeit ausgelöst werden soll.
+Dieses Modul kann beispielsweise für Kontakte oder andere Listen verwendet werden, die an eine bestimmte E-Mail-Adresse gesendet werden sollen (z. B. [!UICONTROL E-Mail] >[!UICONTROL E-Mail senden] oder [!DNL Gmail] >[!UICONTROL E-Mail senden] Module), oder als einfache Erinnerung, die jederzeit ausgelöst werden soll.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -74,39 +74,39 @@ Dieses Modul kann beispielsweise für Kontakte oder andere Listen verwendet werd
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL -Bundle]</td> 
-   <td> <p>Erstellen benutzerdefinierter Bundles durch Hinzufügen von Array-Elementen. Klicken Sie für jedes Element, das Sie dem Bundle hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen und den Wert des Elements ein.</p> </td> 
+   <td> <p>Erstellen benutzerdefinierter Bundles durch Hinzufügen von Array-Elementen. Klicken Sie für jedes Element, das Sie dem Bundle hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen und Wert des Elements ein.</p> </td> 
   </tr> 
  </tbody> 
 </table>
 
 ### Aktionen
 
-* [[!UICONTROL Abrufen mehrerer Variablen]](#get-multiple-variables)
+* [[!UICONTROL Mehrere Variablen abrufen]](#get-multiple-variables)
 * [[!UICONTROL Variable abrufen]](#get-variable)
-* [[!UICONTROL Inkrementfunktion]](#increment-function)
+* [[!UICONTROL Funktion inkrementieren]](#increment-function)
 * [[!UICONTROL Mehrere Variablen festlegen]](#set-multiple-variables)
 * [[!UICONTROL Variable festlegen]](#set-variable)
 * [[!UICONTROL Schlaf]](#sleep)
 
-#### [!UICONTROL Abrufen mehrerer Variablen]
+#### [!UICONTROL Mehrere Variablen abrufen]
 
 Dieses Modul ruft Werte ab, die zuvor vom Modul [!UICONTROL Variable festlegen] oder [!UICONTROL Mehrere Variablen festlegen] erstellt wurden.
 
-Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario festgelegt wurden, selbst wenn die Variable auf einer anderen Route festgelegt wurde als der Ort, an dem sich das Modul [!UICONTROL Mehrere Variablen abrufen] befindet. Die einzige Anforderung besteht darin, dass das Modul [!UICONTROL Tools] > [!UICONTROL Variable festlegen] oder [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen festlegen] vor dem Modul [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen abrufen] ausgeführt wird. Weitere Informationen über die Reihenfolge, in der die Module ausgeführt werden, finden Sie unter [Hinzufügen eines Routermoduls und Konfigurieren von Routen](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
+Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario festgelegt wurden, selbst wenn die Variable auf einer anderen Route festgelegt wurde als der Ort, an dem sich das Modul [!UICONTROL Mehrere Variablen abrufen] befindet. Die einzige Voraussetzung ist, dass das Modul [!UICONTROL Tools] > [!UICONTROL Variable festlegen] oder [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen festlegen] ausgeführt wird, bevor das Modul [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen abrufen] ausgeführt wird. Weitere Informationen zur Reihenfolge, in der die Module ausgeführt werden, finden Sie unter [Hinzufügen eines Router-Moduls und Konfigurieren von Routen](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
 
 <table style="table-layout:auto">
     <tr>
         <td>[!UICONTROL -Variablen]</td>
-        <td>Klicken Sie für jede Variable, die das Modul abrufen soll, auf <b>Element hinzufügen</b> und geben Sie den Namen der Variablen ein.</td>
+        <td>Klicken Sie für jede Variable, die das Modul erhalten soll, auf <b>Element hinzufügen</b> und geben Sie den Namen der Variablen ein.</td>
     </tr>
 </table>
 
 >[!BEGINSHADEBOX]
 
-**Beispiele:** Die folgenden möglichen Verwendungen der [!UICONTROL Set]/[!UICONTROL Get(multiple) Variable(s)] sind:
+**Beispiele:** Die [!UICONTROL Set]/[!UICONTROL Get(multiple) Variable(s)]-Module können wie folgt verwendet werden:
 
 * So speichern Sie einen berechneten Wert für die spätere Verwendung, auch in einer anderen Route. Dies ist nützlich, wenn der Wert in mehreren Modulen verwendet wird und die Formel zur Berechnung des Werts zu komplex ist.
-* So debuggen Sie eine Formel. Wenn eine in einem Modul verwendete Formel scheinbar kein korrektes Ergebnis liefert, kopieren Sie die Formel und fügen Sie sie in ein Modul [!UICONTROL Variable festlegen] ein, das Sie vor dem entsprechenden Modul einfügen. Trennen Sie die Verbindung zu den Modulen nach dem Modul [!UICONTROL Variable festlegen] und führen Sie das Szenario aus. Überprüfen Sie die [!UICONTROL &#x200B; des Moduls &#x200B;]Variable festlegen“, passen Sie die Formel an oder vereinfachen Sie sie, führen Sie das Szenario erneut aus und fahren Sie damit fort, bis das Problem behoben ist.
+* So debuggen Sie eine Formel. Wenn eine in einem Modul verwendete Formel scheinbar kein korrektes Ergebnis liefert, kopieren Sie die Formel und fügen Sie sie in ein Modul [!UICONTROL Variable festlegen] ein, das Sie vor dem entsprechenden Modul einfügen. Trennen Sie die Verbindung der Module nach dem Modul [!UICONTROL Variable festlegen] und führen Sie das Szenario aus. Überprüfen Sie die Ausgabe des Moduls [!UICONTROL Variable festlegen], passen Sie die Formel an oder vereinfachen Sie sie, führen Sie das Szenario erneut aus und fahren Sie damit fort, bis das Problem behoben ist.
 
 >[!ENDSHADEBOX]
 
@@ -115,7 +115,7 @@ Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario fe
 
 Dieses Modul ruft einen Wert ab, der zuvor vom Modul [!UICONTROL Variable festlegen] oder [!UICONTROL Mehrere Variablen festlegen] erstellt wurde.
 
-Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario festgelegt wurden, selbst wenn die Variable auf einer anderen Route festgelegt wurde als der Ort, an dem sich das Modul [!UICONTROL Variable abrufen] befindet. Die einzige Anforderung besteht darin, dass das Modul [!UICONTROL Tools] > [!UICONTROL Variable festlegen] oder [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen festlegen] vor dem Modul [!UICONTROL Tools] > [!UICONTROL Variable abrufen] ausgeführt wird. Weitere Informationen über die Reihenfolge, in der die Module ausgeführt werden, finden Sie unter [Hinzufügen eines Routermoduls und Konfigurieren von Routen](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
+Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario festgelegt wurden, selbst wenn die Variable auf einer anderen Route festgelegt wurde als der Ort, an dem sich das Modul [!UICONTROL Variable abrufen] befindet. Die einzige Anforderung besteht darin, dass das Modul [!UICONTROL Tools] > [!UICONTROL Variable festlegen] oder [!UICONTROL Tools] > [!UICONTROL Mehrere Variablen festlegen] vor dem Modul [!UICONTROL Tools] > [!UICONTROL Variable abrufen] ausgeführt wird. Weitere Informationen zur Reihenfolge, in der die Module ausgeführt werden, finden Sie unter [Hinzufügen eines Router-Moduls und Konfigurieren von Routen](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
 
 <table style="table-layout:auto"> 
  <col> 
@@ -128,7 +128,7 @@ Dieses Modul kann Variablen lesen, die an einer beliebigen Stelle im Szenario fe
  </tbody> 
 </table>
 
-#### [!UICONTROL Inkrementfunktion]
+#### [!UICONTROL Funktion inkrementieren]
 
 Dieses Modul gibt einen Wert zurück, der nach jedem Zyklus oder jeder Ausführung eines Szenarios um 1 erhöht wird.
 
@@ -138,7 +138,7 @@ Dieses Modul gibt einen Wert zurück, der nach jedem Zyklus oder jeder Ausführu
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL Wert zurücksetzen]</td> 
-   <td> <p>Wählen Sie aus, wann das Modul den Wert zurücksetzen soll. Dies ist der Fall, wenn der Wert beim ersten Wert von vorne beginnen soll.</p> 
+   <td> <p>Select, wenn das Modul den Wert zurücksetzen soll. Dies ist der Fall, wenn der Wert beim ersten Wert von vorne beginnen soll.</p> 
     <ul> 
      <li>[!UICONTROL nach einem Zyklus]</li> 
      <li>[!UICONTROL nach einem Szenario]</li> 
@@ -160,14 +160,14 @@ Im folgenden Szenario wird nach jeder Ausführung eines Szenarios mit ungeraden 
 
 So erstellen Sie dieses Szenario:
 
-1. Stellen Sie das Feld **[!UICONTROL Wert zurücksetzen]** des Moduls auf Nie ein.
-1. Route für ungerade Werte festlegen Den Filter für diese Route mit der Modulusmathematikfunktion festlegen, die `1` entspricht:
+1. Setzen Sie das Feld **[!UICONTROL Wert zurücksetzen]** des Moduls auf Nie.
+1. Route für ungerade Werte festlegen Den Filter für diese Route mit der mathematischen Modulfunktion festlegen, die gleich `1` ist:
 
    ![Ungerade Zahlen](/help/workfront-fusion/references/apps-and-modules/assets/odd.png)
 
-**Hinweis**: Vergessen Sie nicht, den [!UICONTROL Gleich]-Operator vom standardmäßigen [!UICONTROL Text]-Operator zum [!UICONTROL Numerisch]-Operator zu ändern.
+**Hinweis**: Vergessen Sie nicht, den Operator [!UICONTROL Gleich &#x200B;] vom Standardoperator [!UICONTROL Text] zum Operator [!UICONTROL Numerisch] zu ändern.
 
-1. Legen Sie die Route für gerade Werte mit der mathematischen Modulusfunktion fest, die `0` entspricht:
+1. Route für gerade Werte mit der mathematischen Modulfunktion festlegen, die gleich `0` ist:
 
 Die Inkrementfunktion fügt bei jeder Ausführung des Szenarios einen hinzu. Die Filter überprüfen das Inkrement und reagieren auf seinen Wert, um sicherzustellen, dass die E-Mails gleichmäßig verteilt werden.
 
@@ -187,10 +187,10 @@ Dieses Modul erstellt Variablen, die von anderen Modulen in der Route zugeordnet
   </tr> 
   <tr> 
    <td>[!UICONTROL Variablenlebensdauer] </td> 
-   <td> <p>Wählen Sie aus, wie lange die Variablen gültig bleiben sollen (Wert beibehalten).</p> 
+   <td> <p>Select, wie lange die Variablen gültig bleiben sollen (Wert beibehalten).</p> 
     <ul> 
      <li><strong>[!UICONTROL One cycle]</strong>: Die Variable ist für einen Zyklus gültig. Dies ist nützlich, wenn mehrere Webhooks in einem Szenario ausgeführt werden, da mehr Webhooks mehr Zyklen erstellen. </li> 
-     <li><strong>[!UICONTROL One execution]</strong>: Die Variable ist für die Ausführung eines einzigen Szenarios gültig. Eine Ausführung kann einen oder mehrere Zyklen enthalten.</li> 
+     <li><strong>[!UICONTROL One execution]</strong>: Die Variable ist für eine Ausführung eines Szenarios gültig. Eine Ausführung kann einen oder mehrere Zyklen enthalten.</li> 
     </ul> </td> 
   </tr> 
  </tbody> 
@@ -210,10 +210,10 @@ Dieses Modul erstellt eine Variable, die von anderen Modulen in der Route zugeor
   </tr> 
   <tr> 
    <td>[!UICONTROL Variablenlebensdauer] </td> 
-   <td> <p>Wählen Sie aus, wie lange die Variablen gültig bleiben sollen (Wert beibehalten).</p> 
+   <td> <p>Select, wie lange die Variablen gültig bleiben sollen (Wert beibehalten).</p> 
     <ul> 
      <li><strong>[!UICONTROL One cycle]</strong>: Die Variable ist für einen Zyklus gültig. Nützlich, wenn mehrere Webhooks in einem Szenario empfangen werden (mehr Webhooks = mehr Zyklen). </li> 
-     <li><strong>[!UICONTROL One execution]</strong>: Die Variable ist für die Ausführung eines einzigen Szenarios gültig. Eine Ausführung kann einen oder mehrere Zyklen enthalten.</li> 
+     <li><strong>[!UICONTROL One execution]</strong>: Die Variable ist für eine Ausführung eines Szenarios gültig. Eine Ausführung kann einen oder mehrere Zyklen enthalten.</li> 
     </ul> </td> 
   </tr> 
   <tr> 
@@ -227,7 +227,9 @@ Dieses Modul erstellt eine Variable, die von anderen Modulen in der Route zugeor
 
 Mit diesem Modul können Sie den Szenario-Fluss um bis zu 300 Sekunden (5 Minuten) verzögern.
 
-Diese Funktion kann beispielsweise nützlich sein, wenn Sie die Last des [!DNL target]-Service-Servers senken oder menschliches Verhalten beim Senden von Massen-SMS oder E-Mails imitieren möchten.
+Diese Funktion kann beispielsweise nützlich sein, wenn Sie die Serverlast des [!DNL target]-Service verringern oder menschliches Verhalten beim Senden von Massen-SMS oder E-Mails imitieren möchten.
+
+Ein Szenario im Ruhezustand enthält einen Worker, der für andere Szenarien im Worker-Pool nicht verfügbar ist. Weitere Informationen finden Sie unter [Standplätze](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sleeps) im Artikel Beschleunigungsszenarien.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -251,7 +253,7 @@ Diese Funktion kann beispielsweise nützlich sein, wenn Sie die Last des [!DNL t
 >
 ><!--For more information on data stores, see [Data Stores in Adobe Workfront Fusion]().-->
 >
->Weitere Informationen zu bestimmten Datenspeichermodulen finden Sie unter [[!UICONTROL Datenspeicher]-Module](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/data-store-modules.md).
+>Weitere Informationen zu bestimmten Datenspeichermodulen finden Sie unter [[!UICONTROL Datenspeichermodule]](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/data-store-modules.md).
 
 ### Aggregatoren
 
@@ -269,11 +271,11 @@ Mit diesem Modul können Sie numerische Werte abrufen, dann eine der ausgewählt
  <tbody> 
   <tr> 
    <td> <p>[!UICONTROL Source-Modul]</p> </td> 
-   <td> <p>Wählen Sie das Modul aus, aus dem Sie Felder aggregieren möchten.</p> </td> 
+   <td> <p>Select : Das Modul, aus dem Sie Felder aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Aggregatfunktion]</p> </td> 
-   <td> <p>Wählen Sie die Funktion aus, die Sie zum Aggregieren der Werte verwenden möchten.</p> </td> 
+   <td> <p>Select : Die Funktion, mit der Sie die Werte aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Gruppieren nach]</p> </td> 
@@ -300,19 +302,19 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles mith
  <tbody> 
   <tr> 
    <td> <p>[!UICONTROL Source-Modul]</p> </td> 
-   <td> <p>Wählen Sie das Modul aus, aus dem Sie Felder aggregieren möchten.</p> </td> 
+   <td> <p>Select : Das Modul, aus dem Sie Felder aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Aggregierte Felder]</td> 
-   <td> <p> Wählen Sie aus dem oben ausgewählten Modul die Felder aus, die Werte enthalten, die Sie in das eine Bundle aggregieren möchten.</p> </td> 
+   <td> <p> Select : Die Felder aus dem oben ausgewählten Modul, die Werte enthalten, die Sie zu einem Bundle aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL -Spaltentrennzeichen]</p> </td> 
-   <td> <p>Wählen Sie den Typ des Trennzeichens aus, das die Feldwertspalten im resultierenden Bundle trennt, oder geben Sie ihn ein. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
+   <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, durch das die Feldwertspalten im resultierenden Bundle getrennt werden. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL -Zeilentrennzeichen]</p> </td> 
-   <td> <p>Wählen Sie den Typ des Trennzeichens aus, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt, oder geben Sie ihn ein. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
+   <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Gruppieren nach]</p> </td> 
@@ -320,7 +322,7 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles mith
   </tr> 
   <tr> 
    <td>[!UICONTROL Verarbeitung nach einer leeren Aggregation anhalten]</td> 
-   <td>Wählen Sie diese Option, um das Szenario anzuhalten, wenn keine Ergebnisse vorliegen.</td> 
+   <td>Select gibt diese Option an, um das Szenario zu stoppen, wenn keine Ergebnisse vorliegen.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -335,11 +337,11 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles in e
  <tbody> 
   <tr> 
    <td> <p>[!UICONTROL Source-Modul]</p> </td> 
-   <td> <p>Wählen Sie das Modul aus, aus dem Sie Felder aggregieren möchten.</p> </td> 
+   <td> <p>Select : Das Modul, aus dem Sie Felder aggregieren möchten.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL -Zeilentrennzeichen]</p> </td> 
-   <td> <p>Wählen Sie den Typ des Trennzeichens aus, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt, oder geben Sie ihn ein. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
+   <td> <p>Select oder geben Sie den Typ des Trennzeichens ein, das die Zeilen mit den Feldwerten im resultierenden Bundle trennt. Wenn Sie [!UICONTROL Other] auswählen, geben Sie das Zeichen ein, mit dem Werte in das Feld Trennzeichen getrennt werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Gruppieren nach]</p> </td> 
@@ -347,7 +349,7 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles in e
   </tr> 
   <tr> 
    <td>[!UICONTROL Verarbeitung nach einer leeren Aggregation anhalten]</td> 
-   <td>Wählen Sie diese Option, um das Szenario anzuhalten, wenn keine Ergebnisse vorliegen.</td> 
+   <td>Select gibt diese Option an, um das Szenario zu stoppen, wenn keine Ergebnisse vorliegen.</td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Text]</td> 
@@ -358,15 +360,15 @@ Dieses Modul führt Werte aus den ausgewählten Feldern empfangener Bundles in e
 
 >[!BEGINSHADEBOX]
 
-**Beispiel** Sie können den Text-Aggregator verwenden, um weitere Werte (z. B. Kundennamen oder Notizen) in ein einzelnes Bundle einzufügen und eine E-Mail zu senden, die alle Werte im Textkörper der E-Mail oder im E-Mail-Betreff enthält.
+**Beispiel:** Sie können den Text-Aggregator verwenden, um weitere Werte (z. B. Kundennamen oder Notizen) in ein einzelnes Bundle einzufügen und eine E-Mail zu senden, die alle Werte im Textkörper der E-Mail oder im E-Mail-Betreff enthält.
 
 >[!ENDSHADEBOX]
 
 ### Transformatoren
 
 * [[!UICONTROL Zeichenfolge erstellen]](#compose-a-string)
-* [[!UICONTROL Konvertiert die Textkodierung]](#convert-the-encoding-of-the-text)
-* [[!UICONTROL Schalter]](#switch)
+* [[!UICONTROL Konvertieren der Textkodierung]](#convert-the-encoding-of-the-text)
+* [[!UICONTROL Umschalter]](#switch)
 
 #### [!UICONTROL Zeichenfolge erstellen]
 
@@ -383,7 +385,7 @@ Konvertiert einen beliebigen Wert in einen Datentyp „Zeichenfolge“ (Text). D
  </tbody> 
 </table>
 
-#### [!UICONTROL Konvertiert die Textkodierung]
+#### [!UICONTROL Konvertieren der Textkodierung]
 
 Konvertiert eingegebenen Eingabetext (oder Binärdaten) in die ausgewählte Codierung.
 
@@ -397,16 +399,16 @@ Konvertiert eingegebenen Eingabetext (oder Binärdaten) in die ausgewählte Codi
   </tr> 
   <tr> 
    <td>[!UICONTROL Eingabedaten-Codepage]</td> 
-   <td> <p>Wählen Sie den Kodierungstyp der Eingabedaten. </p> </td> 
+   <td> <p>Select : Der Kodierungstyp der Eingabedaten. </p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Codepage für Ausgabedaten]</p> </td> 
-   <td> <p>Wählen Sie den Kodierungstyp Ihrer Ziel-(Ausgabe-)Daten aus.</p> </td> 
+   <td> <p>Select : Der Kodierungstyp Ihrer Ziel-(Ausgabe-)Daten.</p> </td> 
   </tr> 
  </tbody> 
 </table>
 
-#### [!UICONTROL Schalter]
+#### [!UICONTROL Umschalter]
 
 Prüft den Eingabewert auf Übereinstimmung mit der bereitgestellten Werteliste. Gibt die Ausgabe basierend auf dem Ergebnis zurück.
 
@@ -425,9 +427,9 @@ Prüft den Eingabewert auf Übereinstimmung mit der bereitgestellten Werteliste.
      <p>Ein regulärer Ausdruck ist eine Sequenz von Zeichen, in der jedes Zeichen entweder ein Metazeichen mit einer speziellen Bedeutung oder ein reguläres Zeichen mit einer wörtlichen Bedeutung ist. Diese Zeichen und Metazeichen identifizieren ein Muster, das für die Suche nach Text verwendet werden kann. Wenn Sie beispielsweise nach Namen suchen möchten, können Sie einen regulären Ausdruck einrichten, um nach einem Muster zu suchen, das aus zwei aufeinander folgenden Wörtern besteht, die mit Großbuchstaben beginnen. Reguläre Ausdrücke sind ein leistungsstarkes Tool zum Suchen und Bearbeiten von Text.</p> 
      <p>Eine Diskussion über reguläre Ausdrücke würde den Rahmen dieses Artikels sprengen. Wir empfehlen die folgenden Ressourcen:</p> 
      <ul> 
-      <li>Eine vollständige Liste der Metazeichen finden Sie unter <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions">Reguläre Ausdrücke</a> in MDN-Webdokumenten.</li> 
+      <li>Eine vollständige Liste der Metazeichen finden Sie unter <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions">Reguläre Ausdrücke</a> in den MDN-Web-Dokumenten.</li> 
       <li>Für ein Tutorial zum Erstellen regulärer Ausdrücke empfehlen wir <a href="https://regexone.com/">RegexOne</a>.</li> 
-      <li>Zum Experimentieren mit regulären Ausdrücken empfehlen wir die Website <a href="https://regex101.com/">Reguläre Ausdrücke 101</a>. Wählen Sie im linken Bedienfeld das ECMAScript (JavaScript)-FLAVOR aus.</li> 
+      <li>Zum Experimentieren mit regulären Ausdrücken empfehlen wir die Website <a href="https://regex101.com/">Reguläre Ausdrücke 101</a>. Select zeigt die ECMAScript-Variante (JavaScript) im linken Bedienfeld an.</li> 
      </ul> 
     </div> </td> 
   </tr> 

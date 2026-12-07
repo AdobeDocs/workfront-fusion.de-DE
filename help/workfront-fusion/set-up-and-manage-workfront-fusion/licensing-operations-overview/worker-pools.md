@@ -10,10 +10,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: b800142d824927e5765eed50a831731e6b5d9925
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '483'
-ht-degree: 19%
+source-wordcount: '506'
+ht-degree: 18%
 ---
 # Arbeitskräftepools
 
@@ -59,6 +59,8 @@ Ein Worker-Pool ist eine Möglichkeit, Szenario-Ausführungen parallel zu verarb
 
 Wenn ein Szenario ausgeführt wird, wird es in die Ausführungswarteschlange des Arbeitspools übergeben. Worker im Pool rufen Aufgaben kontinuierlich aus dem Ausführungspool ab und verarbeiten sie parallel.
 
+Weitere Informationen dazu, wie Szenarien Arbeitskräfte gemeinsam nutzen und wie sich die Ausführung von Szenarien beschleunigen oder steuern lässt, finden Sie unter [Szenarien beschleunigen](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md).
+
 Wenn die Ausführungswarteschlangentiefe zunimmt und alle vorhandenen Sekundäre verwendet werden, skaliert Workfront Fusion den Pool automatisch, indem weitere Sekundäre hinzugefügt werden. Diese Skalierung ist dynamisch und ereignisgesteuert, d. h. die Kapazität entspricht exakten oder Verträgen, die auf Echtzeitlasten basieren, ohne dass Sie oder Ihr Unternehmen Maßnahmen ergreifen.
 
 Das Workfront Fusion-Team überwacht kontinuierlich die Nutzung und das Skalierungsverhalten von Pools und kann Schwellenwerte oder Muster überprüfen, um eine konsistente Leistung bei wachsender Nutzung sicherzustellen.
@@ -71,12 +73,12 @@ Das Umbenennen eines Pools ändert nur die Beschriftung. Szenarien, Ausführunge
 
 >[!NOTE]
 >
->Die **[!UICONTROL Worker-Pools]** wird nur angezeigt, wenn Ihrer Organisation mehr als ein Worker-Pool zugewiesen ist. Wenn Ihr Unternehmen über einen einzigen Worker-Pool verfügt oder den gemeinsamen Pool verwendet, wird die Registerkarte nicht angezeigt.
+>Die Registerkarte **[!UICONTROL Arbeitspools]** wird nur angezeigt, wenn Ihrer Organisation mehr als ein Arbeitspool zugewiesen ist. Wenn Ihr Unternehmen über einen einzigen Worker-Pool verfügt oder den gemeinsamen Pool verwendet, wird die Registerkarte nicht angezeigt.
 
 So benennen Sie einen Worker-Pool um:
 
 1. Klicken Sie in der linken Navigation auf **Organisationsübersicht**
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Worker-Pools“ oben auf der Seite.
+1. Klicken Sie oben auf der Seite auf die Registerkarte **[!UICONTROL Arbeitspools]**.
 
    Auf der Registerkarte werden die einzelnen Pools aufgelistet und angezeigt, wie viele Szenarien ihnen zugewiesen sind.
 

@@ -11,22 +11,22 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1322'
+source-wordcount: '1355'
 ht-degree: 9%
 ---
 # Instant Trigger (Webhooks)
 
-Viele Services stellen Webhooks bereit, mit denen sofortige Benachrichtigungen bereitgestellt werden können, sobald eine bestimmte Änderung (ein bestimmtes Ereignis) im Service eintritt. Für die Verarbeitung dieser Ereignisse wird die Verwendung von Sofort-Triggern empfohlen. Instant Trigger zeigen das `Instant`-Tag in der Modulliste für einen bestimmten Connector an.
+Viele Services stellen Webhooks bereit, mit denen sofortige Benachrichtigungen bereitgestellt werden können, sobald eine bestimmte Änderung (ein bestimmtes Ereignis) im Service eintritt. Für die Verarbeitung dieser Ereignisse wird die Verwendung von Sofort-Triggern empfohlen. Instant Trigger zeigen das Tag `Instant` in der Modulliste für einen bestimmten Connector an.
 
-![Instant](assets/instant.png)
+![Sofort](assets/instant.png)
 
 >[!TIP]
 >
->Sie können die Modulliste in einem Connector überprüfen, um festzustellen, ob er über einen sofortigen Trigger verfügt, oder Sie können die Dokumentation des Connectors unter „Fusion[Anwendungen und deren Modulverweise“ &#x200B;](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md).
+>Sie können die Modulliste in einem Connector überprüfen, um festzustellen, ob er einen sofortigen Trigger aufweist, oder Sie können die Dokumentation des Connectors unter [Fusion-Anwendungen und deren Modulverweise](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md) überprüfen.
 >
->Die Dokumentation zu Adobe Workfront Instant Trigger finden Sie unter [Trigger &#x200B;](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#triggers) im Artikel Workfront-Module.
+>Die Dokumentation zu Adobe Workfront Instant Trigger finden Sie unter [Trigger](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#triggers) im Artikel Workfront-Module.
 
 Wenn ein Connector keinen Webhook enthält, können Sie einen der folgenden Schritte ausführen:
 
@@ -73,29 +73,29 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 Eine Liste von Webhooks finden Sie im Bereich Webhooks .
 
-1. Um den Bereich Webhooks zu öffnen, klicken Sie im linken Navigationsbereich auf ![&#x200B; Symbol Webhooks &#x200B;](assets/webhooks-icon.png)Webhooks).
+1. Um den Bereich Webhooks zu öffnen, klicken Sie im linken Navigationsbereich auf das Symbol Webhooks ![Webhooks](assets/webhooks-icon.png).
 
    Hier sehen Sie eine Liste mit Webhooks.
 
    ![Webhook-Liste](assets/list-of-webhooks.png)
 
 1. Um nach einem bestimmten Webhook zu suchen, geben Sie Ihren Suchbegriff in das Suchfeld ein.
-1. Um einen Webhook zu kopieren, klicken Sie auf das Symbol &quot;![&#x200B; kopieren](assets/copy-webhook-icon.png) in der Nähe der URL in der Zeile für diesen Webhook.
+1. Um einen Webhook zu kopieren, klicken Sie auf das Symbol „Kopieren“ ![Symbol für Webhook kopieren](assets/copy-webhook-icon.png) neben der URL in der Zeile für diesen Webhook.
 1. Um die Priorität für einen Webhook festzulegen, klicken Sie auf das Dropdown-Menü in der Spalte Priorität und wählen Sie die neue Priorität aus.
 
    Webhooks mit höherer Priorität werden zuerst behandelt, was von Vorteil sein kann, wenn ein Worker-Pool viele Automatisierungen hat, die um Ressourcen konkurrieren.
 
    >[!NOTE]
    >
-   >Nur Benutzer mit der Rolle [!UICONTROL Team-]) oder mit der Rolle [!UICONTROL Administrator] oder [!UICONTROL Eigentümer] können die Priorität eines Webhooks ändern. Für andere Benutzer ist das Dropdown-Menü Priorität deaktiviert.
+   >Nur Benutzer mit der Rolle [!UICONTROL Team-Admin] oder mit der Rolle [!UICONTROL Organisations-Admin] oder [!UICONTROL Verantwortlicher] können die Priorität eines Webhooks ändern. Für andere Benutzer ist das Dropdown-Menü Priorität deaktiviert.
 1. Um einen Webhook zu deaktivieren oder zu aktivieren, deaktivieren oder aktivieren Sie den Umschalter in der Spalte Status in der Zeile für diesen Webhook.
 1. Um festzustellen, ob eine Webhooks-Warteschlange voll ist, überprüfen Sie die Spalte Vollständige Warteschlange . Die Zahl in dieser Spalte ist die Anzahl der Elemente, die sich derzeit in der Warteschlange befinden.
-1. Um die von einem Webhook verarbeiteten Vorgänge anzuzeigen, klicken Sie **Vorgänge** in der Spalte „Vollständige Warteschlange“ für diesen Webhook.
+1. Um die von einem Webhook verarbeiteten Vorgänge anzuzeigen, klicken Sie auf **Vorgänge** in der Spalte „Vollständige Warteschlange“ für diesen Webhook.
 1. Um festzustellen, ob ein Webhook abgelaufen ist, überprüfen Sie die Spalte Abgelaufen . Abgelaufene Webhooks sind an kein Szenario angehängt oder haben seit 120 Stunden keine Ereignisse erhalten.
 1. Um das Szenario anzuzeigen, in dem ein Webhook verwendet wird, klicken Sie auf die Schaltfläche **Szenario** in der Spalte „Szenario“ für diesen Webhook.
 1. Um die für diesen Webhook verwendete Verbindung anzuzeigen, klicken Sie auf die Schaltfläche **Verbindung** in der Spalte „Verbindung“ für diesen Webhook.
-1. Um Spalten auszublenden oder zuvor ausgeblendete Spalten anzuzeigen, klicken Sie auf das Symbol **Spalten** (![) &#x200B;](assets/glist-column.png) und aktivieren oder deaktivieren Sie die Spaltennamen.
-1. Um Ereignisabonnements anzuzeigen, die mit einem Workfront-Webhook verknüpft sind, aktivieren Sie das Kontrollkästchen neben dem Webhook und wählen **Details anzeigen** unten auf der Seite aus.
+1. Um Spalten auszublenden oder zuvor ausgeblendete Spalten anzuzeigen, klicken Sie auf das Symbol **Spalten** ![Spalten](assets/glist-column.png) und aktivieren oder deaktivieren Sie die Spaltennamen.
+1. Um Ereignisabonnements anzuzeigen, die mit einem Workfront-Webhook verknüpft sind, aktivieren Sie das Kontrollkästchen neben dem Webhook und wählen Sie unten **Details anzeigen**.
 
    >[!NOTE]
    >
@@ -108,16 +108,16 @@ Wenn Sie einen Instant Trigger konfigurieren, werden Sie aufgefordert, bei desse
 
 ![Zeitplaneinstellung](assets/schedule-setting.png)
 
-Wählen Sie `Immediately` aus, um das Szenario sofort auszuführen, wenn Workfront Fusion neue Ereignisse vom Service erhält. Diese Ereignisse werden sofort an eine Warteschlange gesendet und dann im Szenario einzeln in der gleichen Reihenfolge verarbeitet, in der die Daten empfangen werden.
+Select `Immediately`, um das Szenario sofort auszuführen, wenn Workfront Fusion neue Ereignisse vom Dienst erhält. Diese Ereignisse werden sofort an eine Warteschlange gesendet und dann im Szenario einzeln in der gleichen Reihenfolge verarbeitet, in der die Daten empfangen werden.
 
 Wenn das Szenario ausgeführt wird, wird die Gesamtzahl der ausstehenden Ereignisse in der Warteschlange gezählt, und das Szenario führt so viele Zyklen aus wie ausstehende Ereignisse, wobei ein Ereignis pro Zyklus verarbeitet wird.
 
-Weitere Informationen zu Zyklen finden Sie unter [Szenarioausführung, Zyklen und Phasen](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Weitere Informationen zu Zyklen finden Sie unter [Ausführung, Zyklen und Phasen eines Szenarios](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
 
 >[!NOTE]
 >
 >* Ein Zyklus ist nicht dasselbe wie eine Szenarioausführung. Innerhalb einer Szenario-Ausführung können mehrere Zyklen vorhanden sein.
->* Wenn Sie ein Szenario mit einem sofortigen Trigger ausführen, der `Immediately` ausgeführt werden soll, gelten die folgenden Ausnahmen:
+>* Wenn Sie ein Szenario mit einem sofortigen Trigger ausführen, für den die Ausführung von `Immediately` geplant ist, gelten die folgenden Ausnahmen:
 >
 >     * Das Intervall zwischen zwei Ausführungen unterliegt nicht dem Mindestintervall gemäß Preisplan.
 >
@@ -127,10 +127,10 @@ Weitere Informationen zu Zyklen finden Sie unter [Szenarioausführung, Zyklen un
 >
 
 
-Wenn Sie eine andere Zeitplaneinstellung als &quot;[!UICONTROL &quot; verwenden] wird das Szenario in den von Ihnen angegebenen Intervallen ausgeführt. Da während des Intervalls mehrere Webhooks in der Warteschlange gesammelt werden können, empfehlen wir, die Option [!UICONTROL Maximale Anzahl von Zyklen] auf einen höheren Wert als den Standardwert 1 festzulegen, um in einem Szenario mehr Webhooks zu verarbeiten:
+Wenn Sie eine andere Zeitplaneinstellung als [!UICONTROL Sofort] verwenden, wird das Szenario in den von Ihnen angegebenen Intervallen ausgeführt. Da während des Intervalls mehrere Webhooks in der Warteschlange gesammelt werden können, empfehlen wir, die Option [!UICONTROL Maximale Anzahl von Zyklen] auf einen höheren Wert als den Standardwert 1 festzulegen, um in einem Szenario mehr Webhooks zu verarbeiten:
 
-1. Klicken Sie auf [!UICONTROL Szenario]-Symbol ![Szenario-Einstellungen](assets/scenario-settings-icon.png) am unteren Rand Ihres Szenarios.
-1. Geben Sie im **[!UICONTROL Szenario]** Einstellungen) eine Zahl in das Feld **[!UICONTROL Maximale Anzahl von Zyklen]** ein, um die Anzahl der Ereignisse aus der Warteschlange anzugeben, die bei jeder Ausführung des Szenarios ausgeführt werden sollen.
+1. Klicken Sie unten im Szenario auf das Symbol [!UICONTROL Szenario-Einstellungen]![Szenario-Einstellungen-Symbol](assets/scenario-settings-icon.png).
+1. Geben Sie im angezeigten Bedienfeld **[!UICONTROL Szenario-Einstellungen]** eine Zahl in das Feld **[!UICONTROL Maximale Anzahl von Zyklen]** ein, um die Anzahl der Ereignisse aus der Warteschlange anzugeben, die bei jeder Ausführung des Szenarios ausgeführt werden sollen.
 
 Die in der Warteschlange verbleibenden Ereignisse werden bei der nächsten Ausführung des Szenarios bis zu der im Feld Maximale Anzahl von Zyklen festgelegten Anzahl verarbeitet.
 
@@ -140,7 +140,7 @@ Um eine gute Leistung zu gewährleisten, verfügt Workfront Fusion über die fol
 
 ### Ratenbeschränkungen
 
-Die aktuelle Ratenbeschränkung beträgt 5 Webhooks pro Sekunde. Wenn das Limit überschritten wird, wird ein `429` Status-Code zurückgegeben.
+Die aktuelle Ratenbeschränkung beträgt 5 Webhooks pro Sekunde. Wenn das Limit überschritten wird, wird ein Status-Code `429` zurückgegeben.
 
 ### Ablauf inaktiver Webhooks
 
@@ -148,13 +148,13 @@ Ein Webhook, der seit mehr als 120 Stunden keinem Szenario zugewiesen wurde, wir
 
 ### Webhook-Payloads
 
-Workfront Fusion speichert Webhook-Payloads 30 Tage lang. Wenn Sie mehr als 30 Tage nach der Erstellung auf eine Webhook-Payload zugreifen, wird der Fehler [!UICONTROL `Failed to read file from storage.`]
+Workfront Fusion speichert Webhook-Payloads 30 Tage lang. Der Zugriff auf eine Webhook-Payload mehr als 30 Tage nach der Erstellung führt zum Fehler [!UICONTROL `Failed to read file from storage.`]
 
 ### Umgang mit Fehlern
 
 Wenn in Ihrem Szenario ein Fehler mit einem sofortigen Trigger auftritt, wird das Szenario:
 
-* Beendet sofort, wenn das Szenario auf „Sofort[!UICONTROL &#x200B; eingestellt &#x200B;].
+* Beendet sofort, wenn das Szenario auf [!UICONTROL Sofort] eingestellt ist.
 * Beendet nach drei erfolglosen Versuchen (drei Fehlern), wenn das Szenario wie geplant ausgeführt wird.
 
 Wenn während der Ausführung des Szenarios ein Fehler auftritt, wird das Ereignis während der Rollback-Phase des sofortigen Triggers wieder in die Warteschlange gestellt. In einem solchen Fall können Sie das Szenario korrigieren und erneut ausführen.
@@ -163,7 +163,7 @@ Weitere Informationen finden Sie unter [Rollback](/help/workfront-fusion/referen
 
 Wenn in Ihrem Szenario ein Webhook-Antwortmodul vorhanden ist, wird der Fehler an die Webhook-Antwort gesendet. Das Webhook-Antwortmodul wird immer zuletzt ausgeführt (wenn die Option [!UICONTROL Automatisches Commit] in den Szenario-Einstellungen nicht aktiviert ist).
 
-Weitere Informationen finden Sie unter [Reagieren auf Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md#responding-to-webhooks) im Artikel Webhooks.
+Weitere Informationen finden Sie unter [Antworten auf Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md#responding-to-webhooks) im Artikel Webhooks.
 
 ### Webhook-Deaktiviert
 
@@ -178,6 +178,8 @@ Deaktivierte Webhooks werden automatisch gelöscht und registriert, wenn sie mit
 
 Sie können Ihre eigenen Webhooks erstellen. Weitere Informationen finden Sie unter [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md).
 
+Informationen zum Aufrufen eines benutzerdefinierten Webhooks in einem untergeordneten Szenario und dazu, ob das übergeordnete Szenario auf eine Antwort wartet, finden Sie unter [Aufrufen eines untergeordneten Szenarios mit HTTP](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#call-a-child-scenario-with-http) im Artikel Beschleunigen von Szenarien.
+
 ## Ressourcen
 
-Weitere Informationen zu Zyklen finden Sie unter [Szenarioausführung, Zyklen und Phasen](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Weitere Informationen zu Zyklen finden Sie unter [Ausführung, Zyklen und Phasen eines Szenarios](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).

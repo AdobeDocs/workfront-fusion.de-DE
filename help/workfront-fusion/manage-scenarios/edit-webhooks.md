@@ -10,14 +10,14 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '302'
-ht-degree: 4%
+source-wordcount: '379'
+ht-degree: 3%
 ---
 # Webhooks bearbeiten
 
-Sie können vorhandene Webhooks bearbeiten. In Szenarien, in denen diese Webhooks verwendet werden, wird künftig die neue Konfiguration verwendet, sodass kein neuer Webhook mehr erstellt werden muss und er nicht mehr allen betroffenen Szenarien manuell zugewiesen werden muss.
+Sie können vorhandene Webhooks bearbeiten. Szenarien, die diese Webhooks verwenden, werden künftig die neue Konfiguration verwenden, sodass kein neuer Webhook mehr erstellt werden muss und dieser nicht manuell allen betroffenen Szenarien zugewiesen werden muss.
 
 Webhooks können nur für die folgenden Connectoren bearbeitet werden:
 
@@ -51,8 +51,16 @@ Sie können Webhooks über ein Szenario oder die Webhooks-Liste bearbeiten.
 
 ### Bearbeiten eines Webhooks über die Liste Webhooks
 
-1. Wählen Sie in der linken Navigation **Webhooks** ![Webhooks-Symbol](assets/webhooks-icon.png).
+1. Wählen Sie in der linken Navigation **Webhooks** ![Webhooks-Symbol](assets/webhooks-icon.png) aus.
 1. Aktivieren Sie das Kontrollkästchen neben dem Webhook, den Sie bearbeiten möchten.
 1. Klicken Sie im blauen Banner unten auf dem Bildschirm auf **Bearbeiten**.
 1. Nehmen Sie die gewünschten Änderungen am Webhook vor.
-1. Klicken Sie auf **Speichern**, um den Webhook zu speichern und zur Liste Webhooks zurückzukehren.
+1. Klicken Sie auf **Speichern**, um den Webhook zu speichern und zur Webhooks-Liste zurückzukehren.
+
+## Webhook-Priorität festlegen
+
+Alle Szenarien in einem Worker-Pool nutzen eine Warteschlange gemeinsam. Wenn viele Szenarien um Worker konkurrieren, werden Nachrichten von einem Webhook mit höherer Priorität zuerst verarbeitet. Ein bereits laufender Durchlauf wird nicht unterbrochen.
+
+Die Priorität eines Webhooks wurde in der Spalte **Priorität** auf der Seite **Webhooks** festgelegt. Teamadministratoren, Organisationsadministratoren und Organisationsverantwortliche können die Priorität eines Webhooks ändern.
+
+Weitere Informationen finden Sie unter [Webhook-Priorität](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#webhook-priority) im Artikel Beschleunigen von Szenarien.
