@@ -38,10 +38,10 @@ Anweisungen zur Verwendung von Storage finden Sie unter:
 
 Um den Workfront Fusion-Speicherbereich verwenden zu können, muss Folgendes zutreffen:
 
-* Das Unternehmen hat sich in das **Adobe Identity Management System (IMS) integriert**
+* Das Unternehmen hat sich in das **Adobe Identity Management System (IMS)** integriert
 * Das Unternehmen verfügt über **Adobe-Speicher**
 * Der Benutzer ist bei der **richtigen Adobe IMS-Organisation** angemeldet (die der ausgewählten Fusion-Organisation entspricht)
-* Das Benutzerkonto hat (Zugriff **den Adobe-Speicher**
+* Das Konto des Benutzers hat **Zugriff auf den Adobe-Speicher**
 
 ## Glossar
 
