@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
+source-git-commit: 063bff9a3ad5c48880372903d6cb6ec52d20b8e6
 workflow-type: tm+mt
-source-wordcount: '1505'
+source-wordcount: '1724'
 ht-degree: 2%
 ---
 # Anzeigen des Insights-Dashboards für eine Organisation
@@ -63,10 +63,15 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 -->
 
-Im Dashboard „Fusion Insights“ werden die folgenden Metriken angezeigt.
+Im Dashboard „Fusion Insights“ können Sie Metriken in den folgenden Bereichen anzeigen.
+
+### Protokolle zu fehlgeschlagenen Ausführungen
 
 * **Protokolle zu fehlgeschlagenen Ausführungen**
 In dieser Tabelle werden alle fehlgeschlagenen oder warnenden Szenarien in Ihrer Organisation aufgelistet, sodass Sie Problemausführungen finden und beheben können, ohne das Dashboard verlassen zu müssen.
+
+### Vorgänge
+
 * **Organisationsvorgänge**
 In diesem Diagramm können Sie die Anzahl der in Ihrer Organisation verwendeten Vorgänge anzeigen. Sie können bestimmte Teams oder Szenarien auswählen und Vorgänge in der letzten Woche, im letzten Monat oder im letzten Jahr anzeigen.
 * **Vorgänge nach Connector**
@@ -74,13 +79,32 @@ Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Untern
 
   Um Details zu einem Connector anzuzeigen, bewegen Sie den Mauszeiger über den entsprechenden Abschnitt des Diagramms. In einem Fenster werden der Name des Connectors, die Anzahl der Vorgänge und sein Anteil an den gesamten Vorgängen angezeigt.
 * **Vorgänge nach Team**
-Diese Rangliste zeigt die Teams, die in der letzten Woche, im letzten Monat oder im letzten Jahr die meisten Vorgänge ausgeführt haben, zusammen mit dem Anteil der einzelnen Teams an der Gesamtzahl. Um die anderen Widgets nach einem Team zu filtern, klicken Sie auf das Team.
+Diese Rangliste zeigt die Teams, die in der letzten Woche, im letzten Monat oder im letzten Jahr die meisten Vorgänge ausgeführt haben, zusammen mit dem Anteil der einzelnen Teams an der Gesamtzahl. Um die anderen Widgets nach einem Team zu filtern, einschließlich der **Webhook-Warteschlangen**, klicken Sie auf das Team.
 * **Top-Szenarien nach Vorgängen**
 In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge verwenden. Sie können bestimmte Teams auswählen oder Daten des letzten Tages, der letzten Woche oder des letzten Monats anzeigen.
 
 >[!NOTE]
 >
 >Der oben in den Abschnitten Vorgänge ausgewählte Zeitrahmen gilt für alle Metriken in diesem Abschnitt.
+
+### Ressourcen
+
+>[!NOTE]
+>
+>Das Widget zeigt die Webhooks für jeweils ein Team an. Um das Team auszuwählen, verwenden Sie die Team-Auswahl in der Kopfzeile Ressourcen . Wenn Sie im Widget **Vorgänge nach Team** auf ein Team klicken, wird dieses Team auch in diesem Widget ausgewählt.
+
+* **Webhook-Warteschlangen**
+Dieses Widget zeigt an, welche Ihrer Webhooks Ereignisse aufweisen, die darauf warten, verarbeitet zu werden, sodass Sie einen Rückstand erkennen können, bevor Ereignisse verzögert werden oder verloren gehen.
+
+  * Das Widget listet nur Webhooks auf, die über eine Warteschlange verfügen, die größte zuerst. Jede Zeile zeigt den Szenarionamen mit dem Webhook-Namen darunter an. Um das Szenario oder den Webhook zu öffnen, klicken Sie auf den Namen.
+  * Jede Leiste zeigt den Anteil der Warteschlange am Limit Ihrer Organisation an, benannt mit `queued / limit – percent`. Die Farbe der Leiste zeigt an, wie voll die Warteschlange ist:
+
+    * Blau: Die Warteschlange befindet sich auf einem normalen Niveau.
+    * Orange mit einem Abzeichen **[!UICONTROL Hoch]**: Die Warteschlange hat mindestens 50 % des Limits.
+    * Rot, mit einem Abzeichen **[!UICONTROL Nah am Limit]**: Die Warteschlange liegt bei 80 % oder mehr des Limits.
+
+  * Ein **[!UICONTROL Deaktiviert]**-Badge bedeutet, dass Ereignisse warten, aber nichts sie verarbeitet.
+  * Die Liste lädt beim Scrollen weitere Webhooks. Wenn keine Ereignisse in der Warteschlange sind, zeigt das Widget „Keine Ereignisse in der Warteschlange“ an. Wenn das Widget nicht geladen werden kann, wird „Webhook-Warteschlangen konnten nicht geladen werden“ angezeigt.
 
 <!--
 
@@ -165,7 +189,7 @@ Wenn Sie alle Widgets entfernen, zeigt die Seite die Meldung „Keine Widgets au
 
 ## Aktualisieren des Insights-Dashboards
 
-Um die Daten jedes Widgets neu zu laden, klicken Sie auf **[!UICONTROL Aktualisieren]** neben **[!UICONTROL Anpassen]**.
+Um die Daten jedes Widgets neu zu laden, klicken Sie auf das Symbol **[!UICONTROL Aktualisieren]** ![Aktualisierungssymbol](assets/refresh-icon.png) neben **[!UICONTROL Anpassen]**.
 
 * Jedes Widget behält seine Filter bei.
 * Die Schaltfläche **[!UICONTROL Aktualisieren]** zeigt den Status „Ausstehend“ an, bis alle Widgets vollständig geladen sind.
