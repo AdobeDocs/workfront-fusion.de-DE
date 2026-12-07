@@ -14,9 +14,9 @@ feature_v2:
 topic_v2:
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '616'
+source-wordcount: '636'
 ht-degree: 15%
 ---
 # [!UICONTROL Iterator]-Modul
@@ -58,6 +58,8 @@ Das allgemeine Iteratormodul hat ein einzelnes Feld, das [!UICONTROL Array]-Feld
 
 ![Iterator einrichten](assets/set-up-iterator.jpg)
 
+Informationen dazu, wie Iteratoren und Aggregatoren die Szenario-Geschwindigkeit beeinflussen, finden Sie unter [Iterator und Aggregator](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) im Artikel Beschleunigen von Szenarien.
+
 Andere Connectoren können für diesen Iterator spezifische Iteratormodule enthalten. Diese enthalten ein Source-Modulfeld , mit dem Sie das Modul auswählen können, das das Array ausgibt, das Sie iterieren möchten.
 
 ![Spezialisierte Iteratoren](assets/specialized-iterators.jpg)
@@ -68,11 +70,11 @@ Weitere Informationen finden Sie unter [Modul konfigurieren](/help/workfront-fus
 
 **Beispiele:**
 
-* Das folgende Szenario zeigt, wie Sie E-Mails mit Anhängen abrufen und die Anhänge als einzelne Dateien in einem ausgewählten [!DNL Dropbox] speichern können.
+* Das folgende Szenario zeigt, wie Sie E-Mails mit Anhängen abrufen und die Anhänge als einzelne Dateien in einem ausgewählten [!DNL Dropbox]-Ordner speichern.
 
-  E-Mails können ein Array von Anhängen enthalten. Das [!UICONTROL Iterator]-Modul nach dem ersten Modul ermöglicht dem Szenario die separate Verarbeitung jeder Anlage. Das [!UICONTROL Iterator]-Modul teilt das Array von Anlagen in einzelne Pakete auf. Jedes Bundle mit einer Anlage wird dann einzeln in einem ausgewählten [!DNL Dropbox]-Ordner gespeichert. Das [!UICONTROL Array] im Iteratormodul sollte das `Attachments`-Array enthalten.
+  E-Mails können ein Array von Anhängen enthalten. Das [!UICONTROL Iterator]-Modul nach dem ersten Modul ermöglicht dem Szenario die separate Verarbeitung jeder Anlage. Das Modul [!UICONTROL Iterator] teilt das Array von Anlagen in einzelne Pakete auf. Jedes Bundle mit einer Anlage wird dann einzeln in einem ausgewählten [!DNL Dropbox]-Ordner gespeichert. Das Feld [!UICONTROL Array] im Iteratormodul sollte das Array `Attachments` enthalten.
 
-  ![Attachments-Array](assets/attachments-array.jpg)
+  ![Anlagen-Array](assets/attachments-array.jpg)
 
 >[!ENDSHADEBOX]
 
@@ -85,19 +87,19 @@ Wenn ein [!UICONTROL Iterator]-Modul keine Informationen über die Struktur der 
 
 ![Zuordnungsbereich wird nicht angezeigt](assets/mapping-panel-doesnt-display.png)
 
-Dies liegt daran, dass jedes Modul für die Bereitstellung von Informationen über von ihm ausgegebene Elemente verantwortlich ist, sodass diese Elemente im Zuordnungsbereich in den nachfolgenden Modulen ordnungsgemäß angezeigt werden können. In einigen Fällen können jedoch mehrere Module diese Informationen nicht bereitstellen. Beispielsweise würden [!UICONTROL JSON] > [!UICONTROL JSON parsen] oder [!UICONTROL Webhooks] > [!UICONTROL Custom Webhook]-Module mit fehlender Datenstruktur die Informationen nicht bereitstellen.
+Dies liegt daran, dass jedes Modul für die Bereitstellung von Informationen über von ihm ausgegebene Elemente verantwortlich ist, sodass diese Elemente im Zuordnungsbereich in den nachfolgenden Modulen ordnungsgemäß angezeigt werden können. In einigen Fällen können jedoch mehrere Module diese Informationen nicht bereitstellen. Beispielsweise liefern [!UICONTROL JSON] > [!UICONTROL JSON-Analyse]- oder [!UICONTROL Webhooks] > [!UICONTROL benutzerdefinierte Webhook]-Module mit fehlender Datenstruktur keine Informationen.
 
 #### Lösung
 
 Die Lösung besteht darin, das Szenario manuell auszuführen. Dadurch wird das Modul gezwungen, eine Ausgabe zu erstellen. Fusion kann das Format dieser Ausgabe dann auf spätere Module im Szenario anwenden.
 
-Beispielsweise enthält ein Szenario ein [!UICONTROL JSON] > [!UICONTROL JSON parsen]-Modul ohne Datenstruktur.
+Beispielsweise enthält ein Szenario ein [!UICONTROL JSON] > [!UICONTROL JSON]-Modul ohne Datenstruktur analysieren.
 
 ![JSON analysieren](assets/json-parse-json.png)
 
-Ein [!UICONTROL Iterator]-Modul, das mit diesem JSON-Modul verbunden ist, kann die Ausgabe des Moduls nicht dem Array-Feld im Setup-Bedienfeld des [!UICONTROL Iterator]-Moduls zuordnen.
+Ein [!UICONTROL Iterator]-Modul, das mit diesem JSON-Modul verbunden ist, kann die Ausgabe des Moduls nicht dem Array-Feld im Setup-Bereich des [!UICONTROL Iterator]-Moduls zuordnen.
 
-![Iterator-Modul verbinden](assets/connect-iterator-module.png)
+![Iteratormodul verbinden](assets/connect-iterator-module.png)
 
 So beheben Sie das Problem:
 
@@ -107,14 +109,14 @@ Starten Sie das Szenario manuell im Szenario-Editor.
 >
 >Um zu verhindern, dass das gesamte Szenario ausgeführt wird, haben Sie folgende Möglichkeiten:
 >
->* Heben Sie die Verknüpfung der Module nach dem [!UICONTROL JSON] > [!UICONTROL Parsen von JSON]-Modul auf, um zu verhindern, dass der Fluss weiter fortfährt.
+>* Aufheben der Verknüpfung der Module nach dem [!UICONTROL JSON]- > [!UICONTROL JSON-Analyse]-Modul, um zu verhindern, dass der Fluss weiter fortgesetzt wird.
 >   ODER
->* Klicken Sie mit der rechten Maustaste auf das Modul [!UICONTROL JSON] > [!UICONTROL JSON parsen] und wählen Sie **[!UICONTROL Nur dieses Modul ausführen]** aus dem Kontextmenü, um nur das Modul [!UICONTROL JSON] > [!UICONTROL JSON parsen] auszuführen.
+>* Klicken Sie mit der rechten Maustaste auf das Modul [!UICONTROL JSON] > [!UICONTROL JSON analysieren] und wählen Sie **[!UICONTROL Nur dieses Modul ausführen]** aus dem Kontextmenü, um nur das Modul [!UICONTROL JSON] > [!UICONTROL JSON analysieren] auszuführen.
 
-Nachdem [!UICONTROL JSON] > [!UICONTROL Parse JSON] ausgeführt wurde, kann es dann Informationen über seine Ausgaben an alle nachfolgenden Module weitergeben, einschließlich des Iterator-Moduls. Das Zuordnungsbedienfeld bei der Einrichtung des Iterators zeigt dann die folgenden Elemente an:
+Nachdem [!UICONTROL JSON] > [!UICONTROL JSON analysieren] ausgeführt wurde, kann es dann Informationen über seine Ausgaben an alle nachfolgenden Module weitergeben, einschließlich des Iterator-Moduls. Das Zuordnungsbedienfeld bei der Einrichtung des Iterators zeigt dann die folgenden Elemente an:
 
 ![Das Zuordnungsbedienfeld zeigt Elemente an](assets/mapping-panel-displays-items.png)
 
-Darüber hinaus zeigt das Zuordnungsbedienfeld in den Modulen, die nach dem Modul [!UICONTROL Iterator] verbunden sind, die im Array enthaltenen Elemente an:
+Darüber hinaus zeigt das Zuordnungsbedienfeld in den Modulen, die nach dem [!UICONTROL Iterator]-Modul verbunden sind, die im Array enthaltenen Elemente an:
 
-![Im Array enthaltene Elemente](assets/items-contained-in-array.png)
+![In Array enthaltene Elemente](assets/items-contained-in-array.png)

@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Customer experience
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1366'
-ht-degree: 8%
+source-wordcount: '1394'
+ht-degree: 7%
 ---
 # Erstellen und Verwalten von Datenspeichern
 
@@ -35,11 +35,13 @@ Mit den Datenspeichermodulen können Sie die folgenden Aktionen für Datensätze
 * Suchen
 * Count
 
-Informationen zur Verwendung von Datenspeichermodulen finden Sie unter [[!UICONTROL Datenspeicher]-Module](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/data-store-modules.md).
+Informationen zur Verwendung von Datenspeichermodulen finden Sie unter [[!UICONTROL Datenspeichermodule]](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/data-store-modules.md).
 
 Eine Videoeinführung zu Datenspeichern in Workfront Fusion finden Sie unter:
 
 * [Datenspeicher](https://video.tv.adobe.com/v/3427029/){target=_blank}
+
+Ein Beispiel für die Verwendung eines Datenspeichers zur Verarbeitung von Datensätzen in fairer Reihenfolge finden Sie unter [Faire Warteschlange in einem Datenspeicher](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fair-queue-in-a-data-store) im Artikel Beschleunigen von Szenarien.
 
 ## Zugriffsanforderungen
 
@@ -72,7 +74,7 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ## Verfügbarer Datenspeicher
 
-Wenn Ihr Unternehmen das neue Workfront-Abo-Modell verwendet (die Pakete Select, Prime und Ultimate), wirkt sich der Plan Ihres Unternehmens auf die Größe und Anzahl der in Ihrer Fusion-Instanz verfügbaren Datenspeicher aus.
+Wenn Ihr Unternehmen das neue Workfront-Planmodell verwendet (Select-, Prime- und Ultimate-Pakete), wirkt sich der Plan Ihres Unternehmens auf die Größe und Anzahl der in Ihrer Fusion-Instanz verfügbaren Datenspeicher aus.
 
 ### Ultimate-Plan
 
@@ -81,7 +83,7 @@ Fusion-Instanzen im Ultimate-Paket erhalten:
 * 100 MB Speicherplatz
 * 50 Datenspeicher
 
-### Prime-Pläne auswählen
+### Pläne für Select und Prime
 
 Fusion-Instanzen der Select- oder Prime-Pakete erhalten:—>
 
@@ -104,13 +106,13 @@ Bevor Sie einen Datenspeicher in einem Modul verwenden können, müssen Sie den 
 
 >[!NOTE]
 >
->Ihre Organisation verfügt über eine begrenzte Anzahl verfügbarer Datenspeicher. Wenn Sie versuchen, mehr Datenspeicher zu erstellen, als Ihnen zur Verfügung stehen, gibt Workfront den Fehler [!UICONTROL Maximale Anzahl von Speichern erreicht] zurück.
+>Ihre Organisation verfügt über eine begrenzte Anzahl verfügbarer Datenspeicher. Wenn Sie versuchen, mehr Datenspeicher zu erstellen, als Ihnen zur Verfügung stehen, gibt Workfront den Fehler [!UICONTROL Maximal erreichte Speicher] zurück.
 >
->Weitere Informationen finden Sie unter [Fehler: Maximal erreichte Stores](#maximum-stores-reached-error) in diesem Artikel.
+>Weitere Informationen finden Sie unter Fehler [Maximale Speicherkapazität erreicht](#maximum-stores-reached-error) in diesem Artikel.
 
 1. Melden Sie sich bei Ihrem Workfront Fusion-Konto an.
-1. Klicken Sie **[!UICONTROL linken Navigationsbereich auf]** Datenspeicher“.
-1. Klicken **[!UICONTROL oben rechts]** Bildschirm auf „Datenspeicher hinzufügen“.
+1. Klicken Sie im linken Navigationsbereich auf **[!UICONTROL Datenspeicher]**.
+1. Klicken Sie oben rechts im Bildschirm auf **[!UICONTROL Datenspeicher hinzufügen]**.
 1. Geben Sie die Einstellungen für den neuen Datenspeicher ein.
 
    Ein fett gedruckter Titel auf einem Feld in einem Workfront Fusion -Modul zeigt eine erforderliche Einstellung an.
@@ -124,11 +126,11 @@ Bevor Sie einen Datenspeicher in einem Modul verwenden können, müssen Sie den 
       <td> <p>Geben Sie einen Namen für den Datenspeicher ein. </p> </td> 
      </tr> 
      <tr> 
-      <td> <p>[!UICONTROL -Datenstruktur]</p> </td> 
+      <td> <p>[!UICONTROL-Datenstruktur]</p> </td> 
       <td> <p>Eine Datenstruktur ist eine Liste der Spalten für eine Tabelle. Diese Liste gibt den Spaltennamen und den Datentyp an.</p> <p>Führen Sie einen der folgenden Schritte aus:</p> 
        <ul> 
-        <li><b>Eine bereits erstellte Datenstruktur auswählen</b></li> 
-        <li><b>Neue Datenstruktur hinzufügen</b> <p>Klicken Sie auf <strong>[!UICONTROL Hinzufügen]</strong>, um eine neue Datenstruktur zu erstellen.</p> <p>Weitere Informationen finden Sie <a href="#set-up-the-data-structure" class="MCXref xref"> Abschnitt „Einrichten der </a>" in diesem Artikel.</p> </li> 
+        <li><b>Select : Eine bereits erstellte Datenstruktur</b></li> 
+        <li><b>Neue Datenstruktur hinzufügen</b> <p>Klicken Sie auf <strong>[!UICONTROL Hinzufügen]</strong>, um eine neue Datenstruktur zu erstellen.</p> <p>Weitere Informationen finden Sie im Abschnitt <a href="#set-up-the-data-structure" class="MCXref xref">Einrichten der Datenstruktur</a> in diesem Artikel.</p> </li> 
         <li style="font-weight: bold;"> <p>Lassen Sie das Feld leer</p> <p style="font-weight: normal;">Wenn Sie keine Datenstruktur auswählen oder hinzufügen, enthält die Datenbank nur den Primärschlüssel. Ein solcher Datenbanktyp ist nützlich, wenn Sie nur Schlüssel speichern möchten und nur daran interessiert sind zu erfahren, ob ein bestimmter Schlüssel in der Datenbank vorhanden ist oder nicht.</p> </li> 
        </ul> </td> 
      </tr> 
@@ -141,8 +143,8 @@ Bevor Sie einen Datenspeicher in einem Modul verwenden können, müssen Sie den 
 
 ### Einrichten der Datenstruktur
 
-1. Klicken Sie beim Erstellen oder Bearbeiten eines Datenspeichers **[!UICONTROL Hinzufügen]** neben dem Feld Datenstruktur .
-1. Konfigurieren **[!UICONTROL im angezeigten Feld]** Datenstruktur hinzufügen“ die folgenden Felder:
+1. Klicken Sie beim Erstellen oder Bearbeiten eines Datenspeichers neben dem Feld „Datenstruktur“ auf **[!UICONTROL Hinzufügen]**.
+1. Konfigurieren Sie im Feld **[!UICONTROL Datenstruktur hinzufügen]**, das angezeigt wird, die folgenden Felder:
 
    <table style="table-layout:auto">
     <col> 
@@ -156,7 +158,7 @@ Bevor Sie einen Datenspeicher in einem Modul verwenden können, müssen Sie den 
       <td> <p>[!UICONTROL Spezifikation]</p> </td> 
       <td> <p>Führen Sie einen der folgenden Schritte aus, um die Spalten Ihres Datenspeichers einzurichten.</p> 
        <ul> 
-        <li> <p>Klicken Sie auf <strong>[!UICONTROL Element hinzufügen]</strong>, um die Eigenschaften einer Spalte manuell anzugeben.</p> <p>Geben Sie die <strong>[!UICONTROL Name]</strong> und <strong>[!UICONTROL Type]</strong> für die Datenspeicherspalte ein und definieren Sie die entsprechenden Eigenschaften.</p> </li> 
+        <li> <p>Klicken Sie auf <strong>[!UICONTROL Element hinzufügen]</strong>, um die Eigenschaften einer Spalte manuell anzugeben.</p> <p>Geben Sie <strong>[!UICONTROL Name]</strong> und <strong>[!UICONTROL Type]</strong> für die Datenspeicherspalte ein und definieren Sie die entsprechenden Eigenschaften.</p> </li> 
         <li> <p>Klicken Sie auf <strong>[!UICONTROL Generator]</strong>, um die Spalten aus den von Ihnen bereitgestellten Beispieldaten zu bestimmen.</p> 
          <div class="example" data-mc-autonum="<b>Example: </b>">
           <span class="autonumber"><span><b>Beispiel: </b></span></span> 
@@ -193,9 +195,9 @@ Sie können die Eigenschaften und Inhalte eines vorhandenen Datenspeichers im Be
 
 Zu den Eigenschaften eines Datenspeichers gehören die Datenstruktur, die der Datenspeicher verwendet, sowie die Größe des Datenspeichers.
 
-1. Klicken Sie **![[!UICONTROL linken &#x200B;]](assets/data-store-icon.png) auf [Datenspeicher]**, um den Bereich [!UICONTROL Datenspeicher] zu öffnen.
-1. Aktivieren Sie das Kontrollkästchen neben dem Datenspeicher, den Sie bearbeiten möchten, und klicken Sie dann **Bearbeiten** im Banner unten auf dem Bildschirm.
-1. (Optional) Wenn Sie die von diesem Datenspeicher verwendete Datenstruktur in eine andere vorhandene Datenstruktur ändern möchten, wählen Sie sie aus der **[!UICONTROL Datenstruktur]** aus.
+1. Klicken Sie im linken Navigationsbereich auf das Symbol **[!UICONTROL Datenspeicher]** ![Datenspeicher](assets/data-store-icon.png), um den Bereich [!UICONTROL Datenspeicher] zu öffnen.
+1. Aktivieren Sie das Kontrollkästchen neben dem Datenspeicher, den Sie bearbeiten möchten, und klicken Sie dann im Banner unten auf dem Bildschirm auf **Bearbeiten**.
+1. (Optional) Wenn Sie die von diesem Datenspeicher verwendete Datenstruktur in eine andere vorhandene Datenstruktur ändern möchten, wählen Sie sie aus der Dropdownliste **[!UICONTROL Datenstruktur]** aus.
 
    ODER
 
@@ -206,8 +208,8 @@ Zu den Eigenschaften eines Datenspeichers gehören die Datenstruktur, die der Da
 
 ### Bearbeiten des Inhalts eines Datenspeichers
 
-1. Klicken Sie im linken Navigationsbereich auf **[!UICONTROL Datenspeicher]**-Symbol ![Datenspeicher](assets/data-store-icon.png), um den Bereich [!UICONTROL Datenspeicher] zu öffnen.
-1. Aktivieren Sie das Kontrollkästchen neben dem Datenspeicher, den Sie bearbeiten möchten, und klicken Sie dann **Durchsuchen** im Banner unten auf dem Bildschirm.
+1. Klicken Sie im linken Navigationsbereich auf das Symbol **[!UICONTROL Datenspeicher]**-Symbol ![Datenspeicher](assets/data-store-icon.png), um den Bereich [!UICONTROL Datenspeicher] zu öffnen.
+1. Aktivieren Sie das Kontrollkästchen neben dem Datenspeicher, den Sie bearbeiten möchten, und klicken Sie dann im Banner unten auf dem Bildschirm auf **Durchsuchen**.
 1. (Optional) Fügen Sie dem Datenspeicher ein neues Element hinzu, indem Sie auf **[!UICONTROL Hinzufügen]** klicken und dann die Informationen für das neue Element eingeben.
 1. (Optional) Löschen Sie ein oder mehrere Elemente aus dem Datenspeicher, indem Sie auf das Kontrollkästchen für dieses Element und dann auf **Ausgewählte löschen** oder **Alle löschen** in der oberen rechten Ecke des Bildschirms klicken.
 1. Klicken Sie auf **[!UICONTROL Speichern]**.
@@ -226,16 +228,16 @@ Es gibt derzeit kein Tool, das die Wiederherstellung verlorener Daten automatisi
 
 1. Untersuchen Sie alle Ausführungsprotokolle von Szenarien, in denen Elemente in den Datenspeicher eingefügt wurden.
 
-   Weitere Informationen zum Überprüfen von Ausführungsprotokollen finden Sie [Anzeigen des Ausführungsverlaufs eines Szenarios](/help/workfront-fusion/manage-scenarios/view-scenario-execution-history.md).
+   Weitere Informationen zum Überprüfen von Ausführungsprotokollen finden Sie unter [Anzeigen des Ausführungsverlaufs eines Szenarios](/help/workfront-fusion/manage-scenarios/view-scenario-execution-history.md).
 
 1. Kopieren Sie die Daten.
 1. Fügen Sie die Daten erneut in Ihren Datenspeicher ein.
 
    Informationen zum Einfügen von Daten in einen Datenspeicher finden Sie unter [Bearbeiten des Inhalts eines Datenspeichers](#edit-the-contents-of-a-data-store) in diesem Artikel.
 
-### [!UICONTROL Unzureichender &#x200B;])
+### [!UICONTROL Fehler wegen zu wenig Speicherplatz]
 
-Ein [!UICONTROL Speicherplatzmangel] tritt auf, weil den zuvor erstellten Datenspeichern bereits der zugewiesene Datenspeicher zugewiesen wurde.
+Ein Fehler [!UICONTROL Nicht genügend Speicherplatz] tritt auf, weil Ihren zuvor erstellten Datenspeichern bereits Ihr zugewiesener Datenspeicher zugewiesen wurde.
 
 #### Problemumgehung
 
@@ -247,9 +249,9 @@ Ein [!UICONTROL Speicherplatzmangel] tritt auf, weil den zuvor erstellten Datens
 >
 >Es wird empfohlen, nicht den gesamten Speicherplatz einem einzigen Datenspeicher zuzuweisen, es sei denn, Sie sind sicher, dass Sie keine weiteren Datenspeicher benötigen.
 
-### [!UICONTROL Maximal erreichte Speicher] Fehler
+### Fehler [!UICONTROL Maximale Anzahl an Stores erreicht]
 
-Der Fehler [!UICONTROL Maximale Anzahl von Stores erreicht] tritt auf, weil Ihr Unternehmen alle verfügbaren Datenspeicher verwendet hat.
+Der Fehler [!UICONTROL Maximale Anzahl an Stores erreicht] tritt auf, weil Ihr Unternehmen alle verfügbaren Datenspeicher verwendet hat.
 
 #### Problemumgehung
 
