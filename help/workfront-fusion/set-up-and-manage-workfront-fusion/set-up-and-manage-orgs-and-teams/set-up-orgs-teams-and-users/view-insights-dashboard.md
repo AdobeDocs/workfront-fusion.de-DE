@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 063bff9a3ad5c48880372903d6cb6ec52d20b8e6
+source-git-commit: 1ad20e8fdb8f3c368426f57edb5bce7562e2ae8f
 workflow-type: tm+mt
-source-wordcount: '1724'
+source-wordcount: '1977'
 ht-degree: 2%
 ---
 # Anzeigen des Insights-Dashboards für eine Organisation
@@ -82,6 +82,21 @@ Dieses Ringdiagramm zeigt, welche Connectoren die meisten Vorgänge Ihres Untern
 Diese Rangliste zeigt die Teams, die in der letzten Woche, im letzten Monat oder im letzten Jahr die meisten Vorgänge ausgeführt haben, zusammen mit dem Anteil der einzelnen Teams an der Gesamtzahl. Um die anderen Widgets nach einem Team zu filtern, einschließlich der **Webhook-Warteschlangen**, klicken Sie auf das Team.
 * **Top-Szenarien nach Vorgängen**
 In diesem Diagramm können Sie sehen, welche Szenarien die meisten Vorgänge verwenden. Sie können bestimmte Teams auswählen oder Daten des letzten Tages, der letzten Woche oder des letzten Monats anzeigen.
+* **Datenspeicher**
+Dieses Widget zeigt an, wie voll die Datenspeicher Ihres Teams sind, sodass Sie einen Store erkennen können, dem der Speicherplatz ausgeht.
+
+  * Das Widget listet die Datenspeicher des ausgewählten Teams auf, die größten zuerst, die leeren zuletzt. Jede Zeile zeigt den Namen des Stores an. Klicken Sie auf den Namen, um den Store zu öffnen.
+  * Jede Leiste zeigt an, wie viel der eigenen Kapazität des Stores verwendet wird, mit `size / max size` gekennzeichnet. Die Farbe der Leiste zeigt an, wie voll das Geschäft ist:
+
+    * Blau: Der Laden befindet sich auf einem normalen Niveau.
+    * Orange, mit Abzeichen **[!UICONTROL Hoch]**: Der Store hat eine Kapazität von mindestens 50 %.
+    * Rot, mit einem Abzeichen **[!UICONTROL Nah am Limit]**: Der Store hat eine Kapazität von mindestens 80 %.
+
+  * Oben rechts im Widget wird angezeigt, wie viel Speicher das Team über alle seine Datenspeicher hinweg im Vergleich zum Speicherlimit des Teams zugewiesen hat. Beispiel: „70 MB von 500 MB zugewiesen“. Wenn das Team keine Beschränkung hat, zeigt das Widget nur die zugewiesene Menge an, z. B. „70 MB zugewiesen“.
+  * Das Widget zeigt die Datenspeicher für jeweils ein Team an. Um das Team auszuwählen, verwenden Sie die Team-Auswahl in der Kopfzeile Ressourcen . Wenn Sie im Widget **Vorgänge nach Team** auf ein Team klicken, wird dieses Team auch in diesem Widget ausgewählt.
+  * Die Liste lädt beim Scrollen weitere Datenspeicher. Wenn das Team keine Datenspeicher hat, zeigt das Widget „Noch keine Datenspeicher“ an. Wenn das Widget nicht geladen werden kann, wird „Datenspeicherplatz konnte nicht geladen werden“ angezeigt. Um das Widget zu aktualisieren, klicken Sie auf **[!UICONTROL Aktualisieren]**.
+
+  <!-- BECKY CHECK ME: The request refers to "the team picker in the Resources header", but this article does not describe a Resources section or header. Confirm the exact name and location of that header and picker in the live UI. Also confirm whether the Refresh button in the request is the widget's own Refresh button or the page-level Refresh button described under "Refresh the Insights dashboard", and whether "the top-right corner" is the top-right corner of the widget. -->
 
 >[!NOTE]
 >
