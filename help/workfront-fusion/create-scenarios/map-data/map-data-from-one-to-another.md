@@ -62,8 +62,8 @@ Nachdem Sie eine Sequenz von Modulen erstellt haben, indem Sie zwei oder mehr vo
 
 So weisen Sie den Eingabefeldern eines Moduls Ausgabeelemente zu:
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie Daten zuordnen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie Daten zuordnen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie auf das Modul, das die Ausgabe des oder der vorhergehenden Module verarbeiten soll(en).
 1. Klicken Sie im angezeigten Bedienfeld Moduleinstellungen auf ein Feld, in dem Sie den Wert eines Elements verwenden möchten, das von einem vorherigen Modul ausgegeben wurde.
@@ -94,7 +94,7 @@ Im Zuordnungsbereich werden Ausgabeelemente aus vorherigen Modulen angezeigt. Ge
 
 #### Sofortiger Trigger
 
-1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie **[!UICONTROL Nur dieses Modul ausführen]** in dem angezeigten Menü.
+1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie dann im angezeigten Menü auf **[!UICONTROL Nur dieses Modul ausführen]**.
 
    Da es sich um einen sofortigen Trigger handelt, beginnt es, nach Ereignissen zu suchen.
 
@@ -108,7 +108,7 @@ Im Zuordnungsbereich werden Ausgabeelemente aus vorherigen Modulen angezeigt. Ge
 
 #### Trigger wird abgerufen
 
-1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie **[!UICONTROL Nur dieses Modul ausführen]** in dem angezeigten Menü.
+1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie dann im angezeigten Menü auf **[!UICONTROL Nur dieses Modul ausführen]**.
 1. Wenn keine Ausgabe vorhanden ist, klicken Sie auf **[!UICONTROL Startpunkt auswählen]** und passen Sie die Einstellungen an.
 1. (Bedingt) Wenn kein zu verarbeitendes Ereignis vorhanden ist, erstellen Sie das Ereignis, das vom Modul überwacht wird, und wiederholen Sie Schritt 2.
 
@@ -127,7 +127,7 @@ Sie können Folgendes ausführen:
 
 So führen Sie das einzelne Modul aus:
 
-1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie **[!UICONTROL Nur dieses Modul ausführen]** in dem angezeigten Menü.
+1. Klicken Sie mit der rechten Maustaste auf das Modul und klicken Sie dann im angezeigten Menü auf **[!UICONTROL Nur dieses Modul ausführen]**.
 1. Geben Sie Beispielwerte für die Eingabeelemente an und klicken Sie dann auf **[!UICONTROL OK]**.
 1. Wenn das Modul fertig ausgeführt wird, klicken Sie auf die Blase über dem Modul, um die vollständige Ausgabe zu überprüfen.
 
