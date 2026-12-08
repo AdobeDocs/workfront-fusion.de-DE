@@ -63,16 +63,16 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 +++
 
-## Ein ganzes Array zuordnen
+## Ordnen Sie ein ganzes Array zu
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie ein Array zuordnen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie ein Array zuordnen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie im Modul, dem Sie das Array zuordnen möchten, auf das Feld, dem Sie das Array zuordnen möchten. Dies ist das Feld, dem das Array zugeordnet ist.
 
 1. Ordnen Sie im angezeigten Feld das Element zu.
 
-   Mit dem Bedienfeld können Sie Felder auf die gleiche Weise zuordnen wie mit jedem anderen Elementtyp. Wenn Sie nicht jedes Element einzeln ausfüllen, sondern ein anderes Array dem Zielfeld zuordnen möchten, verwenden Sie die Schaltfläche [!UICONTROL Zuweisen]. Stellen Sie in diesem Fall sicher, dass beide Arrays (das Quell-Array und das Ziel-Array) dieselbe Struktur haben.
+   Mit dem Bedienfeld können Sie Felder auf die gleiche Weise zuordnen wie mit jedem anderen Elementtyp. Wenn Sie nicht jedes Element einzeln ausfüllen, sondern ein anderes Array dem Zielfeld zuordnen möchten, verwenden Sie die Schaltfläche [!UICONTROL Zuordnen]. Stellen Sie in diesem Fall sicher, dass beide Arrays (das Quell-Array und das Ziel-Array) dieselbe Struktur haben.
 
    Sie können einem Array eine beliebige Anzahl von Elementen hinzufügen.
 
@@ -124,13 +124,13 @@ Zuordnen eines Array-Elements:
 
 ### Ordnen Sie das Element eines Arrays einem bestimmten Schlüssel zu
 
-Einige Arrays enthalten Sammlungen mit Schlüsselwertelementen wie Metadaten, Attributen usw. Um einen dieser Werte zu verwenden, können Sie ein Element anhand des angegebenen Schlüsselwerts nachschlagen und den entsprechenden Wert aus dem Wertelement abrufen. Es wird empfohlen, eine Formel zu verwenden, bei der die Funktionen `map()` und `get()` kombiniert werden.
+Einige Arrays enthalten Sammlungen mit Schlüsselwertelementen wie Metadaten, Attributen usw. Um einen dieser Werte zu verwenden, können Sie ein Element anhand des angegebenen Schlüsselwerts nachschlagen und den entsprechenden Wert aus dem Wertelement abrufen. Es wird empfohlen, eine Formel zu verwenden, die eine Kombination der Funktionen `map()` und `get()` verwendet.
 
 
 
 >[!BEGINSHADEBOX]
 
-Das folgende Beispiel zeigt die Ausgabe der [!DNL Jira] App.
+Das folgende Beispiel zeigt die Ausgabe der [!DNL Jira]-App.
 
 ![Ausgabe des Jira-Moduls](assets/output-of-jira-app-350x100.png)
 
@@ -144,7 +144,7 @@ Die Formel lässt sich wie folgt erklären:
 
 * `map`
 
-  1. Der erste Parameter der `map()` ist das gesamte Array-Element.
+  1. Der erste Parameter der Funktion `map()` ist das gesamte Array-Element.
   1. Der zweite Parameter ist der Rohname des Wertelements. Um den Rohnamen zu erhalten, bewegen Sie den Mauszeiger über das Element im Bedienfeld [!UICONTROL Zuordnung]:
 
      ![Rohname abrufen](assets/obtain-raw-name-350x124.png)
@@ -159,26 +159,26 @@ Die Formel lässt sich wie folgt erklären:
 
   1. Der vierte Parameter ist der gegebene Schlüsselwert.
 
-  Da die Funktion `map()` ein Array zurückgibt (da mit dem angegebenen Schlüsselwert weitere Elemente vorhanden sein könnten), muss die Funktion `get()` angewendet werden, um das erste Element zu erhalten:
+  Da die Funktion `map()` ein Array zurückgibt (da mit dem angegebenen Schlüsselwert weitere Elemente vorhanden sein könnten), muss die Funktion `get()` angewendet werden, um ihr erstes Element zu erhalten:
 
 * `get`
 
-  1. Der erste Parameter der Funktion `get()` ist das Ergebnis der Funktion `map()` .
+  1. Der erste Parameter der Funktion `get()` ist das Ergebnis der Funktion `map()`.
 
   1. Der zweite Parameter ist der Index des Elements. In diesem Beispiel ist der Index `1`.
 
 Dieses Beispiel generiert die folgende Ausgabe:
 
-![Ausgabe des Jira-Moduls](assets/output-from-jira-350x261.png)
+![Ausgabe vom Jira-Modul](assets/output-from-jira-350x261.png)
 
 >[!ENDSHADEBOX]
 
-Weitere Informationen zur `map()` finden Sie unter [Array-Funktionen](/help/workfront-fusion/references/mapping-panel/functions/array-functions.md).
+Weitere Informationen zur Funktion `map()` finden Sie unter [Array-Funktionen](/help/workfront-fusion/references/mapping-panel/functions/array-functions.md).
 
-Weitere Informationen zur `get()` finden Sie unter [Allgemeine Funktionen](/help/workfront-fusion/references/mapping-panel/functions/general-functions.md).
+Weitere Informationen zur Funktion `get()` finden Sie unter [Allgemeine Funktionen](/help/workfront-fusion/references/mapping-panel/functions/general-functions.md).
 
 ## Konvertieren von Array-Elementen in eine Reihe von Bundles
 
-Arrays können mithilfe des Moduls [!UICONTROL Iterator“ in eine Reihe von Bundles &#x200B;] werden. Weitere Informationen finden Sie [[!UICONTROL &#x200B; Modul &#x200B;]Iterator](/help/workfront-fusion/references/modules/iterator-module.md).
+Arrays können mithilfe des [!UICONTROL Iterator]-Moduls in eine Reihe von Bundles konvertiert werden. Weitere Informationen finden Sie unter [[!UICONTROL Iterator]-Modul](/help/workfront-fusion/references/modules/iterator-module.md).
 
-![Serie von Bundles](assets/series-of-bundles.png)
+![Bundle-Reihe](assets/series-of-bundles.png)

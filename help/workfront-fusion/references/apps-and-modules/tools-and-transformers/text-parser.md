@@ -28,7 +28,7 @@ ht-degree: 11%
 ---
 # [!UICONTROL Text-Parser]
 
-Sie können das [!UICONTROL Text-Parser-Tool] verwenden, um Text zur Verwendung in anderen Adobe Workfront Fusion-Szenario-Modulen zu analysieren. Der [!UICONTROL Text-Parser] erfordert keine Verbindung.
+Sie können das [!UICONTROL Text-Parser-Tool] verwenden, um Text zu analysieren, der in anderen Adobe Workfront Fusion-Szenario-Modulen verwendet werden kann. Für den [!UICONTROL Text-Parser] ist keine Verbindung erforderlich.
 
 ## Zugriffsanforderungen
 
@@ -76,7 +76,7 @@ Der Text-Parser-Connector verwendet Folgendes:
  </tbody> 
  </table>
 
-## [!UICONTROL Text-Parser] Module und ihre Felder
+## [!UICONTROL Text-Parser]-Module und ihre Felder
 
 Beim Konfigurieren von [!UICONTROL Text-Parser]-Modulen zeigt Adobe Workfront Fusion die unten aufgeführten Felder an. Ein fett formatierter Titel in einem Modul kennzeichnet ein Pflichtfeld.
 
@@ -106,7 +106,7 @@ Ruft die gewünschten Elemente aus dem HTML-Code ab.
   </tr> 
   <tr> 
    <td>[!UICONTROL Elementtyp]</td> 
-   <td> <p> Wählen Sie den Elementtyp aus, den Sie aus dem HTML-Code abrufen möchten. </p> 
+   <td> <p> Select : Der Elementtyp, den Sie aus dem HTML-Code abrufen möchten. </p> 
     <ul> 
      <li>[!UICONTROL Bild]</li> 
      <li>[!UICONTROL Link]</li> 
@@ -134,7 +134,7 @@ Analysiert Elemente aus Text anhand des angegebenen Musters.
   </tr> 
   <tr> 
    <td>[!UICONTROL Muster]</td> 
-   <td> <p>Wählen Sie aus dem Text das Muster aus, das die zu analysierenden Elemente enthält.</p> <p>Um einen benutzerdefinierten regulären Ausdruck einzugeben, wählen Sie Benutzerdefiniert aus der Liste und geben Sie dann den benutzerdefinierten Ausdruck im benutzerdefinierten Regex-Feld ein.</td> 
+   <td> <p>Select : Das Muster, das die Elemente widerspiegelt, die aus dem Text analysiert werden sollen.</p> <p>Um einen benutzerdefinierten regulären Ausdruck einzugeben, wählen Sie Benutzerdefiniert aus der Liste und geben Sie dann den benutzerdefinierten Ausdruck im benutzerdefinierten Regex-Feld ein.</td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Doppelte Vorkommen ignorieren]</td> 
@@ -155,7 +155,7 @@ Analysiert Elemente aus Text anhand des angegebenen Musters.
   </tr> 
   <tr> 
    <td>[!UICONTROL Zeilenumbruch] </td> 
-   <td> <p>Wählen Sie den Zeilenumbruchtyp aus.</p> </td> 
+   <td> <p>Select : Der Typ des Zeilenumbruchs (Zeilenumbruch).</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Großbuchstaben]</p> </td> 
@@ -166,15 +166,15 @@ Analysiert Elemente aus Text anhand des angegebenen Musters.
 
 #### [!UICONTROL Übereinstimmungsmuster]
 
-Das [!UICONTROL Match pattern]-Modul ermöglicht es, Zeichenfolgenelemente zu finden und zu extrahieren, die einem Suchmuster aus einem bestimmten Text entsprechen. Dieses Modul verwendet reguläre Ausdrücke (auch als Regex oder Regex bezeichnet).
+Mit dem Modul [!UICONTROL Muster abgleichen] können Sie Zeichenfolgenelemente suchen und extrahieren, die einem Suchmuster aus einem bestimmten Text entsprechen. Dieses Modul verwendet reguläre Ausdrücke (auch als Regex oder Regex bezeichnet).
 
 Ein regulärer Ausdruck ist eine Sequenz von Zeichen, in der jedes Zeichen entweder ein Metazeichen mit einer speziellen Bedeutung oder ein reguläres Zeichen mit einer wörtlichen Bedeutung ist. Diese Zeichen und Metazeichen identifizieren ein Muster, das für die Suche nach Text verwendet werden kann. Wenn Sie beispielsweise nach Namen suchen möchten, können Sie einen regulären Ausdruck einrichten, um nach einem Muster zu suchen, das aus zwei aufeinander folgenden Wörtern besteht, die mit Großbuchstaben beginnen. Reguläre Ausdrücke sind ein leistungsstarkes Tool zum Suchen und Bearbeiten von Text.
 
 Eine Diskussion über reguläre Ausdrücke würde den Rahmen dieses Artikels sprengen. Wir empfehlen die folgenden Ressourcen:
 
-* Eine vollständige Liste der Metazeichen finden Sie unter [Reguläre Ausdrücke](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) in MDN-Webdokumenten.
+* Eine vollständige Liste der Metazeichen finden Sie unter [Reguläre Ausdrücke](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) in den MDN-Web-Dokumenten.
 * Für ein Tutorial zum Erstellen regulärer Ausdrücke empfehlen wir [RegexOne](https://regexone.com/).
-* Zum Experimentieren mit regulären Ausdrücken empfehlen wir die Website [Reguläre Ausdrücke 101](https://regex101.com/). Wählen Sie im linken Bedienfeld das ECMAScript (JavaScript)-FLAVOR aus.
+* Zum Experimentieren mit regulären Ausdrücken empfehlen wir die Website [Reguläre Ausdrücke 101](https://regex101.com/). Select zeigt die ECMAScript-Variante (JavaScript) im linken Bedienfeld an.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -182,7 +182,7 @@ Eine Diskussion über reguläre Ausdrücke würde den Rahmen dieses Artikels spr
  <tbody> 
   <tr> 
    <td>[!UICONTROL Muster] </td> 
-   <td> <p>Geben Sie das Muster für reguläre Ausdrücke ein. </p> <p class="example" data-mc-autonum="<b>Example: </b>"><span class="autonumber"><span><b>Beispiel: </b></span></span> <code>&#91;+-&#93;?(\d+(\.\d+)?|\.\d+)(&#91;eE&#93;&#91;+-&#93;?\d+)?</code> extrahiert alle Ziffern im angegebenen Text.</p> <p>Hinweis:  <p>Das Muster muss mindestens eine Erfassungsgruppe in Klammern <code>()</code>. Wenn das Muster keine Erfassungsgruppen enthält, ist das Ausgabepaket leer.</p> </p> </td> 
+   <td> <p>Geben Sie das Muster für reguläre Ausdrücke ein. </p> <p class="example" data-mc-autonum="<b>Example: </b>"><span class="autonumber"><span><b>Beispiel: </b></span></span> <code>&#91;+-&#93;?(\d+(\.\d+)?|\.\d+)(&#91;eE&#93;&#91;+-&#93;?\d+)?</code> extrahiert alle Ziffern im angegebenen Text.</p> <p>Hinweis:  <p>Das Muster muss mindestens eine Erfassungsgruppe in Klammern <code>()</code> enthalten. Wenn das Muster keine Erfassungsgruppen enthält, ist das Ausgabepaket leer.</p> </p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Globale Übereinstimmung]</td> 
@@ -198,7 +198,7 @@ Eine Diskussion über reguläre Ausdrücke würde den Rahmen dieses Artikels spr
   </tr> 
   <tr> 
    <td>[!UICONTROL SingleLine]</td> 
-   <td>Aktivieren Sie diese Option, um sicherzustellen, dass der Zeitraum (.) Entspricht Zeilenumbruchzeichen (<code>\n</code>).</td> 
+   <td>Aktivieren Sie diese Option, um sicherzustellen, dass der Zeitraum (.) entspricht Zeilenumbruchzeichen (<code>\n</code>).</td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Die Routenausführung auch dann fortsetzen, wenn das Modul keine Ergebnisse zurückgibt]</td> 
@@ -221,7 +221,7 @@ Durchsucht den eingegebenen Text nach einem angegebenen Wert oder regulären Aus
  <tbody> 
   <tr> 
    <td>[!UICONTROL Muster] </td> 
-   <td> <p>Geben Sie den Suchbegriff ein. Sie können auch einen regulären Ausdruck verwenden. Weitere Informationen zum regulären Ausdruck finden Sie im <a href="#match-pattern" class="MCXref xref">[!UICONTROL Match Pattern]</a>-Modul.</p> </td> 
+   <td> <p>Geben Sie den Suchbegriff ein. Sie können auch einen regulären Ausdruck verwenden. Weitere Informationen zum regulären Ausdruck finden Sie im Modul <a href="#match-pattern" class="MCXref xref">[!UICONTROL Übereinstimmungsmuster]</a>.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Neuer Wert]</td> 
@@ -241,7 +241,7 @@ Durchsucht den eingegebenen Text nach einem angegebenen Wert oder regulären Aus
   </tr> 
   <tr> 
    <td>[!UICONTROL SingleLine]</td> 
-   <td>Aktivieren Sie diese Option, um sicherzustellen, dass der Zeitraum (.) Entspricht Zeilenumbruchzeichen (<code>\n</code>).</td> 
+   <td>Aktivieren Sie diese Option, um sicherzustellen, dass der Zeitraum (.) entspricht Zeilenumbruchzeichen (<code>\n</code>).</td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Text] </td> 
@@ -254,7 +254,7 @@ Durchsucht den eingegebenen Text nach einem angegebenen Wert oder regulären Aus
 
 Beim Daten-Scraping (manchmal auch als Web-Scraping, Datenextraktion oder Web-Sammeln bezeichnet) werden Daten von Websites erfasst und in Ihrer lokalen Datenbank oder in Tabellen gespeichert. Wenn Sie Daten von einer Website kratzen möchten und mit regulären Ausdrücken nicht vertraut sind, können Sie ein Tool zum Kratzen von Daten verwenden.
 
-Wenn das Tool zum Daten-Scraping eine REST-API bereitstellt, können Sie über unsere universellen [[!UICONTROL HTTP]-Module](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md#universal-connectors) und [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md)-Module eine Verbindung herstellen.
+Wenn das Tool zum Daten-Scraping eine REST-API bereitstellt, können Sie über unsere universellen [[!UICONTROL HTTP]-Module](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md#universal-connectors) und [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md) eine Verbindung mit ihr herstellen.
 
 ## Fehlerbehebung beim Text-Parser
 
@@ -264,9 +264,9 @@ Verwenden Sie diese Informationen, wenn Sie keinen Text-Parser erhalten können,
 
 Beispiel:
 
-Das Modul sollte den Dateityp eines Dateidokuments „filename.docx“ analysieren, und die Dateinamenerweiterung variiert von DOCX zu PDF zu CSV.
+Das Modul sollte den Dateityp eines Dateidokuments &quot;filename.docx&quot; analysieren, und die Dateinamenerweiterung variiert von DOCX über PDF bis CSV.
 
-Der Ausdruck, den Sie in diesem Fall verwenden können, lautet [!DNL \..+]
+Der Ausdruck, den Sie in diesem Fall verwenden können, ist [!DNL \..+]
 
 Dieser reguläre Ausdruck führt normalerweise zu einer vollständigen Übereinstimmung.
 
@@ -278,11 +278,11 @@ Der Grund dafür ist, dass das „i“ nur die Anzahl der Übereinstimmungen pro
 
 ![Übereinstimmung](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-matches-350x355.png)
 
-Um die Übereinstimmungswerte abzurufen, die Sie benötigen, um dem zu analysierenden Teil Klammern hinzuzufügen (z. B. um nur aus „filename.docx“ - „docx“ zu extrahieren), sollten die Klammern gemäß dem Regex-Ausdruck, den wir für dieses Szenario verwenden, auf \.(.+) angewendet werden.
+Um die Übereinstimmungswerte abrufen zu können, die Sie benötigen, um dem zu analysierenden Teil Klammern hinzuzufügen (z. B. um nur aus &quot;filename.docx&quot; - „docx“ zu extrahieren), sollten die Klammern gemäß dem Regex-Ausdruck, den wir für dieses Szenario verwenden, auf \.(.+) angewendet werden.
 
-Erfasst das DOCX, platziert es in einer Gruppe und lässt das &quot;.“ Raus damit.
+Dadurch wird das DOCX erfasst, in eine Gruppe platziert und das &quot;&quot; verlassen. Raus damit.
 
-![Treffer abrufen](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-get-matches-350x592.png)
+![Übereinstimmungen abrufen](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-get-matches-350x592.png)
 
 In der im folgenden Bild gezeigten Ausgabe entspricht die Erfassungsgruppe einem beliebigen Zeichen (mit Ausnahme der Zeilenumbrüche).
 
@@ -292,6 +292,6 @@ Eine weitere Problemumgehung, die auch Regex enthält, ist die Verwendung der Fu
 
 `{{replace("abcdefghijklmno pqr stuvw xyz.docx"; "/.\./"; ".")}}`
 
-Ersetzen Sie dann `abcdefghijklmno pqr stuvw xyz.docx` durch die eigentliche Dateinamenvariable .
+Ersetzen Sie dann `abcdefghijklmno pqr stuvw xyz.docx` durch die tatsächliche Dateinamenvariable.
 
 >[!ENDSHADEBOX]
