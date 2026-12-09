@@ -11,20 +11,12 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '930'
-ht-degree: 10%
+source-wordcount: '858'
+ht-degree: 11%
 ---
 # Kettenmodule
-
->[!IMPORTANT]
->
->Diese Funktion befindet sich in Beta und wird für geschäftskritische Produktions-Workflows nicht empfohlen. Als Beta-Funktion kann sich das Verhalten ändern, und Sonderfälle können möglicherweise nicht vollständig verarbeitet werden.
->
->Für stabile Integrationen sollten Sie erwägen, ein zweites Szenario über einen Webhook mit einem HTTP-Anfrage-Modul auszulösen. Dieses Muster verwendet vollständig unterstützte Primitive und bietet jedem Szenario eine unabhängige Ausführungskontrolle.
->
->Wenn Sie verkettete Szenarien verwenden möchten, finden Sie in [Verketten mehrerer Szenarien](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) Anleitungen zum Design.
 
 Mithilfe der Kettenmodule können Sie ein Szenario mit einem anderen verbinden.
 

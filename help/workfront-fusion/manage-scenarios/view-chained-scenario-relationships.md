@@ -10,26 +10,18 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '554'
-ht-degree: 16%
+source-wordcount: '482'
+ht-degree: 18%
 ---
 # Anzeigen und Verwalten verketteter Szenariobeziehungen
-
->[!IMPORTANT]
->
->Diese Funktion befindet sich in Beta und wird für geschäftskritische Produktions-Workflows nicht empfohlen. Als Beta-Funktion kann sich das Verhalten ändern, und Sonderfälle können möglicherweise nicht vollständig verarbeitet werden.
->
->Für stabile Integrationen sollten Sie erwägen, ein zweites Szenario über einen Webhook mit einem HTTP-Anfrage-Modul auszulösen. Dieses Muster verwendet vollständig unterstützte Primitive und bietet jedem Szenario eine unabhängige Ausführungskontrolle.
->
->Wenn Sie verkettete Szenarien verwenden möchten, lesen Sie [Verketten mehrerer Szenarien miteinander](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) um Entwurfsanleitungen zu erhalten.
 
 Sie können eine Zuordnung der Beziehungen zwischen übergeordneten und untergeordneten Szenarien erstellen. Sie können die Zuordnung auch verwenden, um zu verschiedenen Szenarien in der Kette zu springen.
 
 Weitere Informationen zu verketteten Szenarien finden Sie unter [Verketten mehrerer Szenarien](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
-Informationen zum Konfigurieren von verketteten Szenarien finden Sie unter [Kettenmodule](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md)
+Informationen zum Konfigurieren von verketteten Szenarien finden Sie unter [Verkettungsmodule](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md)
 
 ## Zugriffsanforderungen
 
@@ -66,15 +58,15 @@ Sie können eine Zuordnung des aktuellen Szenarios und der übergeordneten oder 
 
 So zeigen Sie die Beziehungszuordnung für ein verkettetes Szenario an:
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenario“ im linken Bereich und klicken Sie dann auf das Szenario.
+1. Klicken Sie auf die Registerkarte **[!UICONTROL Szenario]** im linken Bereich und klicken Sie dann auf das Szenario.
 
    ODER
 
-   Wenn Sie das Szenario im Szenario-Editor bearbeiten, klicken Sie auf den Pfeil nach links ![Pfeil zum Beenden der Bearbeitung](/help/workfront-fusion/manage-scenarios/assets/new-exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
+   Wenn Sie an dem Szenario im Szenario-Editor arbeiten, klicken Sie auf den Pfeil nach links ![Bearbeiten-Pfeil beenden](/help/workfront-fusion/manage-scenarios/assets/new-exit-editing-arrow.png) in der oberen linken Ecke des Fensters.
 
-1. Klicken Sie auf **Registerkarte** Beziehungen“.
+1. Klicken Sie auf die Registerkarte **Beziehungen**.
 
-   ![Registerkarte „Beziehungen“](assets/new-relationships-tab.png)
+   Registerkarte ![Beziehungen](assets/new-relationships-tab.png)
 
 1. Allgemeine Details zu den einzelnen verketteten Szenarien finden Sie unter Tags .
 
@@ -90,7 +82,7 @@ So zeigen Sie die Beziehungszuordnung für ein verkettetes Szenario an:
 1. (Optional) Um direkt von der Karte zu einem anderen Szenario zu wechseln, klicken Sie auf das Szenario.
 
    Das angeklickte Szenario wird in einem anderen Fenster geöffnet.
-1. (Optional) Um zwischen horizontaler und vertikaler Ansicht der Karte zu wechseln, klicken Sie **Horizontal** oder **Vertikal** oben rechts auf der Seite „Szenario-Details“.
+1. (Optional) Um zwischen horizontaler und vertikaler Ansicht der Karte zu wechseln, klicken Sie oben rechts auf der Seite „Szenario-Details“ auf **Horizontal** oder **Vertikal**.
 1. (Optional) Um eine vereinfachte Ansicht der Karte anzuzeigen, überprüfen Sie die untere rechte Ecke der Seite.
 
    Dies kann praktisch sein, wenn Ihre Kettenkarte groß oder komplex ist.
