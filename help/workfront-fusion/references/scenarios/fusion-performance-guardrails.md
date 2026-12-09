@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '1445'
-ht-degree: 72%
+source-wordcount: '1366'
+ht-degree: 76%
 ---
 # Leistungsleitlinien für Fusion
 
@@ -34,7 +34,7 @@ Die Arbeitsautomatisierung erfordert eine schnelle Verarbeitung, weshalb Adobe W
   >
   > Obwohl die Verkettung Workflows ermöglicht, dass sie länger als 40 Minuten ausgeführt werden, sollte dies als Signal für das Entwurfsrisiko und nicht als unterstützte Problemumgehung behandelt werden. Übergeordnete Szenarien, die mehrere untergeordnete Szenarien mit langer Laufzeit umfassen, haben keine allgemeine Zeitüberschreitungsgrenze. Wenn ein untergeordnetes Szenario hängt oder ein Platform-Problem auftritt, wartet das übergeordnete Element unbegrenzt, ohne dass ein Fehler auftritt und ohne dass eine automatische Wiederherstellung erfolgt.
   >
-  > Wenn Ihr Szenario-Design eine Verkettung erfordert, um das Limit von 40 Minuten zu vermeiden, überprüfen Sie Ihre Architektur, bevor Sie sie in der Produktion bereitstellen. Entwurfsanleitungen finden Sie [Verketten mehrerer &#x200B;](https://experienceleague.adobe.com/de/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios)).
+  > Wenn Ihr Szenario-Design eine Verkettung erfordert, um das Limit von 40 Minuten zu vermeiden, überprüfen Sie Ihre Architektur, bevor Sie sie in der Produktion bereitstellen. Entwurfsanleitungen finden Sie unter [Verketten mehrerer Szenarien](https://experienceleague.adobe.com/en/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 * Die maximale Größe einer Szenario-Blueprint beträgt **5 MB**. Wir empfehlen jedoch, die Szenariogröße bei unter **3 MB** zu belassen.
 
   Anwendungsmodule, die Daten mit einer großen Anzahl von Feldern erstellen oder aktualisieren, können zu sehr großen Blueprints führen.
@@ -44,14 +44,6 @@ Die Arbeitsautomatisierung erfordert eine schnelle Verarbeitung, weshalb Adobe W
 
 * Es gibt zwar keine Begrenzung für die Anzahl der Module in einem Szenario, aber Szenarios mit mehr als 150 Modulen beeinträchtigen die Leistung Ihres Workfront Fusion-Systems. Aus diesem Grund raten wir davon ab, Szenarios mit mehr als 150 Modulen zu erstellen.
 * Szenarionamen dürfen nicht mehr als 120 Zeichen enthalten.
-
-## Verkettete Szenarien
-
-* Die Funktion zur Szenarioverkettung befindet sich in Beta und wird für geschäftskritische Workflows nicht empfohlen. Als Beta-Funktion kann sich das Verhalten ändern, und Sonderfälle können möglicherweise nicht vollständig verarbeitet werden.
-
-  Bei stabilen Integrationen sollten Sie erwägen, über einen Webhook mithilfe eines HTTP-Anforderungsmoduls ein zweites Szenario auszulösen. Dieses Muster verwendet vollständig unterstützte Primitive und gibt jedem Szenario eine unabhängige Ausführungskontrolle.
-
-  Wenn Sie verkettete Szenarien verwenden möchten, lesen Sie die Entwurfsanleitungen und Einschränkungen im Artikel [Verketten mehrerer Szenarien](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
 ## Vorgänge
 
@@ -81,7 +73,7 @@ Weitere Informationen finden Sie unter [Arbeiten mit großen Dateien](/help/work
 * Die standardmäßige Maximalgröße einer Payload beträgt **5 MB**.
 * Webhooks sind auf **100 Anfragen pro Sekunde** beschränkt. Wenn dieses Limit erreicht ist, sendet Workfront Fusion den Status 429 ([!UICONTROL Zu viele Anfragen]).
 * Workfront Fusion speichert Webhook-Payloads 30 Tage lang. Der Zugriff auf eine Webhook-Payload mehr als 30 Tage nach dem Empfang führt zum Fehler [!UICONTROL Fehler beim Lesen der Datei aus dem Speicher].
-* Die Warteschlange eines Webhooks kann bis zu 100.000 Ereignisse in **Warteschlange**. Die Warteschlange wird gefüllt, wenn ein Szenario, das den Webhook verwendet, deaktiviert ist oder so eingestellt ist, dass es nach einem Zeitplan anstatt sofort ausgeführt wird. Wenn die Warteschlange 100.000 Ereignisse erreicht, werden neue Ereignisse mit dem Fehler „Warteschlange ist voll“ und einem 400-Status-Code zurückgewiesen.
+* Die Warteschlange eines Webhooks kann bis zu **100.000** Ereignisse in der Warteschlange enthalten. Die Warteschlange wird gefüllt, wenn ein Szenario, das den Webhook verwendet, deaktiviert ist oder so eingestellt ist, dass es nach einem Zeitplan anstatt sofort ausgeführt wird. Wenn die Warteschlange 100.000 Ereignisse erreicht, werden neue Ereignisse mit dem Fehler „Warteschlange ist voll“ und einem 400-Status-Code zurückgewiesen.
 
   Wenn bei Workfront- und Planning-Ereignissen die Warteschlange über einen längeren Zeitraum hinweg voll bleibt, wird das Ereignisabonnement deaktiviert, dann eingefroren und Workfront Fusion empfängt keine Ereignisse mehr für dieses Abonnement.
 
@@ -103,7 +95,7 @@ Weitere Informationen finden Sie unter [Arbeiten mit großen Dateien](/help/work
 
 ## Unvollständige Ausführungen
 
-* Unvollständige Ausführungen sind auf eine Gesamtgröße von **1 GB** oder **100 unvollständige Ausführungen pro** beschränkt, je nachdem, welches Limit zuerst erreicht wird. Wenn ein Limit erreicht wird, werden für dieses Szenario keine weiteren unvollständigen Ausführungen gespeichert.
+* Unvollständige Ausführungen sind auf eine Gesamtgröße von **1 GB** oder **100 unvollständige Ausführungen** pro Szenario beschränkt, je nachdem, welches Limit zuerst erreicht wird. Wenn ein Limit erreicht wird, werden für dieses Szenario keine weiteren unvollständigen Ausführungen gespeichert.
 
 ## Weitere Versuche
 
