@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '1701'
+source-wordcount: '1652'
 ht-degree: 9%
 ---
 # Verketten mehrerer Szenarios
@@ -115,10 +115,6 @@ Gehen Sie beim Verketten von Szenarien wie folgt vor, um Rekursionen zu vermeide
 ### Verwenden der Fehlerbehandlung, um eine Antwort sicherzustellen
 
 Da das übergeordnete Szenario auf eine Antwort des untergeordneten Szenarios wartet, bevor es fortgesetzt werden kann, müssen Sie sicherstellen, dass das untergeordnete Szenario so aufgebaut ist, dass es eine Antwort bereitstellt, selbst wenn ein Fehler auftritt.
-
-### Verwenden Sie nicht die Einstellung „Commit Trigger Last (CTL)“
-
-Es wird nicht empfohlen, die Szenarioeinstellung &quot;Trigger zuletzt übertragen (CTL)“ mit verketteten Szenarien zu verwenden. Wenn Sie ein Wiederholungsverhalten für ein Szenario benötigen, das eine Verkettung verwendet, implementieren Sie es explizit mithilfe einer Fehlerbehandlungsroute mit einer definierten maximalen Wiederholungsanzahl.
 
 ### Schachtelungstiefe begrenzen
 

@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '858'
+source-wordcount: '823'
 ht-degree: 11%
 ---
 # Kettenmodule
@@ -89,12 +89,10 @@ Dieses Modul befindet sich im übergeordneten Szenario. Die Felder spiegeln die 
 >[!IMPORTANT]
 >
 > Überprüfen Sie Folgendes, bevor Sie dieses Modul in einem Produktionsszenario konfigurieren:
->
-> * **Den Commit-Trigger zuletzt nicht aktivieren** in diesem Szenario, wenn „Auslösen und vergessen“ deaktiviert ist. Der letzte Commit-Trigger versucht das Szenario erneut, wenn er auf eine untergeordnete Antwort wartet, wodurch eine unbegrenzte Wiederholungsschleife entsteht.
 > * **Gehen Sie beim Platzieren dieses Moduls in einem Iterator mit Vorsicht vor.** Wenn Sie in einem großen Iterator für jedes Element ein untergeordnetes Szenario bereitstellen, wird die Plattform erheblich ausgelastet. Erwägen Sie, die Logik des untergeordneten Szenarios einzubinden oder freigegebene Suchen außerhalb des Iterators vorab zu berechnen.
 > * **Feuer und Vergessen** bedeutet, dass das übergeordnete Element keine Einsicht darauf hat, ob das untergeordnete Element ausgeführt wurde oder ob es erfolgreich war. Verwenden Sie diese Option nur, wenn Kinderfehler unabhängig überwacht werden.
 >
-> Eine vollständige Entwurfsanleitung finden Sie unter [Verketten mehrerer Szenarien](https://experienceleague.adobe.com/de/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
+> Eine vollständige Entwurfsanleitung finden Sie unter [Verketten mehrerer Szenarien](https://experienceleague.adobe.com/en/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 
 >[!NOTE]
 >
@@ -128,7 +126,7 @@ Dies ist das untergeordnete Szenario und sendet Daten in der ausgewählten Struk
 
 >[!IMPORTANT]
 >
-> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen Sie **&#x200B;**&#x200B;sicherstellen, dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
+> Wenn Ihr untergeordnetes Szenario mehrere Routen hat, müssen Sie **** sicherstellen, dass die Antwort an das übergeordnete Modul von jedem Ausführungspfad aus erreichbar ist. Wenn sich das Modul Antwort zurückgeben auf einer Route befindet, die übersprungen oder nicht ausgeführt wird, wartet das übergeordnete Szenario auf unbestimmte Zeit auf eine Antwort, die nie eintrifft.
 >
 > Fügen Sie die Antwort zum Zurückkehren zum übergeordneten Modul nach dem Router auf einer Route hinzu, die unabhängig vom Ergebnis des Routers immer ausgeführt wird, oder fügen Sie Fehlerbehandlung hinzu, um sicherzustellen, dass eine Antwort immer zurückgegeben wird, auch wenn ein Fehler auftritt.
 
