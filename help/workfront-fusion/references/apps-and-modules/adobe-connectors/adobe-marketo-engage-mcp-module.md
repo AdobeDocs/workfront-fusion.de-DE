@@ -83,7 +83,7 @@ Informationen zu Adobe Workfront Fusion-Lizenzen finden Sie unter [Adobe Workfro
 
 Sie können direkt aus dem Adobe Marketo Engage-MCP-Modul heraus eine Verbindung zu Ihrer Marketo-Instanz herstellen.
 
-1. Klicken Sie im MCP-Modul von Adobe Marketo Engage **Hinzufügen** neben dem Feld **Verbindung**.
+1. Klicken Sie im MCP-Modul von Adobe Marketo Engage neben dem Feld **Verbindung** auf **Hinzufügen**.
 1. Füllen Sie die folgenden Felder aus:
 
    <table style="table-layout:auto">
@@ -101,7 +101,7 @@ Sie können direkt aus dem Adobe Marketo Engage-MCP-Modul heraus eine Verbindung
       <tr>
         <td role="rowheader">[!UICONTROL Umgebung]</td>
         <td>
-          <p>Wählen Sie aus, ob Sie eine Verbindung zu einer Produktions- oder Nicht-Produktionsumgebung herstellen.</p>
+          <p>Select Gibt an, ob Sie eine Verbindung zu einer Produktions- oder Nicht-Produktionsumgebung herstellen.</p>
         </td>
       </tr>
       <tr>
@@ -131,7 +131,7 @@ Sie können direkt aus dem Adobe Marketo Engage-MCP-Modul heraus eine Verbindung
     </tbody>
    </table>
 
-1. Klicken Sie **Fortfahren**, um die Verbindung herzustellen und zum Modul zurückzukehren.
+1. Klicken Sie auf **Fortfahren**, um die Verbindung zu erstellen, und kehren Sie zum Modul zurück.
 
 >[!IMPORTANT]
 >
@@ -142,9 +142,9 @@ Sie können direkt aus dem Adobe Marketo Engage-MCP-Modul heraus eine Verbindung
 
 Dies ist das einzige Modul, das der Connector bereitstellt. In einem Szenario wird sie verwendet, indem Folgendes bereitgestellt wird:
 
-1. **Connection** - die oben erstellte Marketo-Verbindung.
-2. **Geben Sie Ihre Eingabeaufforderung ein** - die Anweisung in einfachem Englisch (z. B. „Finden Sie jeden Lead, der in der letzten Woche zur Liste der Webinare im Frühjahr hinzugefügt wurde, und teilen Sie mir mit, für welchen der Firmennamen nicht festgelegt wurde„).
-3. **Tools** (optional) — siehe unten. Diese Felder werden nur angezeigt, wenn eine Verbindung ausgewählt ist.
+1. **Verbindung** - Die oben erstellte Marketo-Verbindung.
+2. **Geben Sie eine Eingabeaufforderung ein** - die Anweisung in einfachem Englisch (z. B. „Finden Sie jeden Lead, der in der letzten Woche zur Liste der Webinare im Frühjahr hinzugefügt wurde, und teilen Sie mir mit, für welchen der Namen des Unternehmens nicht festgelegt wurde„).
+3. **Tools** (optional) — unten beschrieben. Diese Felder werden nur angezeigt, wenn eine Verbindung ausgewählt ist.
 4. **LLM-Schlüssel** (optional, erweitert) — unten beschrieben.
 
 Die endgültige Antwort der KI wird als Text zurückgegeben, plus ein vollständiges Audit-Protokoll darüber, was bei der Erstellung dieser Antwort passiert ist.
@@ -160,13 +160,13 @@ Dieses Aktionsmodul sendet eine englischsprachige Anweisung an den MCP-Server vo
  <col/>
  <tbody>
   <tr>
-   <td role="rowheader">LLM-<i> (optional, erweitert)</i></td>
+   <td role="rowheader">LLM-Schlüssel <i>(optional, erweitert)</i></td>
    <td><p>Standardmäßig verarbeitet dieses Modul Ihre Eingabeaufforderung mit dem eigenen KI-Service von Adobe und Sie müssen keinen Schlüssel auswählen.</p><p>Um stattdessen Ihren eigenen KI-Anbieter zu verwenden, wählen Sie einen vorhandenen LLM-Schlüssel aus oder erstellen Sie einen neuen, indem Sie auf <b>Hinzufügen</b> klicken und die folgenden Informationen eingeben:</p>
     <ul>
      <li><b>Schlüsselname</b>: Geben Sie einen Namen für den neuen Schlüssel ein.</li>
-     <li><b>LLM</b>: Wählen Sie das große Sprachmodell aus, mit dem dieser Schlüssel verknüpft ist. Unterstützte Anbieter sind OpenAI, Anthropic Claude und Amazon Bedrock.</li>
-     <li><b>Schlüssel</b>: Geben Sie den API-Schlüssel für den ausgewählten Anbieter ein oder ordnen Sie ihn zu.</li>
-     <li><b>Modell</b>: Wählen Sie das LLM-Modell aus, das der Schlüssel verwenden soll.</li>
+     <li><b>LLM</b>: Select ist das große Sprachmodell, mit dem dieser Schlüssel verknüpft ist. Unterstützte Anbieter sind OpenAI, Anthropic Claude und Amazon Bedrock.</li>
+     <li><b>Schlüssel</b>: Geben Sie Ihren API-Schlüssel für den ausgewählten Anbieter ein oder ordnen Sie ihn zu.</li>
+     <li><b>Modell</b>: Select verwendet das LLM-Modell, das der Schlüssel verwenden wird.</li>
      <li><b>Andere Felder</b>: Geben Sie Werte für alle anderen Felder ein, die für Ihr LLM erforderlich sind.</li>
     </ul>
    </td>
@@ -177,7 +177,7 @@ Dieses Aktionsmodul sendet eine englischsprachige Anweisung an den MCP-Server vo
   </tr>
   <tr>
    <td role="rowheader">Benutzeraufforderung</td>
-   <td><p>Geben Sie die Anweisung ein, die die KI ausführen soll, oder kartieren Sie sie in einfachem Englisch.</p><p>Beispiel: <i>Finden Sie alle Leads, die in den letzten 7 Tagen zur Liste der Frühjahrs-Webinare hinzugefügt wurden, und fassen Sie zusammen, welche Branchen am häufigsten vorkommen.</i></p></td>
+   <td><p>Geben Sie die Anweisung ein, die die KI ausführen soll, oder kartieren Sie sie in einfachem Englisch.</p><p>Beispiel: <i>Suchen Sie alle Leads, die in den letzten 7 Tagen zur Liste der Frühjahrs-Webinare hinzugefügt wurden, und fassen Sie zusammen, welche Branchen am häufigsten vorkommen.</i></p></td>
   </tr>
  </tbody>
 </table>
@@ -222,11 +222,11 @@ Da jede Ausführung unabhängig ist, hat die KI keinen Speicher einer vorherigen
 
 Sie können Eingabeaufforderungen wie die folgenden verwenden:
 
-* *Listen Sie die Leads auf, die in den letzten sieben Tagen am Programm „Produkteinführung im 3. Quartal“ teilgenommen haben, und fassen Sie zusammen, aus welchen Branchen sie stammen.*
+* *Führen Sie die Leads auf, die in den letzten 7 Tagen am Programm „Produkteinführung im 3. Quartal“ teilgenommen haben, und fassen Sie zusammen, aus welchen Branchen sie stammen.*
 * *Überprüfen Sie, ob die intelligente Kampagne „Willkommensreihe“ derzeit aktiv ist, und sagen Sie mir, wie viele Personen daran beteiligt sind.*
-* *Finden Sie das Formular auf unserer Preisseite und sagen Sie mir, welche Felder als Pflichtfelder markiert sind.*
-* *Fügen Sie den Lead mit E-Mail-`jane@example.com` zur statischen Liste &quot;VIP-Kunden“ hinzu.*
-* *Fassen Sie die Leistung jeder E-Mail im Programm „Frühling-Newsletter“ zusammen.*
+* *Suchen Sie das Formular, das auf unserer Preisseite verwendet wird, und teilen Sie mir mit, welche Felder als Pflichtfelder markiert sind.*
+* *Lead mit E-Mail-Adresse `jane@example.com` zur statischen Liste &quot;VIP-Kunden“ hinzufügen.*
+* *Die Leistung jeder E-Mail im Programm „Frühling-Newsletter“ zusammenfassen.*
 
 <!--
 
