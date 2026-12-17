@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: cb90aa39325068566e17bbb102969a537e527dc2
+source-git-commit: 76135cf3f4591ad9462c59ba780abd5fd492f8cf
 workflow-type: tm+mt
-source-wordcount: '4353'
-ht-degree: 14%
+source-wordcount: '4415'
+ht-degree: 13%
 ---
 # Veeva Vault-Module
 
@@ -75,12 +75,12 @@ Um Veeva Vault-Module verwenden zu können, benötigen Sie ein Veeva Vault-Konto
 
 Sie können direkt aus einem Veeva Vault-Modul heraus eine Verbindung zu Ihrem Veeva Vault-Konto herstellen.
 
-Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder eine OAuth2-Authentifizierung verwendet werden soll.
+Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder eine OAuth2-Authentifizierung verwendet werden soll. Es gibt zwei OAuth2-Verbindungstypen. Eine verwendet den Grant-Typ „Client-Anmeldeinformationen“ und die andere den Grant-Typ „Autorisierungs-Code“.
 
 ### Verbinden von mit Veeva Vault mithilfe eines Benutzernamens und Kennworts
 
-1. Klicken Sie in einem beliebigen Veeva Vault-Modul **Hinzufügen** neben dem Feld Verbindung .
-1. Wählen Sie im Feld **Verbindungstyp** die Option `Veeva Username Password`.
+1. Klicken Sie in einem beliebigen Veeva-Vault-Modul auf **Hinzufügen** neben dem Feld Verbindung .
+1. Wählen Sie im Feld **Verbindungstyp** `Veeva Username Password` aus.
 1. Füllen Sie die folgenden Felder aus.
 
    <table style="table-layout:auto"> 
@@ -105,7 +105,7 @@ Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder ein
       </tr>
       <tr> 
        <td role="rowheader">Vault-DNS</td> 
-       <td>Geben Sie Ihr Veeva Vault-DNS (Domain-Name) ein.</p><p>Um Ihr Veeva Vault-DNS zu finden, überprüfen Sie die URL, die Sie für den Zugriff auf Veeva Vault verwenden.</p>Im URL-<code>https://my-dns.veevavault.com</code> wird beispielsweise der DNS <code>my-dns</code>. Sie müssen nicht die gesamte URL eingeben.</td> 
+       <td>Geben Sie Ihr Veeva Vault-DNS (Domain-Name) ein.</p><p>Um Ihr Veeva Vault-DNS zu finden, überprüfen Sie die URL, die Sie für den Zugriff auf Veeva Vault verwenden.</p>In der URL <code>https://my-dns.veevavault.com</code> lautet der DNS beispielsweise <code>my-dns</code>. Sie müssen nicht die gesamte URL eingeben.</td> 
       </tr> 
      </tbody> 
     </table>
@@ -114,8 +114,15 @@ Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder ein
 
 ### Verbinden mit Veeva Vault mithilfe der OAuth2-Authentifizierung
 
-1. Klicken Sie in einem beliebigen Veeva Vault-Modul **Hinzufügen** neben dem Feld Verbindung .
-1. Wählen Sie im Feld **Verbindungstyp** die Option `Veeva Oauth 2`.
+Es gibt zwei OAuth2-Verbindungstypen für Veeva Vault. Select : Der Verbindungstyp, der Ihren Authentifizierungsanforderungen entspricht:
+
+* `Veeva Oauth 2`: Verwendet den Grant-Typ „Client-Anmeldeinformationen“.
+* `Veeva Oauth 2 (authorization code)`: Verwendet den Gewährungstyp des Autorisierungs-Codes.
+
+Die Felder sind für beide Verbindungstypen gleich.
+
+1. Klicken Sie in einem beliebigen Veeva-Vault-Modul auf **Hinzufügen** neben dem Feld Verbindung .
+1. Wählen Sie im Feld **Verbindungstyp** `Veeva Oauth 2` oder `Veeva Oauth 2 (authorization code)` aus.
 1. Füllen Sie die folgenden Felder aus.
 
    <table style="table-layout:auto"> 
@@ -128,8 +135,8 @@ Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder ein
       </tr> 
       <tr> 
        <td role="rowheader">Autorisierungsserveranbieter</td> 
-       <td> <p>Wählen Sie den Anbieter aus, den Sie für diese Authentifizierung verwenden möchten.</p> 
-       <p><b>HINWEIS:</b> Der Veeva Vault verwendet Azure AD-Client-Anmeldeinformationen, wenn Azure als Autorisierungs-Server-Anbieter ausgewählt wird.</p>
+       <td> <p>Select : Der Anbieter, den Sie für diese Authentifizierung verwenden möchten.</p> 
+       <p><b>HINWEIS:</b> Der Veeva Vault verwendet Azure AD-Client-Anmeldeinformationen, wenn Azure als Autorisierungs-Server-Anbieter ausgewählt ist.</p>
        </td> 
       </tr> 
       <tr> 
@@ -139,7 +146,7 @@ Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder ein
       <tr>
         <td role="rowheader">Umfang</td>
         <td>
-          <p>Geben Sie den Bereich für diese Verbindung ein. Der Bereich muss wie <code>{Application ID URI}/.default</code> formatiert sein. Der Anwendungs-ID-URI muss zu der Ressource oder dem Programm gehören, die bzw. das die Berechtigungen bereitstellt.</p>
+          <p>Geben Sie den Bereich für diese Verbindung ein. Der Bereich muss als <code>{Application ID URI}/.default</code> formatiert sein. Der Anwendungs-ID-URI muss zu der Ressource oder dem Programm gehören, die bzw. das die Berechtigungen bereitstellt.</p>
         </td>
       </tr>
       <tr>
@@ -168,7 +175,7 @@ Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder ein
       </tr>
       <tr> 
        <td role="rowheader">Vault-DNS</td> 
-       <td>Geben Sie Ihr Veeva Vault-DNS (Domain-Name) ein.</p><p>Um Ihr Veeva Vault-DNS zu finden, überprüfen Sie die URL, die Sie für den Zugriff auf Veeva Vault verwenden.</p>Im URL-<code>https://my-dns.veevavault.com</code> wird beispielsweise der DNS <code>my-dns.veevavault.com</code>. </td> 
+       <td>Geben Sie Ihr Veeva Vault-DNS (Domain-Name) ein.</p><p>Um Ihr Veeva Vault-DNS zu finden, überprüfen Sie die URL, die Sie für den Zugriff auf Veeva Vault verwenden.</p>In der URL <code>https://my-dns.veevavault.com</code> lautet der DNS beispielsweise <code>my-dns.veevavault.com</code>. </td> 
       </tr> 
       <tr>
         <td role="rowheader">Ihre Sitzungsablaufzeit in Minuten</td>
@@ -234,11 +241,11 @@ Dieses Modul erstellt ein einzelnes Dokument, einen einzelnen Binder oder eine e
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument, einen Binder oder eine Vorlage erstellen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob ein Dokument, ein Binder oder eine Vorlage erstellt werden soll.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader">  <p>Felder auswählen</p> </td> 
-   <td> <p>Wählen Sie die Felder aus, für die Sie Daten eingeben möchten, und geben Sie dann die Daten in diese Felder ein.</td> 
+   <td role="rowheader">  <p>Select-Felder</p> </td> 
+   <td> <p>Select erstellt die Felder, für die Sie Daten eingeben möchten, und gibt diese Daten in die Felder ein.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -261,7 +268,7 @@ Dieses Aktionsmodul erstellt eine Beziehung zwischen zwei Dokumenten
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Wählen Sie die ID der Version aus, für die Sie eine Beziehung erstellen möchten, oder ordnen Sie sie zu.</td> 
+   <td> <p>Select erstellen oder die ID der Version zuordnen, für die Sie eine Beziehung erstellen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Zieldokument-ID</p> </td> 
@@ -309,7 +316,7 @@ Mit diesem Aktionsmodul können Sie bis zu 500 Anmerkungen erstellen.
  <tbody> 
   <tr> 
    <td role="rowheader">Anmerkungstyp </td> 
-   <td> <p>Wählen Sie den Typ der Anmerkung aus, die Sie erstellen möchten.</p> </td> 
+   <td> <p>Select : Der Typ der Anmerkung, die Sie erstellen möchten.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
@@ -341,11 +348,11 @@ Mit diesem Aktionsmodul können Sie bis zu 500 Anmerkungen erstellen.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Referenz</p> </td> 
-   <td> <p>Mit einem Verweis kann die Anmerkung auf eine externe Quelle verweisen. Klicken Sie für jeden Verweis, den Sie der Anmerkung hinzufügen möchten<b> auf „Element hinzufügen</b> und geben Sie den Typ, die Dokumentversions-ID und eine Anmerkung des Verweises ein.</p> </td> 
+   <td> <p>Mit einem Verweis kann die Anmerkung auf eine externe Quelle verweisen. Klicken Sie für jeden Verweis, den Sie der Anmerkung hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Typ, die Dokumentversions-ID und eine Anmerkung des Verweises ein.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader"> <p>Felder auswählen</p> </td> 
-   <td> <p>Wählen Sie die Felder aus, für die Sie Werte angeben möchten, und geben Sie dann die Werte in die einzelnen Felder ein. Die verfügbaren Felder hängen vom Anmerkungstyp ab.</p> </td> 
+   <td role="rowheader"> <p>Select-Felder</p> </td> 
+   <td> <p>Select erstellt die Felder, für die Sie Werte angeben möchten, und gibt dann die Werte in die einzelnen Felder ein. Die verfügbaren Felder hängen vom Anmerkungstyp ab.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -365,7 +372,7 @@ Dieses Modul erstellt mehrere Dokumente oder Vorlagen mithilfe einer CSV-Datei.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie Vorlagen oder Dokumente erstellen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob Vorlagen oder Dokumente erstellt werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Dateidaten</p> </td> 
@@ -388,7 +395,7 @@ Dieses Aktionsmodul konfiguriert mehrere Dokumentbeziehungen.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Eingabetyp</p> </td> 
-   <td> <p>Wählen Sie den Typ der Eingabe aus, den Sie zum Erstellen dieser Beziehungen bereitstellen.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select : Die Art der Eingabe, die Sie zum Erstellen dieser Beziehungen bereitstellen.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Dateidaten</p> </td> 
@@ -396,7 +403,7 @@ Dieses Aktionsmodul konfiguriert mehrere Dokumentbeziehungen.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Beziehungsdaten</p> </td> 
-   <td> <p>Wenn Sie JSON verwenden, klicken Sie für jede Beziehung, die Sie hinzufügen möchten, auf <b>Element hinzufügen</b> und füllen Sie die Daten aus, die in <a href="#relationship-fields" class="MCXref xref">Beziehungsfelder</a> in diesem Artikel beschrieben sind.</p> </td> 
+   <td> <p>Wenn Sie JSON verwenden, klicken Sie für jede Beziehung, die Sie hinzufügen möchten, auf <b>Element hinzufügen</b> und füllen Sie die Daten aus, die in <a href="#relationship-fields" class="MCXref xref">Beziehungsfeldern</a> in diesem Artikel beschrieben sind.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -452,11 +459,11 @@ Dieses Modul löscht ein einzelnes Dokument, einen Binder oder eine Vorlage.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument, einen Binder oder eine Vorlage löschen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob ein Dokument, ein Binder oder eine Vorlage gelöscht werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Dokument-ID/Binder-ID/Vorlagenname</p> </td> 
-   <td> <p>Wählen Sie das Element aus, das Sie löschen möchten.</td> 
+   <td> <p>Select : Das Element, das Sie löschen möchten.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -479,7 +486,7 @@ Dieses Aktionsmodul löscht eine Beziehung aus einem Dokument
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Wählen Sie die ID der Version aus, für die Sie eine Beziehung löschen möchten, oder ordnen Sie sie zu.</td> 
+   <td> <p>Select erstellen oder die ID der Version zuordnen, für die Sie eine Beziehung löschen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Beziehungs-ID</p> </td> 
@@ -502,7 +509,7 @@ Dieses Aktionsmodul löscht Anmerkungen. Der Benutzer muss über die Berechtigun
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Anmerkungen</p> </td> 
-   <td> <p>Klicken Sie für jede Anmerkung, die Sie löschen möchten<b> auf „Element hinzufügen</b> und geben Sie die folgenden Felder ein.</p> </td> 
+   <td> <p>Klicken Sie für jede Anmerkung, die Sie löschen möchten, auf <b>Element hinzufügen</b> und geben Sie die folgenden Felder ein.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID</p> </td> 
@@ -529,7 +536,7 @@ Dieses Aktionsmodul löscht Beziehungen aus mehreren Dokumenten
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Eingabetyp</p> </td> 
-   <td> <p>Wählen Sie den Typ der Eingabe aus, die Sie zum Löschen dieser Beziehungen bereitstellen.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select : Die Art der Eingabe, die Sie zum Löschen dieser Beziehungen bereitstellen.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Dateidaten</p> </td> 
@@ -556,11 +563,11 @@ Dieses Modul lädt ein Dokument, eine Dokumentversion oder eine Vorlage aus Veev
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument oder eine Vorlage herunterladen möchten.</p> </td> 
+   <td> <p>Select Ob Sie ein Dokument oder eine Vorlage herunterladen möchten.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Download-Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument oder eine Dokumentversion herunterladen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob Sie ein Dokument oder eine Dokumentversion herunterladen möchten.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Dokument-ID/Vorlagenname</p> </td> 
@@ -591,7 +598,7 @@ Dieses Modul exportiert von Ihnen angegebene Dokumente, einschließlich Quellen,
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument, einen Binder oder eine Vorlage löschen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob ein Dokument, ein Binder oder eine Vorlage gelöscht werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Quelle</p> </td> 
@@ -626,11 +633,11 @@ Dieses Modul ruft Metadaten für ein einzelnes Dokument, einen Binder oder eine 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie Daten für ein Dokument, einen Binder oder eine Vorlage abrufen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob Daten für ein Dokument, einen Binder oder eine Vorlage abgerufen werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Dokument-ID/Binder-ID/Vorlagenname</p> </td> 
-   <td> <p>Wählen Sie die Felder aus, für die Sie Daten abrufen möchten.</td> 
+   <td> <p>Select : Die Felder, für die Sie Daten abrufen möchten.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -649,11 +656,11 @@ Dieses Modul ruft Anmerkungen aus einer bestimmten Dokumentversion ab. Sie könn
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Dokument-ID</p> </td> 
-   <td> <p>Wählen Sie das Dokument aus, für das Sie Anmerkungen abrufen möchten, oder ordnen Sie es zu. </p> </td> 
+   <td> <p>Select oder ordnen Sie das Dokument zu, für das Sie Anmerkungen abrufen möchten. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Wählen Sie die ID der Version aus, für die Sie Anmerkungen abrufen möchten, oder ordnen Sie sie zu.</td> 
+   <td> <p>Select erstellen oder die ID der Version zuordnen, für die Sie Anmerkungen abrufen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Maximale Anzahl der zurückgegebenen Anmerkungen</td> 
@@ -676,11 +683,11 @@ Dieses Modul ruft alle Beziehungen für ein Dokument ab.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Dokument-ID</p> </td> 
-   <td> <p>Wählen Sie das Dokument aus, für das Sie Beziehungen abrufen möchten, oder ordnen Sie es zu. </p> </td> 
+   <td> <p>Select oder ordnen Sie das Dokument zu, für das Sie Beziehungen abrufen möchten. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Wählen Sie die ID der Version aus, für die Sie Beziehungen abrufen möchten, oder ordnen Sie sie zu.</td> 
+   <td> <p>Select erstellen oder die ID der Version zuordnen, für die Sie Beziehungen abrufen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Maximale Anzahl an zurückgegebenen Beziehungen</td> 
@@ -703,19 +710,19 @@ Dieses Modul initiiert Aktionen für Dokumente und Binder, z. B. das Senden eine
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie eine Aktion auf einem Dokument oder einem Binder durchführen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob eine Aktion für ein Dokument oder einen Binder ausgeführt werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Dokument/Binder</p> </td> 
-   <td> <p>Wählen Sie das Dokument oder den Binder aus, für das bzw. den Sie die Aktion durchführen möchten.</td> 
+   <td> <p>Select : Das Dokument oder der Binder, für das bzw. den Sie die Aktion ausführen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Dokumentversion/-binderversion</p> </td> 
-   <td> <p>Wählen Sie das Dokument oder den Binder aus, für das bzw. den Sie die Aktion durchführen möchten.</td> 
+   <td> <p>Select : Das Dokument oder der Binder, für das bzw. den Sie die Aktion ausführen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Aktion</p> </td> 
-   <td> <p>Wählen Sie die Aktion aus, die mit dem Dokument oder dem Binder durchgeführt werden soll.</td> 
+   <td> <p>Select : Die Aktion, die mit dem Dokument oder dem Binder ausgeführt werden soll.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -734,7 +741,7 @@ Dieses Modul listet alle Dokumente des ausgewählten Typs auf.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Dokumente, Ordner oder Vorlagen aufgelistet werden sollen.</p> </td> 
+   <td> <p>Select Gibt an, ob Dokumente, Ordner oder Vorlagen aufgelistet werden sollen.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Maximale Anzahl an zurückgegebenen Ergebnissen</td> 
@@ -795,7 +802,7 @@ Dieses Modul aktualisiert mehrere Dokumente oder Vorlagen mithilfe einer CSV-Dat
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Auswählen, ob Vorlagen oder Dokumente erstellt werden sollen</p> </td> 
+   <td> <p>Select Ob Sie Vorlagen oder Dokumente erstellen möchten</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Dateidaten</p> </td> 
@@ -818,7 +825,7 @@ Dieses Modul aktualisiert ein einzelnes Dokument, einen Binder oder eine Vorlage
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob Sie ein Dokument, eine Dokumentversion, einen Binder oder eine Vorlage erstellen möchten.</p> </td> 
+   <td> <p>Select Gibt an, ob ein Dokument, eine Dokumentversion, ein Binder oder eine Vorlage erstellt werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID/Name</p> </td> 
@@ -829,8 +836,8 @@ Dieses Modul aktualisiert ein einzelnes Dokument, einen Binder oder eine Vorlage
    <td> <p>Geben Sie die ID oder den Namen des Objekts ein, das Sie aktualisieren möchten, oder ordnen Sie sie zu.</p> </td> 
   </tr> 
    <tr> 
-   <td role="rowheader">  <p>Felder auswählen</p> </td> 
-   <td> <p>Wählen Sie die Felder aus, für die Sie Daten eingeben möchten, und geben Sie dann die Daten in diese Felder ein.</td> 
+   <td role="rowheader">  <p>Select-Felder</p> </td> 
+   <td> <p>Select erstellt die Felder, für die Sie Daten eingeben möchten, und gibt diese Daten in die Felder ein.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -857,7 +864,7 @@ Dieses Modul erstellt, kopiert oder tief kopiert einen einzelnen Objektdatensatz
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob ein Datensatz erstellt oder kopiert werden soll oder ob ein Datensatz tief kopiert werden soll.</p> </td> 
+   <td> <p>Select : Gibt an, ob ein Datensatz erstellt oder kopiert oder ob ein Datensatz tief kopiert werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Migrationsmodus</td> 
@@ -896,15 +903,15 @@ Dieses Modul löscht oder kaskadiert einen einzelnen Objektdatensatz. Durch das 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob ein Datensatz gelöscht oder kaskadierend gelöscht werden soll.</p> </td> 
+   <td> <p>Select - Gibt an, ob ein Datensatz gelöscht oder kaskadierend gelöscht werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Objektname</td> 
-   <td>Wählen Sie das Objekt aus, das Sie löschen möchten.</td> 
+   <td>Select : Das Objekt, das Sie löschen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Eintrags-ID</td> 
-   <td>Wählen Sie die ID des Datensatzes aus, den Sie löschen möchten.</td> 
+   <td>Select : Die ID des Datensatzes, den Sie löschen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Externe ID</td> 
@@ -927,11 +934,11 @@ Dieses Modul ruft Metadaten ab, die für einen bestimmten Objektdatensatz in Ihr
   </tr> 
   <tr> 
    <td role="rowheader">Objektname</td> 
-   <td>Wählen Sie das Objekt aus, für das Sie Metadaten abrufen möchten.</td> 
+   <td>Select : Das Objekt, für das Sie Metadaten abrufen möchten.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Eintrags-ID</td> 
-   <td>Wählen Sie die ID des Datensatzes aus, für den Sie Metadaten abrufen möchten.</td> 
+   <td>Select : Die ID des Datensatzes, für den Sie Metadaten abrufen möchten.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -950,7 +957,7 @@ Dieses Modul ruft alle Vault-Objekte im authentifizierten Vault ab.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Lokalisierte Kennzeichnungen abrufen</p> </td> 
-   <td> <p>Wählen Sie Ja , um lokalisierte (übersetzte) Zeichenfolgen für die Felder label und label_plural abzurufen.</p> </td> 
+   <td> <p>Select Ja, um lokalisierte (übersetzte) Zeichenfolgen für die Objektfelder label und label_plural abzurufen.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Maximale Anzahl an zurückgegebenen Ergebnissen</td> 
@@ -975,7 +982,7 @@ Dieses Modul erstellt, kopiert oder tief kopiert einen einzelnen Objektdatensatz
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Wählen Sie aus, ob ein Datensatz erstellt oder kopiert werden soll oder ob ein Datensatz tief kopiert werden soll.</p> </td> 
+   <td> <p>Select : Gibt an, ob ein Datensatz erstellt oder kopiert oder ob ein Datensatz tief kopiert werden soll.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Migrationsmodus</td> 
@@ -991,15 +998,15 @@ Dieses Modul erstellt, kopiert oder tief kopiert einen einzelnen Objektdatensatz
   </tr> 
   <tr> 
    <td role="rowheader">Eintrags-ID</td> 
-   <td>Kennung des zu aktualisierenden Eintrags auswählen.</td> 
+   <td>Select : Die ID des zu aktualisierenden Datensatzes.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Land</td> 
-   <td>Geben Sie den Lebenszyklusstatus des Datensatzes an, wenn <code>X-VaultAPI-MigrationMode</code> auf „true“ gesetzt ist.</td> 
+   <td>Lebenszyklusstatus des Datensatzes angeben, wenn <code>X-VaultAPI-MigrationMode</code> auf „true“ gesetzt ist.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Statuslabel</td> 
-   <td>Geben Sie den Lebenszyklusstatustyp des Datensatzes an, wenn <code>X-VaultAPI-MigrationMode</code> auf „true“ gesetzt ist. Verwenden Sie das Format <code>base:object_lifecycle:</code> gefolgt vom Objektstatustyp .</td> 
+   <td>Geben Sie den Lebenszyklusstatustyp des Datensatzes an, wenn <code>X-VaultAPI-MigrationMode</code> auf „true“ gesetzt ist. Verwenden Sie das Format <code>base:object_lifecycle:</code>, gefolgt vom Objektstatustyp.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Datensatzfelder</td> 
@@ -1089,7 +1096,7 @@ Dieses Modul erstellt einen Ladevorgang und lädt einen Satz von Datendateien.
   </tr> 
   <tr> 
    <td role="rowheader">Keine Trigger</td> 
-   <td>Wählen Sie Ja aus, um Trigger bei Datensätzen oder Dokumenten zu umgehen.</td> 
+   <td>Select Ja, um Datensatz- oder Dokument-Trigger zu umgehen.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1116,7 +1123,7 @@ Dieses Aktionsmodul ruft ein Protokoll der Ergebnisse des Ladevorgangs ab.
   </tr> 
   <tr> 
    <td role="rowheader">Typ</td> 
-   <td> <p>Wählen Sie aus, ob erfolgreiche oder fehlgeschlagene Aufträge abgerufen werden sollen.</p> </td> 
+   <td> <p>Select Ob Sie erfolgreiche oder fehlgeschlagene Aufträge abrufen möchten.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -1137,7 +1144,7 @@ Dieses Modul gibt eine Liste von Dateien und Ordnern für den angegebenen Pfad z
   </tr> 
   <tr> 
    <td role="rowheader">Persönlichen Ordner auswählen</td> 
-   <td>Wählen Sie den Basisordner aus, in dem die Elemente aufgelistet werden sollen.</td> 
+   <td>Select : Der Basisordner, in dem Elemente aufgelistet werden sollen.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Bestellung</td> 
@@ -1145,7 +1152,7 @@ Dieses Modul gibt eine Liste von Dateien und Ordnern für den angegebenen Pfad z
   </tr> 
   <tr> 
    <td role="rowheader">Keine Trigger</td> 
-   <td>Wählen Sie Ja aus, um Trigger bei Datensätzen oder Dokumenten zu umgehen.</td> 
+   <td>Select Ja, um Datensatz- oder Dokument-Trigger zu umgehen.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1171,7 +1178,7 @@ Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-A
   </tr> 
   <tr> 
    <td role="rowheader">URL</td> 
-   <td>Geben Sie einen Pfad relativ zu <code>baseurl/api/v</code> ein.  Beispiel: <code>/objects/documents</code>. <code>baseurl/api/v/</code> nicht einschließen, da es bereits eingeschlossen ist.</td> 
+   <td>Geben Sie einen Pfad relativ zu <code>baseurl/api/v</code> ein.  Beispiel: <code>/objects/documents</code>. <code>baseurl/api/v/</code> nicht einschließen, da sie bereits eingeschlossen ist.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Methode</td> 
@@ -1187,7 +1194,7 @@ Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-A
   </tr> 
   <tr> 
    <td role="rowheader">Texttyp</td> 
-   <td> <p>Wählen Sie den Texttyp aus, den Sie mit der Anfrage senden möchten:</p>
+   <td> <p>Select : Der Texttyp, den Sie mit der Anfrage senden möchten:</p>
      <ul>
        <li><code>urlencoded</code></li>
        <li><code>multipart_form_data</code></li>
@@ -1210,7 +1217,7 @@ Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-A
 
 #### Erstellen eines benutzerdefinierten API-Aufrufs (veraltet)
 
-Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-API durch. Dieses Modul unterstützt nur den `raw`. Um andere Textkörpertypen zu verwenden, verwenden Sie das [Erstellen eines benutzerdefinierten API-Aufrufs](#make-a-custom-api-call).
+Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-API durch. Dieses Modul unterstützt nur den Typ `raw` Hauptteil. Um andere Textkörpertypen zu verwenden, verwenden Sie das Modul [Benutzerdefinierten API-Aufruf durchführen](#make-a-custom-api-call).
 
 <table style="table-layout:auto"> 
  <col> 
@@ -1222,7 +1229,7 @@ Dieses Aktionsmodul führt einen benutzerdefinierten Aufruf an die Veeva Vault-A
   </tr> 
   <tr> 
    <td role="rowheader">URL</td> 
-   <td>Geben Sie einen Pfad relativ zu <code>baseurl/api/v</code> ein.  Beispiel: <code>/objects/documents</code>. <code>baseurl/api/v/</code> nicht einschließen, da es bereits eingeschlossen ist.</td> 
+   <td>Geben Sie einen Pfad relativ zu <code>baseurl/api/v</code> ein.  Beispiel: <code>/objects/documents</code>. <code>baseurl/api/v/</code> nicht einschließen, da sie bereits eingeschlossen ist.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Methode</td> 
@@ -1260,7 +1267,7 @@ Dieses Modul führt eine Abfrage mit Vault Query Language (VQL) durch.
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Typ</p> </td> 
-   <td> <p>Auswählen, ob Vorlagen oder Dokumente erstellt werden sollen</p> </td> 
+   <td> <p>Select Ob Sie Vorlagen oder Dokumente erstellen möchten</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Dateidaten</p> </td> 
@@ -1283,7 +1290,7 @@ Dieses Modul gibt Daten aus Audit-Protokollen zurück
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Prüfungstyp</p> </td> 
-   <td> <p>Wählen Sie den Audittyp aus, für den Sie Daten abrufen möchten.</p> </td> 
+   <td> <p>Select : Der Audittyp, für den Sie Daten abrufen möchten.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Startdatum</p> </td> 
@@ -1295,7 +1302,7 @@ Dieses Modul gibt Daten aus Audit-Protokollen zurück
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Ergebnis-URL </p> </td> 
-   <td> <p>Wählen Sie CSV aus, wenn Sie eine URL zum Herunterladen einer CSV-Datei des Ergebnisses abrufen möchten.</p> </td> 
+   <td> <p>Select CSV, wenn Sie eine URL zum Herunterladen einer CSV-Datei des Ergebnisses abrufen möchten.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Maximale Anzahl an zurückgegebenen Ergebnissen</td> 
