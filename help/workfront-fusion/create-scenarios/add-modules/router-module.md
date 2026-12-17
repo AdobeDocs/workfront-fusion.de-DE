@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '1869'
+source-wordcount: '1882'
 ht-degree: 6%
 ---
 # Hinzufügen eines Router-Moduls und Konfigurieren von Routen
@@ -64,10 +64,10 @@ Sie müssen ein Router-Modul hinzufügen, bevor Sie Routen konfigurieren.
 
 ### Hinzufügen eines Router-Moduls zu einem Szenario in der neuen -Version (empfohlen)
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie einen Router hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie einen Router hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
-1. Bewegen Sie den Mauszeiger über die rechte Kante des Moduls, nach dem Sie den Router hinzufügen möchten, und klicken Sie dann auf **[!UICONTROL Weitere Module hinzufügen]** wenn es angezeigt wird. Wählen Sie in der sich öffnenden Liste die Kategorie **[!UICONTROL Integriert]** und dann **[!UICONTROL Flusssteuerung]** > **[!UICONTROL Router]**.
+1. Bewegen Sie den Mauszeiger über die rechte Kante des Moduls, nach dem Sie den Router hinzufügen möchten, und klicken Sie dann auf **[!UICONTROL Weiteres Modul hinzufügen]**, wenn es angezeigt wird. Wählen Sie in der sich öffnenden Liste die Kategorie **[!UICONTROL Integriert]** und dann **[!UICONTROL Flusssteuerung]** > **[!UICONTROL Router]** aus.
 
    ODER
 
@@ -84,7 +84,7 @@ Sie müssen ein Router-Modul hinzufügen, bevor Sie Routen konfigurieren.
 
    ODER
 
-   Klicken Sie auf das **Auto-align**-Symbol ![Auto-align-Symbol](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/assets/auto-align-icon-new.png) im Bereich Steuerelemente.
+   Klicken Sie auf das Symbol **Automatische Ausrichtung** ![Symbol für automatische Ausrichtung](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/assets/auto-align-icon-new.png) im Bereich Steuerelemente.
 
    Die Routen sind in der Reihenfolge ihrer Ausführung angeordnet. Die Top-Route wird zuerst ausgeführt.
 
@@ -93,13 +93,13 @@ Sie müssen ein Router-Modul hinzufügen, bevor Sie Routen konfigurieren.
 
    Deaktivierte Routen zeigen graue Punkte, die vom Router zum ersten Modul auf der Route führen, und zeigen das Symbol für deaktivierte Routen ![Symbol für deaktivierte Routen](assets/disabled-route-icon.png) auf dem Titel an.
 
-1. (Optional und bedingt) Um eine deaktivierte Route zu aktivieren, klicken Sie auf das Symbol „Deaktivierte Route![&#x200B; auf &#x200B;](assets/disabled-route-icon.png) Routenbeschriftung.
-1. Fahren Sie [Hinzufügen eines Filters zu einer Route in der neuen -Version](#add-a-filter-to-a-route-in-the-new-experience-recommended) fort.
+1. (Optional und bedingt) Um eine deaktivierte Route zu aktivieren, klicken Sie auf das Symbol „Deaktivierte Route“ ![Deaktiviertes Routensymbol](assets/disabled-route-icon.png) auf der Routenbeschriftung.
+1. Fahren Sie fort mit [Hinzufügen eines Filters zu einer Route in der neuen -Version](#add-a-filter-to-a-route-in-the-new-experience-recommended).
 
 ### Hinzufügen eines Router-Moduls zu einem Szenario in der klassischen -Version
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie einen Router hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie einen Router hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie im Szenario-Editor auf den rechten Griff des Moduls, nach dem Sie den Router hinzufügen möchten, und wählen Sie dann **[!UICONTROL Flusssteuerung]** > **Router** in der angezeigten Modulliste.
 
@@ -123,7 +123,7 @@ Sie müssen ein Router-Modul hinzufügen, bevor Sie Routen konfigurieren.
 
    Die Routen sind in der Reihenfolge ihrer Ausführung angeordnet. Die Top-Route wird zuerst ausgeführt.
 
-1. (Optional) Um die Routenreihenfolge zu ändern, klicken Sie mit der rechten Maustaste auf das Router-Modul und wählen **Routen** bestellen“. Ziehen Sie die Routen per Drag-and-Drop in die gewünschte Reihenfolge. Routen werden durch das erste Modul markiert, das dem Router folgt (das erste Modul der Route).
+1. (Optional) Um die Routenreihenfolge zu ändern, klicken Sie mit der rechten Maustaste auf das Routermodul und wählen Sie **Routen sortieren**. Ziehen Sie die Routen per Drag-and-Drop in die Reihenfolge, in der sie ausgeführt werden sollen. Routen werden durch das erste Modul markiert, das dem Router folgt (das erste Modul der Route).
 
    ![Bestellroute](assets/order-routes.png)
 
@@ -131,8 +131,8 @@ Sie müssen ein Router-Modul hinzufügen, bevor Sie Routen konfigurieren.
 
    Deaktivierte Routen zeigen graue Punkte, die vom Router zum ersten Modul auf der Route führen, und zeigen das Symbol für deaktivierte Routen ![Symbol für deaktivierte Routen](assets/disabled-route-icon.png) auf dem Titel an.
 
-1. (Optional und bedingt) Um eine deaktivierte Route zu aktivieren, klicken Sie auf das Symbol „Deaktivierte Route![&#x200B; auf &#x200B;](assets/disabled-route-icon.png) Routenbeschriftung.
-1. Fahren Sie [In der klassischen -Version mit dem Schritt Filter zu einer Route hinzufügen &#x200B;](#add-a-filter-to-a-route-in-the-classic-experience).
+1. (Optional und bedingt) Um eine deaktivierte Route zu aktivieren, klicken Sie auf das Symbol „Deaktivierte Route“ ![Deaktiviertes Routensymbol](assets/disabled-route-icon.png) auf der Routenbeschriftung.
+1. Fahren Sie fort mit [Hinzufügen eines Filters zu einer Route in der klassischen Version](#add-a-filter-to-a-route-in-the-classic-experience).
 
 ## Hinzufügen eines Filters zu einer Route
 
@@ -140,48 +140,48 @@ Sie können nach dem Router-Modul einen Filter für eine Route einfügen, um Pak
 
 Wenn Daten den Filter mehrerer Routen übergeben, werden die Daten von beiden Routen verarbeitet. Die Top-Route verarbeitet die Daten zuerst.
 
-Router mit Filtern zeigen das Filtersymbol ![Filtersymbol) &#x200B;](assets/fusion-scenario-filter-icon.png) Routenbeschriftung an.
+Router mit Filtern zeigen das Filtersymbol ![Filtersymbol](assets/fusion-scenario-filter-icon.png) auf der Routenbezeichnung an.
 
 * [Hinzufügen eines Filters zu einer Route in der neuen -Version (empfohlen)](#add-a-filter-to-a-route-in-the-new-experience-recommended)
 * [Hinzufügen eines Filters zu einer Route in der klassischen Benutzeroberfläche](#add-a-filter-to-a-route-in-the-classic-experience)
 
 ### Hinzufügen eines Filters zu einer Route in der neuen -Version (empfohlen)
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie einen Filter hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie einen Filter hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie mit der linken Maustaste auf den Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
 
-   Das **[!UICONTROL Filter einrichten]** wird direkt geöffnet.
+   Das Fenster **[!UICONTROL Filter einrichten]** wird direkt geöffnet.
 
 1. Fügen Sie im Feld Titel des angezeigten Bedienfelds einen Titel hinzu. Diese Beschriftung wird im Szenario angezeigt.
 1. Filterbedingungen konfigurieren.
 
    Weitere Informationen finden Sie unter [Hinzufügen eines Filters zu einem Szenario](/help/workfront-fusion/create-scenarios/add-modules/add-a-filter-to-a-scenario.md).
 
-   ![Einrichten eines Filters für eine Route](assets/new-filter-specific-user.png)
+   ![Filter für eine Route einrichten](assets/new-filter-specific-user.png)
 
-1. Klicken Sie **[!UICONTROL OK]**, um die Filtereinstellungen zu speichern.
+1. Klicken Sie auf **[!UICONTROL OK]**, um die Filtereinrichtung zu speichern.
 1. (Bedingt) Wenn der Filtername zu lang ist, um in die Beschriftung zu passen, bewegen Sie den Mauszeiger über die Beschriftung, um den gesamten Namen anzuzeigen.
 
-1. Fahren Sie [Konfigurieren einer Ausweichroute in der neuen -Version](#configure-a-fallback-route-in-the-new-experience-recommended) fort.
+1. Fahren Sie fort mit [Konfigurieren einer Fallback-Route in der neuen Version](#configure-a-fallback-route-in-the-new-experience-recommended).
 
 ### Hinzufügen eines Filters zu einer Route in der klassischen Benutzeroberfläche
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie einen Filter hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie einen Filter hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
-1. Klicken Sie auf das Schraubenschlüsselsymbol ![Schraubenschlüssel](assets/wrench-icon.png) in dem Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
-1. Wählen Sie **Filter einrichten.**
+1. Klicken Sie auf das Schraubenschlüssel-Symbol ![Schraubenschlüssel](assets/wrench-icon.png) in dem Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
+1. Select **Filter einrichten.**
 1. Fügen Sie im Feld Titel des angezeigten Bedienfelds einen Titel hinzu. Diese Beschriftung wird im Szenario angezeigt.
 1. Filterbedingungen konfigurieren.
 
    Weitere Informationen finden Sie unter [Hinzufügen eines Filters zu einem Szenario](/help/workfront-fusion/create-scenarios/add-modules/add-a-filter-to-a-scenario.md).
 
-1. Klicken Sie **[!UICONTROL OK]**, um die Filtereinstellungen zu speichern.
+1. Klicken Sie auf **[!UICONTROL OK]**, um die Filtereinrichtung zu speichern.
 1. (Bedingt) Wenn der Filtername zu lang ist, um in die Beschriftung zu passen, bewegen Sie den Mauszeiger über die Beschriftung, um den gesamten Namen anzuzeigen.
 
-1. Fahren Sie [Konfigurieren einer Ausweichroute in der klassischen &#x200B;](#configure-a-fallback-route-in-the-classic-experience)) fort.
+1. Fahren Sie fort mit [Konfigurieren einer Fallback-Route in der klassischen Version](#configure-a-fallback-route-in-the-classic-experience).
 
 ## Fallback-Route konfigurieren
 
@@ -196,39 +196,39 @@ Sie können im Filterbedienfeld eine Ausweichroute aktivieren.
 
 ### Konfigurieren einer Ausweichroute in der neuen -Version (empfohlen)
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie eine Ausweichroute hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie eine Ausweichroute hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
 1. Klicken Sie mit der linken Maustaste auf den Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
 
-   Das **[!UICONTROL Filter einrichten]** wird direkt geöffnet.
+   Das Fenster **[!UICONTROL Filter einrichten]** wird direkt geöffnet.
 
 1. Fügen Sie im Feld Titel des angezeigten Bedienfelds einen Titel hinzu. Diese Beschriftung wird im Szenario angezeigt.
 1. Aktivieren Sie das Kontrollkästchen Fallback-Route .
 
    ![Fallback-Route](assets/fallback-route-new.png)
 
-1. Klicken Sie **[!UICONTROL OK]**, um die Filtereinstellungen zu speichern.
+1. Klicken Sie auf **[!UICONTROL OK]**, um die Filtereinrichtung zu speichern.
 
-Die Beschriftung der Fallback-Route wird **Fallback** grün angezeigt.
+Die Beschriftung der Fallback-Route wird **Fallback** in grün angezeigt.
 
 ### Konfigurieren einer Fallback-Route in der klassischen Benutzeroberfläche
 
-1. Klicken Sie auf **[!UICONTROL Registerkarte]** Szenarien“ im linken Bedienfeld.
-1. Wählen Sie das Szenario aus, in dem Sie eine Ausweichroute hinzufügen möchten.
+1. Klicken Sie im linken Bedienfeld auf die Registerkarte **[!UICONTROL Szenarien]**.
+1. Select : Das Szenario, in dem Sie eine Ausweichroute hinzufügen möchten.
 1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
-1. Klicken Sie auf das Schraubenschlüsselsymbol ![Schraubenschlüssel](assets/wrench-icon.png) in dem Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
-1. Wählen Sie **Filter einrichten.**
+1. Klicken Sie auf das Schraubenschlüssel-Symbol ![Schraubenschlüssel](assets/wrench-icon.png) in dem Pfad, in dem Sie einen Filter festlegen möchten. Dies ist der Pfad zwischen dem Router-Modul und dem ersten Modul der Route.
+1. Select **Filter einrichten.**
 1. Fügen Sie im Feld Titel des angezeigten Bedienfelds einen Titel hinzu. Diese Beschriftung wird im Szenario angezeigt.
 1. Aktivieren Sie das Kontrollkästchen Fallback-Route .
 
    ![Fallback-Route](assets/fallback-route-350x260.png)
 
-1. Klicken Sie **[!UICONTROL OK]**, um die Filtereinstellungen zu speichern.
+1. Klicken Sie auf **[!UICONTROL OK]**, um die Filtereinrichtung zu speichern.
 
 Die Ausweichroute wird im Router-Modul mit einem anderen Pfeil gekennzeichnet:
 
-![Arrow-Anmelde-Router](assets/arrow-sign-in-router-module-350x361.png)
+![Pfeiltasten beim Router anmelden](assets/arrow-sign-in-router-module-350x361.png)
 
 ## Falten eines Routers
 
@@ -243,23 +243,23 @@ In der neuen -Version können Sie einen Router falten, um dessen Routen vorüber
 
 Der gefaltete Router zeigt an, wie viele Routen und Module ausgeblendet sind, einschließlich des Schweregrads von ausgeblendeten Warnungen oder Fehlern.
 
-![Faltrouter](assets/fold-router.png)
+![Faltenrouter](assets/fold-router.png)
 
 Durch das Falten eines Routers wird nichts entfernt oder deaktiviert. Suche, Validierung, Live-Protokoll und Ausführungsverlauf erweitern automatisch einen gefalteten Router, wenn ein darin befindliches Modul angezeigt werden soll.
 
-Der Ordnerstatus wird mit dem Szenario gespeichert und funktioniert mit „Rückgängig“ und „Wiederherstellen“. Wenn Sie die Ausführung eines Szenarios überprüfen, wird immer das vollständige Szenario angezeigt.
+Der Ordnerstatus wird nur für Sie gespeichert, sodass sich das Szenario für andere Benutzer nicht ändert. Weitere Informationen finden Sie unter [Ihr eigenes Layout eines Szenarios](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#your-own-layout-of-a-scenario).<!-- BECKY CHECK ME: The previous text said the folded state is saved with the scenario and works with undo and redo. The new handoff says folding is now saved only for the user and undo/redo do not apply to layout changes. Confirm the undo/redo part for folding. --> Wenn Sie die Ausführung eines Szenarios überprüfen, wird immer das vollständige Szenario angezeigt.
 
-## Beispiel: `if/else` Anwendungsfall
+## Beispiel: Anwendungsfall `if/else`
 
 >[!BEGINSHADEBOX]
 
 Ein typischer Anwendungsfall der Ausweichroute besteht darin, den Fluss mit einer Route fortzusetzen, wenn die Bedingung erfüllt ist, und mit einer anderen Route, wenn dies nicht der Fall ist. Wie in den folgenden Schritten:
 
-In diesem Beispiel wird die erste Route mit einem Filter konfiguriert. Dies stellt die `if` dar.
+In diesem Beispiel wird die erste Route mit einem Filter konfiguriert. Dies stellt die Komponente `if` dar.
 
-![Richten Sie einen Filter in der Route ein](assets/new-filter-specific-user-unmarked.png)
+![Filter in Route einrichten](assets/new-filter-specific-user-unmarked.png)
 
-Die zweite Route ist als Ausweichroute konfiguriert. Dies stellt die `else` dar.
+Die zweite Route ist als Ausweichroute konfiguriert. Dies stellt die Komponente `else` dar.
 
 ![Fallback-Option aktivieren](assets/new-not-specific-user-unmarked.png)
 
