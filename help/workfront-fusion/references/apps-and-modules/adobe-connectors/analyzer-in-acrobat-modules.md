@@ -167,7 +167,7 @@ Dieses Modul sucht Dokumente oder ruft deren Verarbeitungsstatus ab.
    <td>Klicken Sie für jedes Dokument, das Sie suchen möchten, auf <b>Element hinzufügen</b> und geben Sie die Dokument-ID ein oder mappen Sie sie.</td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL-Sammlungs-ID]</td>
+   <td role="rowheader">[!UICONTROL -Sammlungs-ID]</td>
    <td>Geben Sie die ID der Sammlung ein, die die zu suchenden Dokumente enthält, oder ordnen Sie sie zu.</td> 
   </tr> 
   <tr> 
@@ -202,7 +202,7 @@ Dieses Modul ruft Dokumentdetails und extrahierte Attributwerte ab.
    <td>Geben Sie die ID des Dokuments ein, für das Sie die Details und extrahierten Werte abrufen möchten, oder ordnen Sie sie zu.</td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL-Sammlungs-ID]</td>
+   <td role="rowheader">[!UICONTROL -Sammlungs-ID]</td>
    <td>Geben Sie die ID der Sammlung ein, die das Dokument enthält, oder ordnen Sie sie zu.</td> 
   </tr> 
  </tbody> 
@@ -229,7 +229,7 @@ Dieses Modul lädt ein Dokument zur Verarbeitung in [!DNL Analyzer in Acrobat] h
    <td>Wählen Sie eine Quelldatei aus einem vorherigen Modul aus oder ordnen Sie den Namen und die Daten der Quelldatei zu.</td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL-Sammlungs-IDs]</td>
+   <td role="rowheader">[!UICONTROL -Sammlungs-IDs]</td>
    <td>Klicken Sie für jede Sammlung, der Sie das Dokument hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie die ID der Sammlung ein oder mappen Sie sie.</td> 
   </tr> 
  </tbody> 
@@ -266,7 +266,7 @@ Dieses Modul ruft die für die Suche verfügbaren Attributgruppen ab.
    <td>Klicken Sie für jeden Attributstatus, den Sie aus der Antwort ausschließen möchten, auf <b>Element hinzufügen</b> und geben Sie den Status ein oder ordnen Sie ihn zu. Wenn Sie keine hinzufügen, werden keine Attribute ausgeschlossen.</td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL-Sammlungs-ID]</td>
+   <td role="rowheader">[!UICONTROL -Sammlungs-ID]</td>
    <td>Geben Sie die ID (UUID) einer Sammlung ein oder ordnen Sie sie zu, um die Attribute nach folgenden Kriterien zu filtern.</td> 
   </tr> 
  </tbody> 
