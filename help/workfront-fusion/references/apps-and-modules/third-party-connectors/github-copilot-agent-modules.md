@@ -159,7 +159,7 @@ Dieses Modul sendet eine Aufforderung an [!DNL GitHub Copilot]. Je nach ausgewä
  <col>
  <tbody>
   <tr>
-   <td role="rowheader">[!UICONTROL-Authentifizierung]</td>
+   <td role="rowheader">[!UICONTROL -Authentifizierung]</td>
    <td>Select der Verbindungstyp, den Sie verwenden möchten: <b>[!UICONTROL GitHub OAuth]</b> (Standard) oder <b>[!UICONTROL GitHub-Feingrau-Token]</b>.</td>
   </tr>
   <tr>
@@ -174,7 +174,7 @@ Dieses Modul sendet eine Aufforderung an [!DNL GitHub Copilot]. Je nach ausgewä
    </td>
   </tr>
   <tr>
-   <td role="rowheader">[!UICONTROL-Modell]</td>
+   <td role="rowheader">[!UICONTROL -Modell]</td>
    <td>Select ist ein Modell. Die Liste der Modelle hängt von Ihrem [!DNL GitHub]-Konto ab. Der Standardwert ist <b>[!UICONTROL Automatic]</b>. Wenn Sie <b>[!UICONTROL Automatic]</b> auswählen, zeigt das Modul nicht an, welches Modell verwendet wurde.</td>
   </tr>
   <tr>
@@ -311,7 +311,7 @@ Das Modul liest den Remote-Sitzungskatalog von [!DNL GitHub]. Sie nimmt die Aufg
  <col>
  <tbody>
   <tr>
-   <td role="rowheader">[!UICONTROL-Authentifizierung]</td>
+   <td role="rowheader">[!UICONTROL -Authentifizierung]</td>
    <td>Select : Der Verbindungstyp, den Sie verwenden möchten: <b>[!UICONTROL GitHub OAuth]</b> oder <b>[!UICONTROL GitHub-feinkörniges Token]</b>.</td>
   </tr>
   <tr>
