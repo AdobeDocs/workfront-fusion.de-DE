@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '256'
-ht-degree: 39%
+source-wordcount: '485'
+ht-degree: 21%
 ---
 # Hinzufügen von Notizen zu einem Szenario
 
@@ -52,16 +52,41 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ## Hinzufügen von Hinweisen
 
+* [Hinzufügen einer Anmerkung zu einem Modul](#add-a-note-to-a-module)
+* [Notiz an einer beliebigen Stelle auf der Arbeitsfläche in der neuen -Version hinzufügen](#add-a-note-anywhere-on-the-canvas-in-the-new-experience)
+
+### Hinzufügen einer Anmerkung zu einem Modul
+
 1. Klicken Sie mit der rechten Maustaste auf ein Workfront-Modul und dann auf **[!UICONTROL Notiz hinzufügen]**.
-1. Klicken Sie in der angezeigten Notiz auf das Symbol „Bearbeiten![&#x200B; (Bearbeiten](assets/edit-note.png).
+1. Klicken Sie in der angezeigten Anmerkung auf das Bearbeitungssymbol ![Bearbeitungssymbol](assets/edit-note.png).
 1. Geben Sie den Text Ihrer Notiz ein.
-1. Klicken Sie **Fertig**, um die Notiz zu speichern.
+1. Klicken Sie auf **Fertig**, um die Notiz zu speichern.
 1. Ziehen Sie die Anmerkung an die gewünschte Position im Szenario-Editor.
 
-   Nachdem Sie einem Szenario eine Anmerkung hinzugefügt haben, wird ein blauer Punkt auf dem **[!UICONTROL Anmerkungen]**-Symbol ![Anmerkungen-Symbol mit einem Punkt](assets/notes-icon-w-dot.png) unten im Szenario-Editor angezeigt.
+   Nachdem Sie einem Szenario eine Anmerkung hinzugefügt haben, wird auf dem Symbol **[!UICONTROL Anmerkungen]** ![Anmerkungen-Symbol mit Punkt](assets/notes-icon-w-dot.png) am unteren Rand des Szenario-Editors ein blauer Punkt angezeigt.
 
-1. Um alle Notizen anzuzeigen oder auszublenden, klicken Sie auf das Symbol **[!UICONTROL Notizen]** (![&#x200B; mit Punkt](assets/notes-icon-w-dot.png).
+1. Um alle Notizen anzuzeigen oder auszublenden, klicken Sie auf das Symbol **[!UICONTROL Notizen]** ![Notizen mit Punkt](assets/notes-icon-w-dot.png).
 
    Wenn Notizen geöffnet sind, wird ein Kreis um das Notizen-Symbol angezeigt.
 
    ![Notizensymbol mit Kreis](assets/notes-icon-with-circle.png)
+
+### Notiz an einer beliebigen Stelle auf der Arbeitsfläche in der neuen -Version hinzufügen
+
+In der neuen Szenario-Designer können Sie auch eine Anmerkung zu einer leeren Stelle auf der Arbeitsfläche hinzufügen.
+
+Weitere Informationen zum neuen Szenario-Designer finden Sie unter [Verwenden des Szenario-Editors in der neuen -Version](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#use-the-scenario-editor-in-the-new-experience-recommended) im Artikel Der Szenario-Editor.
+
+1. Klicken Sie im linken Bedienfeld auf **[!UICONTROL Szenarien]**.
+1. Suchen Sie das gewünschte Szenario und klicken Sie dann auf den Namen.
+1. Klicken Sie auf eine beliebige Stelle im Szenario, um den Szenario-Editor aufzurufen.
+1. Klicken Sie mit der rechten Maustaste auf eine leere Stelle auf der Arbeitsfläche und klicken Sie dann auf **[!UICONTROL Notiz hinzufügen]**.
+1. Klicken Sie in der angezeigten Anmerkung auf das Symbol Bearbeiten .
+1. Geben Sie den Text Ihrer Anmerkung ein und klicken Sie dann auf eine andere Stelle als die Anmerkung. Die Notiz wird automatisch gespeichert.
+1. (Optional) Ziehen Sie die Notiz an eine neue Position, um sie zu verschieben.
+1. (Optional) Um die Anmerkung zu ändern, klicken Sie auf das Symbol Bearbeiten und ändern Sie dann den Text.
+1. (Optional) Um die Anmerkung zu entfernen, klicken Sie auf das X auf der Anmerkung.
+
+Notizen sind Teil des Szenarios, sodass alle Benutzer, die das Szenario öffnen, sie sehen. Um alle Notizen ein- oder auszublenden, klicken Sie auf die Schaltfläche **[!UICONTROL Notizen]** in der Symbolleiste. Sie können dennoch eine Anmerkung zu einem Modul hinzufügen, indem Sie mit der rechten Maustaste auf das Modul klicken.
+
+Im klassischen Erlebnis werden Notizen beibehalten, die zur Arbeitsfläche hinzugefügt werden, sie werden jedoch nicht angezeigt.
