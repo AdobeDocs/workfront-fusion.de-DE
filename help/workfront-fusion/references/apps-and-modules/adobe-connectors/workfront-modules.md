@@ -25,10 +25,10 @@ topic_v2:
     internal-label: Customer experience
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: d3bb4ef202fd92ab7663ad5c2816c70e8bab6685
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '7773'
-ht-degree: 89%
+source-wordcount: '7943'
+ht-degree: 87%
 ---
 # Adobe Workfront-Module
 
@@ -82,15 +82,16 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 +++
 
-## Verbinden von Workfront mit Workfront Fusion
+## Erstellen und Verwalten von Workfront-Verbindungen {#connect-workfront-to-workfront-fusion}
 
-Sie können direkt aus einem Workfront Fusion-Modul heraus eine Verbindung zu Ihrem Workfront-Konto herstellen.
+Sie können direkt aus einem Workfront Fusion-Modul heraus eine Verbindung zu Ihrem Workfront-Konto herstellen. Sie können die Verbindung bearbeiten, nachdem Sie sie erstellt haben.
 
 Neue Verbindungen und Verbindungen, die Sie erneut autorisieren, melden Sie sich mit Ihrem Adobe-Konto (Adobe IMS- oder Experience Cloud-Anmeldung) an. Sie verwenden keine Workfront OAuth2-Anwendung.
 
 * [Verbindung mit Workfront über Ihr Adobe-Konto herstellen](#connect-to-workfront-using-your-adobe-account)
 * [Vorhandene Verbindung erneut autorisieren](#reauthorize-an-existing-connection)
 * [Herstellen einer Verbindung mit Workfront per Server-zu-Server-Verbindung](#connect-to-workfront-using-a-server-to-server-connection)
+* [Bearbeiten einer Workfront-Verbindung](#edit-a-workfront-connection)
 
 ### Verbindung mit Workfront über Ihr Adobe-Konto herstellen
 
@@ -212,6 +213,20 @@ Informationen zum erneuten Autorisieren einer Verbindung finden Sie unter [Verbi
 >* OAuth 2.0-Verbindungen zur Workfront-API sind nicht mehr auf API-Schlüssel angewiesen.
 >* Um eine Verbindung zu einer Workfront-Sandbox-Umgebung herzustellen, müssen Sie in dieser Umgebung eine OAuth2-Anwendung erstellen und dann die Client-ID und das Client-Geheimnis, die von dieser Anwendung generiert wurden, in Ihrer Verbindung verwenden.
 
+### Bearbeiten einer Workfront-Verbindung
+
+Sie können die Einstellungen einer bestehenden Workfront-Verbindung ändern, ohne eine neue Verbindung zu erstellen. Ihre Szenarien verwenden dieselbe Verbindung.
+
+| Verbindungstyp | Felder, die Sie bearbeiten können | Wie die neuen Werte überprüft werden |
+| --- | --- | --- |
+| Adobe Workfront-Authentifizierung | Instanzname, Instanzspur. Erweitert: Client-ID, Client-Geheimnis, Bereiche, Host-Präfix, IMS-Spur | Öffnet ein Anmeldefenster, in dem Sie sich mit den neuen Einstellungen bei Adobe anmelden. |
+| Adobe Workfront Server-zu-Server | Instanzname, Instanzspur, Client-ID, Client-Geheimnis, Bereiche. Erweitert: Host-Präfix, IMS-Spur | Fordert ein neues Token von Adobe IMS mit den neuen Werten an. Es wird kein Anmeldefenster geöffnet. |
+| Promise Token-Authentifizierung (oauth) | Client-ID, Client-Geheimnis | Ersetzt ein neues Token durch die neuen Werte. Es wird kein Anmeldefenster geöffnet. |
+
+Die Bearbeitung einer Adobe Workfront-Verbindung gilt auch für jedes Workfront Planning-Szenario, das sie verwendet.
+
+Die Schritte zum Bearbeiten einer Verbindung finden Sie unter [Bearbeiten einer Verbindung](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) im Artikel Verbindungen verwalten.
+
 ## Workfront-Module und ihre Felder
 
 Beim Konfigurieren von Workfront-Modulen werden in Workfront Fusion die unten aufgeführten Felder angezeigt. Darüber hinaus können abhängig von Faktoren wie Ihrer Zugriffsebene in der Anwendung oder im Service weitere Workfront-Felder angezeigt werden. Ein fett formatierter Titel in einem Modul kennzeichnet ein Pflichtfeld.
@@ -253,7 +268,7 @@ Das Modul gibt alle Standardfelder zurück, die mit dem Eintrag verknüpft sind,
 >* Der bearbeitete Webhook wird von Workfront-Ereignisabonnements als neues Abonnement behandelt. Der Verlauf der Ereignisabonnements wird für die vorherige Webhook-Konfiguration nicht beibehalten, da dies als separates Ereignisabonnement betrachtet wird.
 >* Der Wechsel vom alten zum neuen Ereignisabonnement ist möglicherweise nicht perfekt synchronisiert. Es ist daher möglich, ein Ereignis zweimal zu erhalten (wenn das neue Abonnement vor dem alten abläuft) oder ein Ereignis zu verpassen (wenn das alte Abonnement vor dem Start des neuen abläuft).
 >
->Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Bearbeiten von Webhooks](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
+>Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Webhooks bearbeiten](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
 
 1. Klicken Sie rechts neben dem Feld **Webhook** auf **[!UICONTROL Hinzufügen]**.
 
@@ -298,7 +313,7 @@ Das Modul gibt alle Standardfelder zurück, die mit dem Eintrag verknüpft sind,
       <td>[!UICONTROL Sichere Hooks aktivieren]</td> 
       <td>
        <p>Wählen Sie aus, ob die authToken-basierte Sicherheit für diesen Webhook aktiviert werden soll.</p><p>
-       <b>HINWEIS</b>: Seit dem 23. August 2026 aktiviert Fusion standardmäßig die authToken-basierte Sicherheit für alle Workfront &gt; Ereignismodule beobachten, einschließlich vorhandener Module. Wenn ein bestimmter Webhook beschädigt wird oder Sie dies aus Kompatibilitätsgründen deaktivieren müssen, können Sie die Option Sichere Hooks aktivieren deaktivieren.</p>
+       <b>HINWEIS</b>: Seit dem 23. August 2026 aktiviert Fusion standardmäßig die authToken-basierte Sicherheit für alle Workfront &gt; Watch Event-Module, einschließlich der vorhandenen. Wenn ein bestimmter Webhook beschädigt wird oder Sie dies aus Kompatibilitätsgründen deaktivieren müssen, können Sie die Option Sichere Hooks aktivieren deaktivieren.</p>
        </td> 
      </tr> 
      <tr> 
@@ -322,9 +337,9 @@ Eine Liste der Workfront-Objekttypen, für die Sie dieses Modul verwenden könne
 
 >[!NOTE]
 >
->Die Duplikatserkennung gilt für Benachrichtigungen, die eine `x-event-id` Kopfzeile enthalten und ihre `User-Agent` als `Workfront Event Subscription` identifizieren.
+>Die Duplikatserkennung gilt für Benachrichtigungen, die eine Kopfzeile `x-event-id` enthalten und ihre `User-Agent` als `Workfront Event Subscription` identifizieren.
 >
->Wenn Fusion eine geeignete Benachrichtigung erhält, wird die Ereignis-ID für diesen Webhook **eine Stunde)**. Wenn während dieses Zeitraums eine weitere Benachrichtigung mit derselben Ereignis-ID am selben Webhook eingeht, quittiert Fusion diese, ohne sie für die Szenario-Verarbeitung weiterzuleiten.
+>Wenn Fusion eine geeignete Benachrichtigung erhält, wird die Ereignis-ID für diesen Webhook **eine Stunde lang aufgezeichnet**. Wenn während dieses Zeitraums eine weitere Benachrichtigung mit derselben Ereignis-ID am selben Webhook eingeht, quittiert Fusion diese, ohne sie für die Szenario-Verarbeitung weiterzuleiten.
 >Die Duplikatserkennung ist für jeden Webhook spezifisch. Dasselbe Ereignis kann von verschiedenen Webhooks unabhängig verarbeitet werden. Durch das Empfangen eines Duplikats wird der Zeitraum von einer Stunde nicht neu gestartet.
 
 #### [!UICONTROL Feld überwachen]
@@ -2403,11 +2418,11 @@ Die folgenden Operatoren sind im Filter unter „Workfront“ > „Ereignisse ü
 * Kleiner oder gleich
 * Enthält
 * Vorhanden
-  * Dieser Operator benötigt keinen Wert, daher ist das Wertfeld nicht im Filter enthalten.
+  * Dieser Operator benötigt keinen Wert, daher ist das Wertefeld nicht im Filter enthalten.
 * Existiert nicht
-  * Dieser Operator benötigt keinen Wert, daher ist das Wertfeld nicht im Filter enthalten.
+  * Dieser Operator benötigt keinen Wert, daher ist das Wertefeld nicht im Filter enthalten.
 * Geändert
-  * Dieser Operator benötigt keinen Wert, daher ist das Wertfeld nicht im Filter enthalten.
+  * Dieser Operator benötigt keinen Wert, daher ist das Wertefeld nicht im Filter enthalten.
   * Dieser Operator ignoriert das Feld „Status“.
   * Wählen Sie bei Verwendung von `Changed` im Feld **Eintragsursprung** die Option **Nur aktualisierte Ereignisse** aus.
 
@@ -2445,14 +2460,14 @@ Weitere Informationen zu Filtern in Szenarios finden Sie unter [Hinzufügen eine
 
 Das Modul Workfront > Ereignisse beobachten bietet zwei Filtertypen.
 
-* **Einfach**: Dieser Filter bietet eine Schnittstelle, über die Sie Felder, Operatoren und Werte zusammen mit AND- und OR-Operatoren auswählen können, um einen Filter zu erstellen.
+* **Einfach**: Dieser Filter bietet eine Schnittstelle, über die Sie Felder, Operatoren und Werte sowie AND- und OR-Operatoren auswählen können, um einen Filter zu erstellen.
 * **Erweitert**: Mit diesem Filter können Sie JSON hochladen, die Ihren Filter darstellt.
 
 #### Einfache und erweiterte Filter im Vergleich
 
 Der Hauptunterschied zwischen den beiden Typen ist der Status des Filters.
 
-* **Einfach**: Beim Einrichten eines einfachen Filters können Sie auswählen, ob Sie nach dem alten oder dem neuen Status eines Felds filtern möchten. Das heißt, Sie entscheiden, ob Sie das Szenario aktivieren möchten, wenn sich das Feld **von** einem bestimmten Wert ändert, oder ob es aktiviert werden soll, wenn sich der Wert **von** ändert. Mit AND und OR können Sie mehrere Felder und Werte einbeziehen, sie müssen jedoch denselben Status aufweisen. Sie können für einige Felder nicht den alten und für andere den neuen Status verwenden.
+* **Einfach**: Beim Einrichten eines einfachen Filters können Sie auswählen, ob Sie nach dem alten oder dem neuen Status eines Felds filtern möchten. Das heißt, Sie entscheiden, ob Sie das Szenario aktivieren möchten, wenn sich das Feld **von** einem bestimmten Wert ändert, oder ob es aktiviert werden soll, wenn sich **zu** einem bestimmten Wert ändert. Mit AND und OR können Sie mehrere Felder und Werte einbeziehen, sie müssen jedoch denselben Status aufweisen. Sie können für einige Felder nicht den alten und für andere den neuen Status verwenden.
 * **Erweitert**: Sie können die JSON in einem erweiterten Filter konfigurieren, um Werte für den alten und den neuen Status im selben Filter anzugeben. Sie können beispielsweise angeben, dass Sie ein Szenario in den Trigger versetzen möchten, wenn ein Projekt von einem Planungsstatus in einen aktuellen Status wechselt. Dadurch würden Projekte ausgeschlossen, die von „Planung“ in „Eingestellt“ oder von „Gesperrt“ in „Aktuell“ wechseln.
 
 <!--

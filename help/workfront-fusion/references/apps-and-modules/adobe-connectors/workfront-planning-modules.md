@@ -1,6 +1,6 @@
 ---
 title: Adobe Workfront-Planung-Module
-description: Mit den [!DNL Adobe Workfront Planning] Modulen können Sie ein Adobe Workfront Fusion-Szenario auf der Grundlage von Ereignissen in Ihrem [!DNL Adobe] Workfront Planning-Konto starten, Vereinbarungen und andere Datensätze erstellen, lesen oder aktualisieren, nach Datensätzen anhand der von Ihnen festgelegten Kriterien suchen und Dokumente hochladen.
+description: Mit den Modulen [!DNL Adobe Workfront Planning] können Sie ein Adobe Workfront Fusion-Szenario auf der Grundlage von Ereignissen in Ihrem [!DNL Adobe] Workfront Planning-Konto starten, Vereinbarungen und andere Datensätze erstellen, lesen oder aktualisieren, nach Datensätzen anhand von von Ihnen festgelegten Kriterien suchen und Dokumente hochladen.
 author: Becky
 feature: Workfront Fusion
 exl-id: d1bc9e39-da49-4090-a106-14b52855bc8f
@@ -16,15 +16,15 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '6779'
-ht-degree: 33%
+source-wordcount: '6923'
+ht-degree: 32%
 ---
 
 # Adobe Workfront-Planung-Module
 
-Mit den [!DNL Adobe Workfront Planning]-Modulen können Sie einen Trigger erstellen, wenn in Workfront Planning Ereignisse eintreten. Sie können auch Datensätze erstellen, lesen, aktualisieren und löschen oder einen benutzerdefinierten API-Aufruf an Ihr [!DNL Adobe Workfront Planning]-Konto durchführen.
+Mit den [!DNL Adobe Workfront Planning]-Modulen können Sie einen Trigger für ein Szenario erstellen, wenn in Workfront Planning Ereignisse auftreten. Sie können auch Datensätze erstellen, lesen, aktualisieren und löschen oder einen benutzerdefinierten API-Aufruf an Ihr [!DNL Adobe Workfront Planning]-Konto durchführen.
 
 ## Zugriffsanforderungen
 
@@ -82,18 +82,19 @@ Der Adobe Workfront Planning-Connector verwendet Folgendes:
  </tbody> 
  </table>
 
-## Workfront Planning mit Workfront Fusion verbinden
+## Erstellen und Verwalten von Workfront Planning-Verbindungen {#connect-workfront-planning-to-workfront-fusion}
 
 Der Workfront Planning-Connector verwendet OAuth 2.0, um eine Verbindung zu Workfront Planning herzustellen.
 
-Sie können direkt aus einem Workfront Planning Fusion-Modul heraus eine Verbindung zu Ihrem Workfront Planning-Konto erstellen.
+Sie können direkt aus einem Workfront Planning Fusion-Modul heraus eine Verbindung zu Ihrem Workfront Planning-Konto erstellen. Sie können die Verbindung bearbeiten, nachdem Sie sie erstellt haben.
 
 * [Verbindung mit Workfront Planning über Client-ID und Client-Geheimnis herstellen](#connect-to-workfront-planning-using-client-id-and-client-secret)
 * [Herstellen einer Verbindung mit Workfront Planning über eine Server-zu-Server-Verbindung](#connect-to-workfront--planning-using-a-server-to-server-connection)
+* [Bearbeiten einer Workfront Planning-Verbindung](#edit-a-workfront-planning-connection)
 
 ### Verbindung mit Workfront Planning über Client-ID und Client-Geheimnis herstellen
 
-1. Klicken Sie in einem beliebigen Adobe Workfront **Planungsmodul neben dem Feld Verbindung** Hinzufügen“.
+1. Klicken Sie in einem beliebigen Adobe Workfront-Planungsmodul neben dem Feld Verbindung auf **Hinzufügen**.
 1. Füllen Sie die folgenden Felder aus:
 
    <table style="table-layout:auto"> 
@@ -105,7 +106,7 @@ Sie können direkt aus einem Workfront Planning Fusion-Modul heraus eine Verbind
       <tr>
         <td role="rowheader">[!UICONTROL Verbindungstyp]</td>
         <td>
-          <p><b>Adobe Workfront-Auth</b>-Verbindung auswählen.</p>
+          <p>Verbindung zur Select <b>Adobe Workfront-Authentifizierung</b>.</p>
         </td>
       </tr>
       <tr>
@@ -144,7 +145,7 @@ Sie können direkt aus einem Workfront Planning Fusion-Modul heraus eine Verbind
 
 ### Herstellen einer Verbindung mit Workfront Planning über eine Server-zu-Server-Verbindung
 
-1. Klicken Sie in einem beliebigen Adobe Workfront **Planungsmodul neben dem Feld Verbindung** Hinzufügen“.
+1. Klicken Sie in einem beliebigen Adobe Workfront-Planungsmodul neben dem Feld Verbindung auf **Hinzufügen**.
 1. Füllen Sie die folgenden Felder aus:
 
    <table style="table-layout:auto"> 
@@ -205,6 +206,19 @@ Sie können direkt aus einem Workfront Planning Fusion-Modul heraus eine Verbind
 >* OAuth 2.0-Verbindungen zur Workfront-API sind nicht mehr auf API-Schlüssel angewiesen.
 >* Um eine Verbindung zu einer Workfront-Sandbox-Umgebung herzustellen, müssen Sie in dieser Umgebung eine OAuth2-Anwendung erstellen und dann die Client-ID und das Client-Geheimnis, die von dieser Anwendung generiert wurden, in Ihrer Verbindung verwenden.
 
+### Bearbeiten einer Workfront Planning-Verbindung
+
+Workfront Planning verwendet die Adobe Workfront-Verbindungen. Daher gilt die Bearbeitung einer Adobe Workfront-Verbindung auch für jedes Workfront Planning-Szenario, das sie verwendet. Ihre Szenarien verwenden dieselbe Verbindung.
+
+<!-- BECKY CHECK ME: The wiki says Workfront Planning uses the Adobe Workfront connections (Adobe Workfront auth and Server-to-Server), and does not list the Planning 'Client ID and Client secret' connection type. Confirm that Planning connections can be edited and which types. -->
+
+| Verbindungstyp | Felder, die Sie bearbeiten können | Wie die neuen Werte überprüft werden |
+| --- | --- | --- |
+| Adobe Workfront-Authentifizierung | Instanzname, Instanzspur. Erweitert: Client-ID, Client-Geheimnis, Bereiche, Host-Präfix, IMS-Spur | Öffnet ein Anmeldefenster, in dem Sie sich mit den neuen Einstellungen bei Adobe anmelden. |
+| Adobe Workfront Server-zu-Server | Instanzname, Instanzspur, Client-ID, Client-Geheimnis, Bereiche. Erweitert: Host-Präfix, IMS-Spur | Fordert ein neues Token von Adobe IMS mit den neuen Werten an. Es wird kein Anmeldefenster geöffnet. |
+
+Die Schritte zum Bearbeiten einer Verbindung finden Sie unter [Bearbeiten einer Verbindung](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) im Artikel Verbindungen verwalten.
+
 ## [!DNL Adobe Workfront Planning] Version 2-Module und ihre Felder
 
 >[!IMPORTANT]
@@ -260,7 +274,7 @@ Dieses Aktionsmodul erstellt einen neuen Arbeitsbereich in Planning.
       <td role="rowheader">
         <p>Farbe</p>
       </td>
-      <td>Wählen Sie die Farbe aus, die Sie für den neuen Datensatztyp verwenden möchten</td> 
+      <td>Select : Die Farbe, mit der Sie den neuen Datensatztyp darstellen möchten</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -356,7 +370,7 @@ Dieses Aktionsmodul aktualisiert einen neuen Arbeitsbereich in Planning.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, den Sie aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, den Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -374,7 +388,7 @@ Dieses Aktionsmodul aktualisiert einen neuen Arbeitsbereich in Planning.
       <td role="rowheader">
         <p>Farbe</p>
       </td>
-      <td>Wählen Sie die Farbe aus, die Sie für den neuen Datensatztyp verwenden möchten</td> 
+      <td>Select : Die Farbe, mit der Sie den neuen Datensatztyp darstellen möchten</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -392,13 +406,13 @@ Dieses Aktionsmodul aktualisiert einen neuen Arbeitsbereich in Planning.
       <td role="rowheader">
         <p>Abschnitte vom Typ „Datensatz“</p>
       </td>
-      <td>Klicken Sie für jeden Datensatztypabschnitt, den Sie diesem Arbeitsbereich hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen des Abschnitts, die Datensatztyp-IDs und die Frage ein, ob Sie vorhandene Datensatztyp-IDs überschreiben möchten.</td> 
+      <td>Klicken Sie für jeden Abschnitt des Datensatztyps, den Sie diesem Arbeitsbereich hinzufügen möchten, auf <b>Element hinzufügen</b> und geben Sie den Namen des Abschnitts, die IDs des Datensatztyps ein und geben Sie an, ob Sie vorhandene Datensatztyp-IDs überschreiben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Datensatztyp-Abschnitte &gt; Überschreiben</p>
       </td>
-      <td>Wählen Sie aus, ob die vorhandenen Abschnitte durch die aus dem Modul ersetzt werden sollen. Wenn dies nicht der Fall ist, werden Abschnitte aus dem Modul zur vorhandenen Liste der Abschnitte hinzugefügt.</td> 
+      <td>Select - Gibt an, ob bestehende Abschnitte durch die aus dem Modul ersetzt werden sollen. Wenn dies nicht der Fall ist, werden Abschnitte aus dem Modul zur vorhandenen Liste der Abschnitte hinzugefügt.</td> 
     </tr>
   </tbody>
 </table>
@@ -430,7 +444,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatztyp im ausgewählten Arbeitsbe
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie einen Datensatztyp erstellen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie einen Datensatztyp erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -454,7 +468,7 @@ Dieses Aktionsmodul erstellt einen neuen Datensatztyp im ausgewählten Arbeitsbe
       <td role="rowheader">
         <p>Farbe</p>
       </td>
-      <td>Wählen Sie die Farbe aus, die Sie für den neuen Datensatztyp verwenden möchten</td> 
+      <td>Select : Die Farbe, mit der Sie den neuen Datensatztyp darstellen möchten</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -502,7 +516,7 @@ Dieses Modul ruft eine Liste von Datensatztypen in einem Adobe Workfront Plannin
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Einen Arbeitsbereich auswählen. Das Modul gibt globale Datensatztypen zurück, die diesem Arbeitsbereich hinzugefügt werden können.</td> 
+      <td>Select - ein Arbeitsbereich. Das Modul gibt globale Datensatztypen zurück, die diesem Arbeitsbereich hinzugefügt werden können.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -550,7 +564,7 @@ Dieses Modul ruft eine Liste der in einem bestimmten Arbeitsbereich verfügbaren
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, für den Sie Datensatztypen abrufen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, für den Sie Datensatztypen abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -598,13 +612,13 @@ Dieses Modul aktualisiert einen Datensatztyp.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie einen Datensatztyp aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie einen Datensatztyp aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie einen Datensatztyp aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie einen Datensatztyp aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -634,7 +648,7 @@ Dieses Modul aktualisiert einen Datensatztyp.
       <td role="rowheader">
         <p>Farbe</p>
       </td>
-      <td>Wählen Sie die Farbe aus, die Sie für den neuen Datensatztyp verwenden möchten</td> 
+      <td>Select : Die Farbe, mit der Sie den neuen Datensatztyp darstellen möchten</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -646,19 +660,19 @@ Dieses Modul aktualisiert einen Datensatztyp.
       <td role="rowheader">
         <p>Verknüpfbar mit Workspace IDs &gt; Überschreiben</p>
       </td>
-      <td>Wählen Sie aus, ob vorhandene Arbeitsbereiche durch die aus dem Modul ersetzt werden sollen. Wenn dies nicht der Fall ist, werden Arbeitsbereiche aus dem Modul zur vorhandenen Liste der Arbeitsbereiche hinzugefügt.</td> 
+      <td>Select - Gibt an, ob bestehende Arbeitsbereiche durch die aus dem Modul ersetzt werden sollen. Wenn dies nicht der Fall ist, werden Arbeitsbereiche aus dem Modul zur vorhandenen Liste der Arbeitsbereiche hinzugefügt.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Autorisiert zum Erstellen eines dynamischen Datensatztyps</p>
       </td>
-      <td>Klicken Sie für jeden Betreff, der berechtigt ist, dynamische Datensatztypen aus diesem Datensatztyp zu erstellen, auf <b>Element hinzufügen</b> und geben Sie den Typ und die ID des Betreffs ein.</td> 
+      <td>Klicken Sie für jeden Subjekt, das berechtigt ist, dynamische Datensatztypen aus diesem Datensatztyp zu erstellen, auf <b>Element hinzufügen</b> und geben Sie den Typ und die ID des Subjekts ein.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Autorisiert zum Erstellen eines dynamischen Datensatztyps &gt; Überschreiben</p>
       </td>
-      <td>Wählen Sie aus, ob vorhandene Themen durch die aus dem Modul ersetzt werden sollen. Wenn nicht, werden die Themen aus dem Modul zur vorhandenen Liste der Themen hinzugefügt.</td> 
+      <td>Select - Gibt an, ob vorhandene Themen durch die aus dem Modul ersetzt werden sollen. Wenn nicht, werden die Themen aus dem Modul zur vorhandenen Liste der Themen hinzugefügt.</td> 
     </tr>
   </tbody>
 </table>
@@ -694,7 +708,7 @@ Diese Aktion erstellt in Workfront Planning einen einzigen Datensatz. In dieser 
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie einen Datensatz erstellen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie einen Datensatz erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -704,9 +718,9 @@ Diese Aktion erstellt in Workfront Planning einen einzigen Datensatz. In dieser 
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Zuzuordnende Felder auswählen</p>
+        <p>Zuzuordnende Select-Felder</p>
       </td>
-      <td>Wählen Sie die Felder aus, für die Sie beim Erstellen des Moduls Werte angeben möchten.</td> 
+      <td>Select : Die Felder, für die Sie beim Erstellen des Moduls Werte angeben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -735,7 +749,7 @@ Es wird empfohlen, das neue Modul Datensatz erstellen zu verwenden, in dem Sie d
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie einen Datensatz erstellen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie einen Datensatz erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -810,13 +824,13 @@ Dieses Modul ruft eine Liste aller Datensätze des angegebenen Datensatztyps ab.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie abrufen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, den Sie zurückgeben möchten.</td> 
+      <td>Select : Der Typ des Datensatzes, den Sie zurückgeben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -843,25 +857,25 @@ Dieses Modul ordnet einen oder mehrere Datensätze innerhalb eines Datensatztyps
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie verschieben möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die verschoben werden sollen.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, den Sie verschieben möchten.</td> 
+      <td>Select : Der Datensatztyp, den Sie verschieben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie verschieben möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die verschoben werden sollen.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie verschieben möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die verschoben werden sollen.</td> 
     </tr>
   </tbody>
 </table>
@@ -882,19 +896,19 @@ Gibt Datensätze basierend auf von Ihnen angegebenen Kriterien zurück.In dieser
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie abrufen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, der die abzurufenden Datensätze enthält.</td> 
+      <td>Select : Der Datensatztyp, der die Datensätze enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Zuzuordnende Felder auswählen</p>
+        <p>Zuzuordnende Select-Felder</p>
       </td>
-      <td>Wählen Sie die Felder aus, deren Werte Sie aktualisieren möchten.</td> 
+      <td>Select : Die Felder, deren Werte aktualisiert werden sollen.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -923,13 +937,13 @@ Es wird empfohlen, das neue Modul Datensatzaktualisierung zu verwenden, mit dem 
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensätze enthält, die Sie abrufen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Datensätze enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, der die abzurufenden Datensätze enthält.</td> 
+      <td>Select : Der Datensatztyp, der die Datensätze enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -957,13 +971,13 @@ Dieses Modul aktualisiert den angegebenen Datensatz. In dieser Version des Modul
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der den Datensatz enthält, den Sie aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der den Datensatz enthält, den Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Datensatztyp-ID]</p>
       </td>
-      <td>Wählen Sie den Typ des Datensatzes aus, den Sie aktualisieren möchten.</td> 
+      <td>Select : Der Typ des Datensatzes, den Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -973,9 +987,9 @@ Dieses Modul aktualisiert den angegebenen Datensatz. In dieser Version des Modul
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Zuzuordnende Felder auswählen</p>
+        <p>Zuzuordnende Select-Felder</p>
       </td>
-      <td>Wählen Sie die Felder aus, deren Werte Sie aktualisieren möchten.</td> 
+      <td>Select : Die Felder, deren Werte aktualisiert werden sollen.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1006,13 +1020,13 @@ Es wird empfohlen, das neue Modul Datensatzaktualisierung zu verwenden, mit dem 
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der den Datensatz enthält, den Sie aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der den Datensatz enthält, den Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Datensatztyp-ID]</p>
       </td>
-      <td>Wählen Sie den Typ des Datensatzes aus, den Sie aktualisieren möchten.</td> 
+      <td>Select : Der Typ des Datensatzes, den Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1053,13 +1067,13 @@ Dieses Aktionsmodul erstellt ein neues Feld für den angegebenen Datensatztyp.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie ein Feld erstellen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie ein Feld erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, für den Sie ein Feld erstellen möchten.</td> 
+      <td>Select : Der Datensatztyp, für den Sie ein Feld erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1077,7 +1091,7 @@ Dieses Aktionsmodul erstellt ein neues Feld für den angegebenen Datensatztyp.
       <td role="rowheader">
         <p>Feldtyp</p>
       </td>
-      <td>Wählen Sie den Datentyp für das Feld aus.</td> 
+      <td>Select : Der Datentyp für das Feld.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1146,13 +1160,13 @@ Dieses Modul ruft eine Liste von Feldern für einen bestimmten Datensatztyp ab.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Felder enthält, die Sie zurückgeben möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Felder enthält, die Sie zurückgeben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, für den Sie Felder zurückgeben möchten.</td> 
+      <td>Select : Der Datensatztyp, für den Sie Felder zurückgeben möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1179,13 +1193,13 @@ Dieses Modul aktualisiert ein Feld teilweise anhand seiner ID.
       <td role="rowheader">
         <p>[!UICONTROL Ressourcentyp]</p>
       </td>
-      <td>Wählen Sie den Ressourcentyp aus, der das Feld enthält, das Sie aktualisieren möchten.</td> 
+      <td>Select : Der Ressourcentyp, der das Feld enthält, das Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Feld-ID]</p>
       </td>
-      <td>Wählen Sie das Feld aus, das Sie aktualisieren möchten.</td> 
+      <td>Select : Das Feld, das Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1233,13 +1247,13 @@ Dieses Aktionsmodul erstellt eine neue Ansicht für den ausgewählten Datensatzt
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie eine Ansicht erstellen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie eine Ansicht erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, für den Sie eine Ansicht erstellen möchten.</td> 
+      <td>Select : Der Datensatztyp, für den Sie eine Ansicht erstellen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1251,7 +1265,7 @@ Dieses Aktionsmodul erstellt eine neue Ansicht für den ausgewählten Datensatzt
       <td role="rowheader">
         <p>Ansichtstyp</p>
       </td>
-      <td>Wählen Sie aus, ob die neue Ansicht eine Tabellen-, Timeline- oder Kalenderansicht ist.</td> 
+      <td>Select, ob die neue Ansicht eine Tabellen-, Timeline- oder Kalenderansicht ist.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1326,13 +1340,13 @@ Dieses Modul ruft eine Liste von Ansichten für den jeweiligen Datensatztyp ab.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Ansichten enthält, die Sie abrufen möchten.</td> 
+      <td>Select : Der Arbeitsbereich, der die Ansichten enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, der die Ansichten enthält, die Sie abrufen möchten.</td> 
+      <td>Select : Der Datensatztyp, der die Ansichten enthält, die Sie abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1359,19 +1373,19 @@ Dieses Aktionsmodul aktualisiert die angegebene Ansicht.
       <td role="rowheader">
         <p>[!UICONTROL Arbeitsbereich]</p>
       </td>
-      <td>Wählen Sie den Arbeitsbereich aus, in dem Sie eine Ansicht aktualisieren möchten.</td> 
+      <td>Select : Der Arbeitsbereich, in dem Sie eine Ansicht aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, für den Sie eine Ansicht aktualisieren möchten.</td> 
+      <td>Select : Der Datensatztyp, für den Sie eine Ansicht aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Ansichts-ID</p>
       </td>
-      <td>Wählen Sie die Ansicht aus, die Sie aktualisieren möchten.</td> 
+      <td>Select : Die Ansicht, die Sie aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1441,7 +1455,7 @@ Dieses Modul listet alle Benutzer, Gruppen und Teams auf, die eine explizite Fre
       <td role="rowheader">
         <p>[!UICONTROL Ressourcentyp]</p>
       </td>
-      <td>Wählen Sie den Ressourcentyp aus, für den Sie Informationen abrufen möchten.</td> 
+      <td>Select : Der Typ der Ressource, für die Sie Informationen abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1468,7 +1482,7 @@ Dieses Modul gibt die Anzeigen-, Bearbeitungs-, Lösch- und Hinzufügen-Berechti
       <td role="rowheader">
         <p>[!UICONTROL Ressourcentyp]</p>
       </td>
-      <td>Wählen Sie den Ressourcentyp aus, für den Sie Berechtigungen abrufen möchten.</td> 
+      <td>Select : Der Ressourcentyp, für den Sie Berechtigungen abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1495,7 +1509,7 @@ Dieses Modul gibt alle ausstehenden Zugriffsanfragen für die angegebene Ressour
       <td role="rowheader">
         <p>[!UICONTROL Ressourcentyp]</p>
       </td>
-      <td>Wählen Sie den Ressourcentyp aus, für den Sie Informationen abrufen möchten.</td> 
+      <td>Select : Der Typ der Ressource, für die Sie Informationen abrufen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1522,7 +1536,7 @@ Dieses Modul erstellt oder aktualisiert eine Zugriffsanfrage für den aktuellen 
       <td role="rowheader">
         <p>[!UICONTROL Ressourcentyp]</p>
       </td>
-      <td>Wählen Sie den Ressourcentyp aus, für den Sie eine Zugriffsanfrage erstellen oder aktualisieren möchten.</td> 
+      <td>Select : Der Ressourcentyp, für den Sie eine Zugriffsanfrage erstellen oder aktualisieren möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1623,7 +1637,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
 >* Der bearbeitete Webhook wird von Workfront-Ereignisabonnements als neues Abonnement behandelt. Der Verlauf der Ereignisabonnements wird für die vorherige Webhook-Konfiguration nicht beibehalten, da dies als separates Ereignisabonnement betrachtet wird.
 >* Der Wechsel vom alten zum neuen Ereignisabonnement ist möglicherweise nicht perfekt synchronisiert. Es ist daher möglich, ein Ereignis zweimal zu erhalten (wenn das neue Abonnement vor dem alten abläuft) oder ein Ereignis zu verpassen (wenn das alte Abonnement vor dem Start des neuen abläuft).
 >
->Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Bearbeiten von Webhooks](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
+>Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Webhooks bearbeiten](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
 
 <table style="table-layout:auto"> 
   <col/>
@@ -1631,7 +1645,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Webhook]</td>
-      <td>Wählen Sie den Webhook aus, den Sie verwenden möchten, oder klicken Sie auf Hinzufügen , um einen neuen zu erstellen.</td>
+      <td>Select ist der Webhook, den Sie verwenden möchten, oder klicken Sie auf Hinzufügen , um einen neuen zu erstellen.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
@@ -1639,15 +1653,15 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Objekttyp]</td>
-      <td>Wählen Sie aus, ob Datensätze, Datensatztypen oder Arbeitsbereiche überwacht werden sollen.</td>
+      <td>Select Gibt an, ob Datensätze, Datensatztypen oder Arbeitsbereiche überwacht werden sollen.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL zu überwachende Objekte]</td>
-      <td>Wählen Sie aus, ob Sie neue, aktualisierte, neue und aktualisierte oder gelöschte Datensätze ansehen möchten.</td>
+      <td>Select Gibt an, ob Sie neue, aktualisierte, neue und aktualisierte oder gelöschte Datensätze ansehen möchten.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Konfigurationstyp]</td>
-      <td>Wählen Sie aus, ob Sie eine einfache oder eine erweiterte Konfiguration wünschen. <p>Weitere Informationen zur erweiterten Konfiguration finden Sie unter <a href="#example-of-advanced-logic-in-the-watch-events-module" class="MCXref xref" >Beispiel für eine erweiterte Logik im Modul Ereignisse </a>.</td>
+      <td>Select Ob Sie eine einfache oder erweiterte Konfiguration wünschen. <p>Weitere Informationen zur erweiterten Konfiguration finden Sie unter <a href="#example-of-advanced-logic-in-the-watch-events-module" class="MCXref xref" >Beispiel für eine erweiterte Logik im Modul Ereignisse beobachten</a> in diesem Artikel.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Status]</td>
@@ -1663,11 +1677,11 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
     </tr>
     <tr data-mc-conditions=""> 
       <td> <p>[!UICONTROL Ereignisfilter]</p> </td> 
-      <td> <p>Sie können Filter festlegen, um nur auf Einträge zu achten, die die von Ihnen ausgewählten Kriterien erfüllen.</p> <p>Geben Sie für jeden Filter Folgendes an: das Feld, das vom Filter ausgewertet werden soll, den Operator und den Wert, den der Filter zulassen soll. Sie können mehr als einen Filter verwenden, indem Sie UND-Regeln hinzufügen.</p> <p>Hinweis: Filter in vorhandenen Workfront-Webhooks können nicht bearbeitet werden. Um verschiedene Filter für Workfront-Ereignisabonnements einzurichten, entfernen Sie den aktuellen Webhook und erstellen Sie einen neuen.</p> <p>Weitere Informationen zu Ereignisfiltern finden Sie unter <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Ereignisabonnementfilter in den Workfront- &gt; [!UICONTROL Ereignisse beobachten]-Modulen</a> im Artikel zu Workfront-Modulen.</p> </td> 
+      <td> <p>Sie können Filter festlegen, um nur auf Einträge zu achten, die die von Ihnen ausgewählten Kriterien erfüllen.</p> <p>Geben Sie für jeden Filter Folgendes an: das Feld, das vom Filter ausgewertet werden soll, den Operator und den Wert, den der Filter zulassen soll. Sie können mehr als einen Filter verwenden, indem Sie UND-Regeln hinzufügen.</p> <p>Hinweis: Filter in vorhandenen Workfront-Webhooks können nicht bearbeitet werden. Um verschiedene Filter für Workfront-Ereignisabonnements einzurichten, entfernen Sie den aktuellen Webhook und erstellen Sie einen neuen.</p> <p>Weitere Informationen zu Ereignisfiltern finden Sie unter <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Ereignisabonnementfilter im Workfront-Artikel &gt; [!UICONTROL Ereignisse beobachten] Module</a> im Workfront-Modulartikel.</p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL zu überwachende Objekte]</td>
-      <td>Wählen Sie aus, ob Sie auf neue Nachrichten achten möchten. Aktualisierte, neue und aktualisierte oder gelöschte Datensätze.</td>
+      <td>Select, ob Sie auf neue Inhalte achten möchten. Aktualisierte, neue und aktualisierte oder gelöschte Datensätze.</td>
     </tr>
     <tr>
       <td role="rowheader">
@@ -1691,14 +1705,14 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
   </tbody>
 </table>
 
-Ein Beispiel für die Verwendung der erweiterten Logik in diesem Modul finden Sie [Beispiel für die erweiterte Logik im Modul Ereignisse beobachten](#example-of-advanced-logic-in-the-watch-events-module).
+Ein Beispiel für die Verwendung der erweiterten Logik in diesem Modul finden Sie im [Beispiel für die erweiterte Logik im Modul Ereignisse beobachten](#example-of-advanced-logic-in-the-watch-events-module).
 
 
 
 
 
 
-## [!DNL Adobe Workfront Planning] Version 1-Module und ihre Felder
+## [!DNL Adobe Workfront Planning] Version-1-Module und ihre Felder
 
 >[!IMPORTANT]
 >
@@ -1732,7 +1746,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
 >* Der bearbeitete Webhook wird von Workfront-Ereignisabonnements als neues Abonnement behandelt. Der Verlauf der Ereignisabonnements wird für die vorherige Webhook-Konfiguration nicht beibehalten, da dies als separates Ereignisabonnement betrachtet wird.
 >* Der Wechsel vom alten zum neuen Ereignisabonnement ist möglicherweise nicht perfekt synchronisiert. Es ist daher möglich, ein Ereignis zweimal zu erhalten (wenn das neue Abonnement vor dem alten abläuft) oder ein Ereignis zu verpassen (wenn das alte Abonnement vor dem Start des neuen abläuft).
 >
->Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Bearbeiten von Webhooks](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
+>Weitere Informationen zum Bearbeiten von Webhooks finden Sie unter [Webhooks bearbeiten](/help/workfront-fusion/manage-scenarios/edit-webhooks.md).
 
 <table style="table-layout:auto"> 
   <col/>
@@ -1740,7 +1754,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
   <tbody>
     <tr>
       <td role="rowheader">[!UICONTROL Webhook]</td>
-      <td>Wählen Sie den Webhook aus, den Sie verwenden möchten, oder klicken Sie auf Hinzufügen , um einen neuen zu erstellen.</td>
+      <td>Select ist der Webhook, den Sie verwenden möchten, oder klicken Sie auf Hinzufügen , um einen neuen zu erstellen.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Verbindung]</td>
@@ -1748,7 +1762,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Objekttyp]</td>
-      <td>Wählen Sie aus, ob Datensätze, Datensatztypen oder Arbeitsbereiche überwacht werden sollen.</td>
+      <td>Select Gibt an, ob Datensätze, Datensatztypen oder Arbeitsbereiche überwacht werden sollen.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Status]</td>
@@ -1764,11 +1778,11 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
     </tr>
     <tr data-mc-conditions=""> 
       <td> <p>[!UICONTROL Ereignisfilter]</p> </td> 
-      <td> <p>Sie können Filter festlegen, um nur auf Einträge zu achten, die die von Ihnen ausgewählten Kriterien erfüllen.</p> <p>Geben Sie für jeden Filter Folgendes an: das Feld, das vom Filter ausgewertet werden soll, den Operator und den Wert, den der Filter zulassen soll. Sie können mehr als einen Filter verwenden, indem Sie UND-Regeln hinzufügen.</p> <p>Hinweis: Filter in vorhandenen Workfront-Webhooks können nicht bearbeitet werden. Um verschiedene Filter für Workfront-Ereignisabonnements einzurichten, entfernen Sie den aktuellen Webhook und erstellen Sie einen neuen.</p> <p>Weitere Informationen zu Ereignisfiltern finden Sie unter <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Ereignisabonnementfilter in den Workfront- &gt; [!UICONTROL Ereignisse beobachten]-Modulen</a> im Artikel zu Workfront-Modulen.</p> </td> 
+      <td> <p>Sie können Filter festlegen, um nur auf Einträge zu achten, die die von Ihnen ausgewählten Kriterien erfüllen.</p> <p>Geben Sie für jeden Filter Folgendes an: das Feld, das vom Filter ausgewertet werden soll, den Operator und den Wert, den der Filter zulassen soll. Sie können mehr als einen Filter verwenden, indem Sie UND-Regeln hinzufügen.</p> <p>Hinweis: Filter in vorhandenen Workfront-Webhooks können nicht bearbeitet werden. Um verschiedene Filter für Workfront-Ereignisabonnements einzurichten, entfernen Sie den aktuellen Webhook und erstellen Sie einen neuen.</p> <p>Weitere Informationen zu Ereignisfiltern finden Sie unter <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Ereignisabonnementfilter im Workfront-Artikel &gt; [!UICONTROL Ereignisse beobachten] Module</a> im Workfront-Modulartikel.</p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL zu überwachende Objekte]</td>
-      <td>Wählen Sie aus, ob Sie auf neue Nachrichten achten möchten. Aktualisierte, neue und aktualisierte oder gelöschte Datensätze.</td>
+      <td>Select, ob Sie auf neue Inhalte achten möchten. Aktualisierte, neue und aktualisierte oder gelöschte Datensätze.</td>
     </tr>
     <tr>
       <td role="rowheader">
@@ -1779,7 +1793,7 @@ Dieses Trigger-Modul startet ein Szenario, wenn ein Datensatz, ein Datensatztyp 
   </tbody>
 </table>
 
-Ein Beispiel für die Verwendung der erweiterten Logik in diesem Modul finden Sie [Beispiel für die erweiterte Logik im Modul Ereignisse beobachten](#example-of-advanced-logic-in-the-watch-events-module).
+Ein Beispiel für die Verwendung der erweiterten Logik in diesem Modul finden Sie im [Beispiel für die erweiterte Logik im Modul Ereignisse beobachten](#example-of-advanced-logic-in-the-watch-events-module).
 
 ### Aktionen
 
@@ -1885,7 +1899,7 @@ Dieses Aktionsmodul ruft eine Liste von Datensätzen basierend auf von Ihnen ang
       <td role="rowheader">
         <p>[!UICONTROL Eintragstyp]</p>
       </td>
-      <td>Wählen Sie den Datensatztyp aus, den Sie suchen möchten.</td> 
+      <td>Select : Der Datensatztyp, den Sie suchen möchten.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1897,7 +1911,7 @@ Dieses Aktionsmodul ruft eine Liste von Datensätzen basierend auf von Ihnen ang
       <td role="rowheader">
         <p>[!UICONTROL -Bedingung für Filter]</p>
       </td>
-      <td>Bedingung für die Filter auswählen:<ul><li><b>UND</b><p>Das Modul gibt Datensätze zurück, <b> (alle</b> der von Ihnen ausgewählten Feldwerte erfüllen.</p></li><li><b>ODER</b><p>Das Modul gibt Datensätze zurück, <b> (beliebige</b> der ausgewählten Feldwerte erfüllen.</p></li></ul></td> 
+      <td>Select - Die Bedingung für Ihre Filter:<ul><li><b>UND</b><p>Das Modul gibt Datensätze zurück, die <b>alle</b> der ausgewählten Feldwerte erfüllen.</p></li><li><b>ODER</b><p>Das Modul gibt Datensätze zurück, die <b>beliebige</b> der von Ihnen ausgewählten Feldwerte erfüllen.</p></li></ul></td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1963,7 +1977,7 @@ Dieses Aktionsmodul löscht den angegebenen Datensatz in Workfront Planning.
 
 ### Datensatz abrufen
 
-Dieses Aktionsmodul ruft einen einzelnen Datensatz aus [!DNL Adobe Workfront Planning] ab, angegeben durch die Kennung.
+Dieses Aktionsmodul ruft einen einzelnen Datensatz von [!DNL Adobe Workfront Planning] ab, angegeben durch seine ID.
 
 <table style="table-layout:auto"> 
   <col/>
@@ -1994,11 +2008,11 @@ Dieses Aktionsmodul ruft alle Datensätze des angegebenen Typs ab.
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Arbeitsbereich]</td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die abzurufenden Datensätze enthält, oder ordnen Sie ihn zu.</td>
+      <td>Select oder ordnen Sie den Arbeitsbereich zu, der die abzurufenden Datensätze enthält.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Eintragstyp]</td>
-      <td>Wählen Sie den Typ des Datensatzes aus, den Sie abrufen möchten.</td>
+      <td>Select : Der Typ des Datensatzes, den Sie abrufen möchten.</td>
     </tr>
     <!--
     <tr>
@@ -2013,7 +2027,7 @@ Dieses Aktionsmodul ruft alle Datensätze des angegebenen Typs ab.
 
 ### Datensatztypen abrufen
 
-Dieses Aktionsmodul ruft eine Liste von Datensatztypen in einem [!DNL Adobe Workfront Planning] ab.
+Dieses Aktionsmodul ruft eine Liste von Datensatztypen in einem [!DNL Adobe Workfront Planning]-Konto ab.
 
 <table style="table-layout:auto"> 
   <col/>
@@ -2025,7 +2039,7 @@ Dieses Aktionsmodul ruft eine Liste von Datensatztypen in einem [!DNL Adobe Work
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Arbeitsbereich]</td>
-      <td>Wählen Sie den Arbeitsbereich aus, der die Datensatztypen enthält, die Sie abrufen möchten, oder ordnen Sie ihn zu.</td>
+      <td>Select oder ordnen Sie den Arbeitsbereich zu, der die Datensatztypen enthält, die Sie abrufen möchten.</td>
     </tr>
   </tbody>
 </table>
@@ -2059,7 +2073,7 @@ Diese Aktion aktualisiert einen einzelnen Datensatz in Workfront Planning.
 </table>
 
 
-## Verwenden von JSONata für eine lesbare Aufschlüsselung der `record-types`
+## JSONata für lesbare `record-types`-Aufschlüsselung verwenden
 
 Der folgende JSONata-Ausdruck erstellt eine für Menschen lesbare Ausgabe der Planning-Abfrage, die Ihnen die Aufschlüsselung der Datensatztypen liefert. Dadurch können der Name des Datensatztyps, die Feldnamen und gegebenenfalls die Feldoptionennamen anhand eines Namens für Menschen lesbar gemacht werden, während der Rest der Struktur intakt bleibt.
 
@@ -2107,8 +2121,8 @@ Dies ist ein Beispiel für das Format, das die erweiterte Logik bei Verwendung d
 
 Beachten Sie Folgendes bei der Verwendung der erweiterten Logik im Modul Ereignisse beobachten:
 
-* Der erste `"fieldvalue":` ist die Kennung des Planungs-Datensatztyps, die von der URL abgerufen wird. In diesem Beispiel ist die Kennung des Planungs-Datensatztyps `Rt68c886502d4b5554ee80896b`.
+* Der erste `"fieldvalue":`-Eintrag ist die von der URL abgerufene ID des Planungs-Datensatztyps. In diesem Beispiel lautet die ID des Planungs-Datensatztyps `Rt68c886502d4b5554ee80896b`.
 * Planungsdaten werden in einem Array namens `data ` zurückgegeben, das in diesem Beispiel als `"fieldName": "data"` angezeigt wird.
-* Planning-Feldnamen werden als IDs zurückgegeben, die mit `F` beginnen.
-* Da dieses Beispiel mit einem `OR` Filter-Connector ausgewertet wird, hat es zwei Einträge für dasselbe Feld (`F68c886502d4b5554eec808975`).  Die beiden Dropdown-Optionen, nach denen das Modul filtert, sind `"planning"` und `"active"`.
+* Die Namen der Planungsfelder werden als IDs zurückgegeben, die mit `F` beginnen.
+* Da dieses Beispiel für einen `OR` Filter-Connector ausgewertet wird, hat es zwei Einträge für dasselbe Feld (`F68c886502d4b5554eec808975`).  Die beiden Dropdown-Optionen, nach denen das Modul filtert, sind `"planning"` und `"active"`.
 

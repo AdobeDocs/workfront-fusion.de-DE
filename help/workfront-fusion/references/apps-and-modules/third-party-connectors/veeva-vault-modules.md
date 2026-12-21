@@ -16,9 +16,9 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 76135cf3f4591ad9462c59ba780abd5fd492f8cf
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '4415'
+source-wordcount: '4612'
 ht-degree: 13%
 ---
 # Veeva Vault-Module
@@ -71,9 +71,13 @@ Informationen zu Adobe Workfront Fusion-Lizenzen finden Sie unter [Adobe Workfro
 
 Um Veeva Vault-Module verwenden zu können, benötigen Sie ein Veeva Vault-Konto.
 
-## Verbinden von Veeva Vault mit Workfront Fusion
+## Erstellen und Verwalten von Veeva Vault-Verbindungen {#connect-veeva-vault-to-workfront-fusion}
 
-Sie können direkt aus einem Veeva Vault-Modul heraus eine Verbindung zu Ihrem Veeva Vault-Konto herstellen.
+Sie können direkt aus einem Veeva Vault-Modul heraus eine Verbindung zu Ihrem Veeva Vault-Konto herstellen. Sie können die Verbindung bearbeiten, nachdem Sie sie erstellt haben.
+
+* [Verbinden von mit Veeva Vault mithilfe eines Benutzernamens und Kennworts](#connect-to-veeva-vault-using-a-username-and-password)
+* [Verbinden mit Veeva Vault mithilfe der OAuth2-Authentifizierung](#connect-to-veeva-vault-using-oauth2-authentication)
+* [Veeva Vault-Verbindung bearbeiten](#edit-a-veeva-vault-connection)
 
 Beim Erstellen einer Verbindung können Sie auswählen, ob ein Kennwort oder eine OAuth2-Authentifizierung verwendet werden soll. Es gibt zwei OAuth2-Verbindungstypen. Eine verwendet den Grant-Typ „Client-Anmeldeinformationen“ und die andere den Grant-Typ „Autorisierungs-Code“.
 
@@ -188,6 +192,22 @@ Die Felder sind für beide Verbindungstypen gleich.
 
 1. Klicken Sie auf **[!UICONTROL Fortsetzen]**, um die Verbindung zu erstellen und zum Modul zurückzukehren.
 
+
+### Veeva Vault-Verbindung bearbeiten
+
+Sie können die Einstellungen einer vorhandenen Veeva Vault-Verbindung ändern, ohne eine neue Verbindung zu erstellen. Ihre Szenarien verwenden dieselbe Verbindung.
+
+| Verbindungstyp | Felder, die Sie bearbeiten können | Wie die neuen Werte überprüft werden |
+| --- | --- | --- |
+| Veeva Benutzername und Kennwort | Benutzername, Kennwort, Vault-DNS | Melden Sie sich mit den neuen Werten bei Vault an. Es wird kein Anmeldefenster geöffnet. |
+| Veeva OAuth 2 | Client-ID, Client-Geheimnis, Profil-ID, Vault-DNS. Erweitert: Sitzungsablaufzeit (Minuten) | Fordert eine neue Sitzung mit den neuen Werten an. Es wird kein Anmeldefenster geöffnet. |
+| Veeva OAuth 2 (Autorisierungs-Code) | Client-ID, Client-Geheimnis, Profil-ID, Vault-DNS. Erweitert: Sitzungsablaufzeit (Minuten) | Öffnet ein Anmeldefenster, in dem Sie sich mit den neuen Einstellungen bei Ihrem Identitätsanbieter anmelden. |
+
+>[!NOTE]
+>
+>Die Felder Veeva Password und Veeva Client Secret sind im Bearbeitungsformular immer leer. Sie müssen sie erneut eingeben, auch wenn Sie etwas Anderes ändern.
+
+Die Schritte zum Bearbeiten einer Verbindung finden Sie unter [Bearbeiten einer Verbindung](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) im Artikel Verbindungen verwalten.
 
 ## Veeva Vault-Module und ihre Felder
 
