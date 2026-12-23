@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: b0a524e2094c407d6696011564ca1cba77f871ad
 workflow-type: tm+mt
-source-wordcount: '240'
-ht-degree: 42%
+source-wordcount: '232'
+ht-degree: 44%
 ---
 # Anzeigen von Benutzenden in einer Organisation
 
@@ -58,11 +58,11 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ## Anzeigen von Benutzern im Bereich „Benutzer“
 
-1. Klicken Sie in der linken Navigation **Organisationsübersicht** in der oberen linken Ecke des Bildschirms.
-1. Wählen Sie die **Benutzer** aus.
+1. Klicken Sie in der linken Navigation auf **Organisationsübersicht**.
+1. Select die Registerkarte **Benutzer**.
 
    Die Benutzerliste wird geöffnet.
 
-1. (Optional) Um die Benutzerliste nach einer beliebigen Spalte zu sortieren, klicken Sie auf das Symbol **Sortieren** ![Symbol „Sortieren](assets/sort-icon.png) für diese Spalte.
-1. (Optional) Um Spalten ein- oder auszublenden, klicken Sie auf das **Spalten**-Symbol ![Spalten-Symbol](assets/columns-icon.png) in der oberen rechten Ecke der Liste und aktivieren oder deaktivieren Sie dann die Spalten.
+1. (Optional) Um die Benutzerliste nach einer beliebigen Spalte zu sortieren, klicken Sie auf das Symbol **Sortieren** ![Sortieren](assets/sort-icon.png) für diese Spalte.
+1. (Optional) Um Spalten ein- oder auszublenden, klicken Sie auf das Symbol **Spalten** ![Spalten](assets/columns-icon.png) in der oberen rechten Ecke der Liste und aktivieren oder deaktivieren Sie dann die Spalten.
 1. (Optional) Um die Liste zu filtern, beginnen Sie, etwas in die Suchleiste einzugeben. Die Liste filtert so, dass nur Teams einbezogen werden, die Ihren Suchbegriff enthalten.

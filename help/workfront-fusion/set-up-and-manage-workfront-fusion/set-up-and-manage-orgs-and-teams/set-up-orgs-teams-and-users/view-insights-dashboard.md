@@ -11,14 +11,18 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 1ad20e8fdb8f3c368426f57edb5bce7562e2ae8f
+source-git-commit: b0a524e2094c407d6696011564ca1cba77f871ad
 workflow-type: tm+mt
-source-wordcount: '1977'
+source-wordcount: '2127'
 ht-degree: 2%
 ---
 # Anzeigen des Insights-Dashboards für eine Organisation
 
 Mit dem Fusion Insights-Dashboard können Sie schnell feststellen, welche Szenarien am häufigsten ausgeführt werden, wo Verzögerungen auftreten und wie effektiv Ihre Worker-Pools funktionieren. Dies bietet Echtzeiteinblicke in Ausführungsvolumen, Warteschlangentiefe, Poolauslastung und Leistung auf Szenario-Ebene.
+
+Insights ist die standardmäßige Landingpage für Workfront Fusion. Wenn Sie Workfront Fusion öffnen, landen Sie auf Insights. Über die linke Navigationsleiste können Sie immer noch alle anderen Bereiche erreichen.
+
+<!-- BECKY CHECK ME: The request says Insights is the landing page for all Fusion users. The Access requirements table below says you must be a Workfront Fusion administrator for your organization. Confirm what access requirements should say now, and confirm that the widgets and the Performance widget access rules in this article are unchanged for users who are not administrators. -->
 
 ## Zugriffsanforderungen
 
@@ -150,7 +154,7 @@ Sie können das Fusion Insights-Dashboard über die linke Navigation öffnen, um
 
 1. Klicken Sie in Fusion im linken Navigationsbereich auf **Insights**.
 
-   Das Dashboard wird geöffnet.
+   Das Dashboard wird geöffnet. Insights wird auch automatisch geöffnet, wenn Sie Workfront Fusion öffnen.
 
 1. Um Daten für einen bestimmten Zeitpunkt anzuzeigen, bewegen Sie den Mauszeiger über ein Dashboard und passen Sie Ihren Cursor an den Zeitpunkt an, den Sie anzeigen möchten.
 
@@ -198,9 +202,21 @@ Sie können auswählen, welche Widgets in welcher Reihenfolge im Insights-Dashbo
 
    Ein gestrichelter Platzhalter und eine Ablageleiste zeigen an, wo die Karte landen wird.
 
-Ihre Auswahl wird pro Browser gespeichert. Widgets, die in späteren Versionen hinzugefügt werden, werden automatisch im Bedienfeld angezeigt.
+Widgets, die in späteren Versionen hinzugefügt werden, werden automatisch im Bedienfeld angezeigt.
 
 Wenn Sie alle Widgets entfernen, zeigt die Seite die Meldung „Keine Widgets auf dieser Seite“ an.
+
+### Ändern des Hintergrunds
+
+Oben im Insights-Dashboard, das „Willkommen bei Adobe Workfront Fusion“ gefolgt von Ihrem Namen anzeigt, kann einer von acht Verlaufshintergründen verwendet werden.
+
+1. Klicken Sie in der linken Navigation auf das Symbol **Insights** ![Insights](assets/insights-icon.png).
+1. Klicken Sie oben rechts im Bildschirm auf **[!UICONTROL Anpassen]**.
+1. Wählen Sie im Abschnitt **[!UICONTROL Hintergrund]** die Kachel für den gewünschten Hintergrund aus.
+
+   Der Hintergrund ändert sich sofort.
+
+Ihr Hintergrund wird in Ihrem Profil gespeichert, sodass er Ihnen über Sitzungen und Geräte hinweg folgt. Jeder Benutzer legt seinen eigenen Hintergrund fest, und Ihre Auswahl ändert den Hintergrund, den andere Benutzer sehen, nicht.
 
 ## Aktualisieren des Insights-Dashboards
 
@@ -213,9 +229,9 @@ Um die Daten jedes Widgets neu zu laden, klicken Sie auf das Symbol **[!UICONTRO
 
 ## Take the Insights-Tour
 
-Beim ersten Öffnen des Insights-Dashboards erhalten Sie über ein Begrüßungsdialogfeld die Möglichkeit, eine Tour zu starten oder zu überspringen.
+Beim ersten Öffnen des Insights-Dashboards erhalten Sie über ein Begrüßungsdialogfeld die Möglichkeit, eine Tour zu starten oder zu überspringen. Da Insights jetzt die erste Seite ist, die in Workfront Fusion geöffnet wird, ist dies normalerweise die erste Seite, die Sie sehen.
 
-Die Tour zeigt die einzelnen Widgets in Ihrer gespeicherten Reihenfolge sowie die Schaltfläche und das Bedienfeld **[!UICONTROL Anpassen]**, die Schaltfläche **[!UICONTROL Aktualisieren]** und die Schaltfläche **[!UICONTROL Tour wiederholen]** in der Titelleiste.
+Die Tour hebt jedes Widget in Ihrer gespeicherten Reihenfolge sowie die Schaltfläche und das Bedienfeld **[!UICONTROL Anpassen]** hervor, einschließlich der Hintergrundkacheln, der Schaltfläche **[!UICONTROL Aktualisieren]** und der Schaltfläche **[!UICONTROL Tour wiedergeben]** in der Titelleiste.
 
 Um die Tour jederzeit neu zu starten, klicken Sie auf das Informationssymbol ![Tour-Informationen](assets/insights-tour-information.png) in der Titelleiste.
 
