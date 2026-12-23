@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: f9cdbcf936fc6b022f6513f47b9b377424731419
+source-git-commit: b0a524e2094c407d6696011564ca1cba77f871ad
 workflow-type: tm+mt
-source-wordcount: '323'
-ht-degree: 33%
+source-wordcount: '315'
+ht-degree: 34%
 ---
 # Anzeigen und Verwalten von Teams
 
@@ -32,7 +32,7 @@ Sie können eine Liste der Teams Ihrer Organisation anzeigen und die Namen der T
 
 Informationen zum Erstellen und Verwalten der Rollen in einem Team finden Sie unter [Teamrollen anzeigen und verwalten](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/manage-users-and-teams/view-and-manage-team-roles.md).
 
-Informationen zum Hinzufügen von Benutzern zu Teams finden [&#x200B; unter „Hinzufügen eines Benutzers zu einem Team](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/set-up-orgs-teams-and-users/add-a-user-to-a-team.md).
+Informationen zum Hinzufügen von Benutzern zu Teams finden Sie unter [Hinzufügen eines Benutzers zu einem Team](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/set-up-orgs-teams-and-users/add-a-user-to-a-team.md).
 
 ## Zugriffsanforderungen
 
@@ -72,12 +72,12 @@ Weitere Details zu den Informationen in dieser Tabelle finden Sie unter [Zugriff
 
 ## Anzeigen und Verwalten von Teams im Bereich Teams
 
-1. Klicken Sie in der linken Navigation **Organisationsübersicht** in der oberen linken Ecke des Bildschirms.
-1. Wählen Sie die Registerkarte **Teams** aus.
+1. Klicken Sie in der linken Navigation auf **Organisationsübersicht**.
+1. Registerkarte **Teams** in Select anzeigen.
 
    Die Liste Teams wird geöffnet.
 
-1. (Optional) Um die Team-Liste nach einer beliebigen Spalte zu sortieren, klicken Sie auf das **Sortieren**-Symbol ![Symbol Sortieren](assets/sort-icon.png) für diese Spalte.
-1. (Optional) Um Spalten ein- oder auszublenden, klicken Sie auf das **Spalten**-Symbol ![Spalten-Symbol](assets/columns-icon.png) in der oberen rechten Ecke der Liste und aktivieren oder deaktivieren Sie dann die Spalten.
+1. (Optional) Um die Team-Liste nach einer beliebigen Spalte zu sortieren, klicken Sie auf das Symbol **Sortieren** ![Sortieren](assets/sort-icon.png) für diese Spalte.
+1. (Optional) Um Spalten ein- oder auszublenden, klicken Sie auf das Symbol **Spalten** ![Spalten](assets/columns-icon.png) in der oberen rechten Ecke der Liste und aktivieren oder deaktivieren Sie dann die Spalten.
 1. (Optional) Um die Liste zu filtern, beginnen Sie, etwas in die Suchleiste einzugeben. Die Liste filtert so, dass nur Teams einbezogen werden, die Ihren Suchbegriff enthalten.
-1. (Optional) Um ein Team umzubenennen, klicken Sie in der Zeile für **Team auf** Bearbeiten, geben Sie dann den neuen Team-Namen ein und klicken Sie auf **Speichern**.
+1. (Optional) Um ein Team umzubenennen, klicken Sie in der Zeile für dieses Team auf **Bearbeiten**, geben Sie dann den neuen Team-Namen ein und klicken Sie auf **Speichern**.

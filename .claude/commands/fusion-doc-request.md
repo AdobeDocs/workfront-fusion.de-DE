@@ -1,9 +1,9 @@
 ---
 name: fusion-doc-request
 description: Verarbeiten einer Fusion-Dokumentationsanfrage über #fusion-documentation Slack template - update the relevant Fusion docs article(s) in this repo, then create a matching task in the Product Documentation Workfront project with the feature description and a formatted release note filled in on the custom form. Use when the user shares a Slack documentation-request thread/message for a Fusion feature, or says something like "please update and create a task" for one.
-source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
+source-git-commit: fbb9fcd2a18859005b6fa6740f28da95647e2dc8
 workflow-type: tm+mt
-source-wordcount: '1927'
+source-wordcount: '1992'
 ht-degree: 0%
 ---
 
@@ -61,6 +61,7 @@ Suchen Sie die relevanten vorhandenen Artikel in diesem Repository (Grep für zu
     Überprüfen Sie beide explizit und bestätigen Sie, dass der neue Eintrag in derselben Liste auf derselben Verschachtelungsebene liegt, da seine nächsten gleichrangigen Artikel in jeder Datei - nehmen Sie nicht an, dass das Hinzufügen zu einer Datei die andere abdeckt.
 * Lassen Sie die Dokumentänderungen auf der Verzweigung unverbindlich. Führen Sie `git commit` oder `git add` nie aus, auch wenn Sie während der Aufgabe aufgefordert werden, „abzuschließen“ - der Benutzer übernimmt die Änderungen, nachdem er sie überprüft hat.
 * Vorhandene Artikel in diesem Repository verwenden CRLF-Zeilenenden. Wenn Sie eine Datei bearbeiten, behalten Sie die CRLF bei. Das Tool `Edit` kann möglicherweise nicht mit mehrzeiligem Text in CRLF-Dateien übereinstimmen. Nehmen Sie die Änderung daher mit einem Skript vor (z. B. Python, Lesen und Schreiben von Bytes und Konvertieren von `\n` in `\r\n`) und bestätigen Sie anschließend mit `git diff --ignore-cr-at-eol --stat`, dass nur die beabsichtigten Zeilen geändert wurden.
+* Schreiben Sie jede Tabellenzeile und jede Feldbeschreibung so, dass sie für sich steht. Die Leser lesen möglicherweise nicht den Rest des Artikels, also verwenden Sie keine Verweise wie „diese Berechtigung“, „die oben genannten“ oder „wie zuvor beschrieben“. Wiederholen Sie das Ding entweder, z. B. die „Server-zu-Server-Anmeldedaten“ von Adobe Developer Console, oder verweisen Sie mit einem Link darauf, z. B. „Wie in [Abschnittsname] (link) beschrieben“.
 * Wenn der Benutzer einen Screenshot der Benutzeroberfläche freigibt, z. B. ein Verbindungsdialogfeld, verwenden Sie ihn zur Bestätigung genauer Kennzeichnungen und Felder und zur Auflösung offener `BECKY CHECK ME`-Flags. Es ist nur Referenzmaterial und geht nicht in den Artikel.
 
 ## Schritt 4: Workfront-Aufgabe erstellen
