@@ -3,9 +3,9 @@ user-guide-title: Adobe Workfront Fusion-Dokumentation
 breadcrumb-title: Adobe Workfront Fusion
 user-guide-description: Nutzen Sie die Dokumente, Tutorials und zusätzlichen Ressourcen, um zu erfahren, wie Sie Adobe Workfront Fusion in Ihrer Organisation implementieren und effektiv nutzen können.
 nudge: true
-source-git-commit: 3314dd704a914d0e9beda98316997b1563dc1639
+source-git-commit: ba50e22992c373fd60e3c959cff1018d7fda3119
 workflow-type: tm+mt
-source-wordcount: '2906'
+source-wordcount: '2911'
 ht-degree: 45%
 ---
 
@@ -439,6 +439,7 @@ ht-degree: 45%
       * [Adobe I/O Events-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-io-events-modules.md)
       * [Adobe InDesign-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/indesign-modules.md)
       * [Adobe Journey Optimizer-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-journey-optimizer-modules.md)
+      * [Adobe Journey Optimizer MCP-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-journey-optimizer-mcp-modules.md)
       * [Adobe Lightroom-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-lightroom-modules.md)
       * [Adobe Marketo-Module](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-marketo-modules.md)
       * [Adobe Marketo Engage MCP-Modul](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-marketo-engage-mcp-module.md)
